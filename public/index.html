@@ -1560,7 +1560,7 @@ function celestial(K,noBody){
     for(let i=0;i<P.stars;i++){const x=f1(3+rnd()*94),y=f1(3+rnd()*(P.night&&K.p==='nuit'?50:30)),z=f1(1.2+rnd()*1.8);o+='<i class="st'+(i%4===0?' tw':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+z+'px;height:'+z+'px;--d:'+f1(i%7*.6)+'s"></i>'}}
   if(!noBody){
     if(K.p==='nuit')o+='<svg class="cel moon" viewBox="0 0 60 60" aria-hidden="true">'+moonSVG(30,30,22,K.md)+'</svg>';
-    else if(K.f>0&&K.f<1&&K.p!=='aube')o+='<span class="cel sun" style="left:'+f1(76+16*K.f)+'%;top:'+f1(36-16*Math.sin(Math.PI*K.f))+'%"></span>';
+    else if(K.f>0&&K.f<1&&K.p!=='aube')o+='<span class="cel sun" style="left:'+f1(76+16*K.f)+'%;top:'+f1(25-13*Math.sin(Math.PI*K.f))+'%"></span>';
   }
   if(!P.night)o+='<svg class="cl" style="left:5%;top:58%;width:120px" viewBox="0 0 120 40" aria-hidden="true">'+CLOUD+'</svg><svg class="cl c2" style="left:58%;top:51%;width:92px" viewBox="0 0 120 40" aria-hidden="true">'+CLOUD+'</svg>';
   return o;
