@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, 40 hadiths de Nawawî, cours d'arabe, tafsir.
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, 40 hadiths de Nawawî, cours d'arabe, tafsir.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -52,6 +52,7 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Les compagnons du Prophète en 24 portraits : rédigés pour l'application d'après la sîra d'Ibn Hichâm, les Tabaqât d'Ibn Sa'd, al-Isâba d'Ibn Hajar et les recueils de hadiths ; références des hadiths vérifiées, dates de l'ère commune approximatives.
 - Les histoires des prophètes (24 récits, d'Adam à Jésus, et le sceau des prophètes) : rédigées pour l'application à partir du Coran (traduction Hamidullah) et de hadiths authentiques ; références vérifiées, détails des commentateurs et des historiens signalés comme tels.
 - Les beaux noms de Dieu (99 noms) : 88 noms tirés du Coran, dont la présence dans le verset cité est vérifiée automatiquement sur le texte Tanzil, et 11 noms tirés de hadiths authentiques (références vérifiées) ; sens et explications rédigés pour l'application.
+- Le parcours du Ramadan (30 jours, plus « Se préparer » et « Après le Ramadan ») : leçons rédigées pour l'application ; versets en traduction Hamidullah (Tanzil) ; hadiths tirés d'al-Boukhârî, Mouslim, Abû Dâwoud et at-Tirmidhî, références vérifiées sur sunnah.com ; dates estimées selon le calendrier Umm al-Qura.
 - Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
 - Villes : GeoNames (CC BY 4.0).
 
