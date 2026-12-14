@@ -1,0 +1,54 @@
+# Iqra', l'islam pas à pas
+
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, 40 hadiths de Nawawî, cours d'arabe, tafsir.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
+
+Le site est un simple ensemble de fichiers statiques, dans le dossier `public/`. Le fichier `render.yaml` décrit le site pour Render : chaque modification envoyée sur la branche principale est mise en ligne automatiquement.
+
+---
+
+# Iqra' — version installable
+
+Ce dossier contient l'application complète. Mise en ligne sur un hébergement gratuit, elle s'installe sur l'écran d'accueil d'un téléphone comme une vraie application, sans passer par les stores.
+
+## Ce que cette version ajoute par rapport au lien claude.ai
+
+- Fonctionne hors connexion après la première visite.
+- Bouton « Me localiser » pour les horaires de prière.
+- Boussole du téléphone pour la qibla.
+- La progression est enregistrée sur l'appareil (pas de synchronisation entre appareils).
+
+## Mettre à jour une version déjà en ligne
+
+Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont installé l'application récupèrent la nouvelle version à l'ouverture suivante (parfois à la deuxième).
+
+## Mettre en ligne (au choix)
+
+**GitHub Pages**
+1. Crée un dépôt sur GitHub et dépose tous les fichiers de ce dossier, avec le dossier `quran`.
+2. Dans le dépôt : Settings, puis Pages, puis « Deploy from a branch », branche `main`, dossier racine.
+3. L'adresse s'affiche après une ou deux minutes, du type `https://ton-nom.github.io/iqra/`.
+
+**Netlify Drop**
+1. Ouvre app.netlify.com/drop dans un navigateur.
+2. Fais glisser ce dossier dans la page : l'adresse est créée immédiatement.
+
+## Installer sur un téléphone
+
+- iPhone (Safari) : ouvre l'adresse, touche Partager, puis « Sur l'écran d'accueil ».
+- Android (Chrome) : ouvre l'adresse, menu ⋮, puis « Installer l'application ».
+
+## Sources et licences
+
+- Texte arabe du Coran : Tanzil Project (tanzil.net), CC BY 3.0, reproduit sans modification.
+- Traduction : Muhammad Hamidullah, publiée par QuranEnc (quranenc.com), version 1.0.0, reproduite sans modification.
+- Invocations : recueil Hisn al-Mouslim de Sa'îd al-Qahtânî.
+- Les 40 hadiths : texte arabe de l'édition numérique hadith-api (fawazahmed0, Unlicense) ; le sens en français est une reformulation de l'application.
+- Vocabulaire du Coran : fréquences calculées sur le texte de Tanzil.
+- Cours « Comprendre l'arabe du Coran » : leçons rédigées pour l'application, exemples tirés du texte de Tanzil.
+- Tafsir des sourates : explications rédigées pour l'application d'après at-Tabarî, al-Qurtubî, Ibn Kathîr et as-Sa'dî ; références des hadiths vérifiées.
+- Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
+- Villes : GeoNames (CC BY 4.0).
+
+Les contenus doivent être relus par des imams et des enseignants avant une diffusion large.
