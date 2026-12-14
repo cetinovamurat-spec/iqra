@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iqra', l'islam pas à pas</title>
-<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, avec une interface adaptée à chaque niveau. On y lit le Coran complet en arabe avec sa traduction française, on consulte les horaires de prière et la qibla, et on récite les invocations du quotidien. On approfondit avec un parcours du Ramadan, la sîra en 24 épisodes, les compagnons, les histoires des prophètes, les beaux noms de Dieu, le tafsir, un cours d'arabe, les 40 hadiths de Nawawî, le vocabulaire du Coran et le tajwid.">
-<meta name="theme-color" content="#1d3f95">
+<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, à son niveau. On y lit le Coran en arabe avec sa traduction, on suit les horaires de prière, la qibla et les invocations, la sîra, les prophètes, les noms de Dieu, le Ramadan, le tafsir et l'arabe. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment, au-dessus d'une ville de coupoles et de minarets, aux couleurs des céramiques d'Iznik.">
+<meta name="theme-color" content="#1f3c9e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1230);--card:light-dark(#fff,#0f1a42);--soft:light-dark(#f2f5fc,#132050);--ink:light-dark(#14203a,#eef1f9);--mut:light-dark(#5b6579,#a9b2c9);--line:light-dark(#e1e6f2,#26346a);--cob:light-dark(#1d3f95,#93acf6);--band:light-dark(#1d3f95,#132a66);--tq:light-dark(#08787b,#4fd0cc);--red:light-dark(#c4372c,#ff8270);--tint:light-dark(#e7f5f4,#0c2b3c);--on:#fff;--ar:"Amiri","Geeza Pro","Noto Naskh Arabic",serif;--qr:"Amiri Quran","Amiri","Geeza Pro",serif;--disp:"Amiri",Georgia,"Times New Roman",serif;--arz:1;--top:calc(57px + env(safe-area-inset-top,0px));
---pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.13' d='M28 12L32.7 16.7L39.3 16.7L39.3 23.3L44 28L39.3 32.7L39.3 39.3L32.7 39.3L28 44L23.3 39.3L16.7 39.3L16.7 32.7L12 28L16.7 23.3L16.7 16.7L23.3 16.7ZM0 -16L4.7 -11.3L11.3 -11.3L11.3 -4.7L16 0L11.3 4.7L11.3 11.3L4.7 11.3L0 16L-4.7 11.3L-11.3 11.3L-11.3 4.7L-16 0L-11.3 -4.7L-11.3 -11.3L-4.7 -11.3ZM56 -16L60.7 -11.3L67.3 -11.3L67.3 -4.7L72 0L67.3 4.7L67.3 11.3L60.7 11.3L56 16L51.3 11.3L44.7 11.3L44.7 4.7L40 0L44.7 -4.7L44.7 -11.3L51.3 -11.3ZM0 40L4.7 44.7L11.3 44.7L11.3 51.3L16 56L11.3 60.7L11.3 67.3L4.7 67.3L0 72L-4.7 67.3L-11.3 67.3L-11.3 60.7L-16 56L-11.3 51.3L-11.3 44.7L-4.7 44.7ZM56 40L60.7 44.7L67.3 44.7L67.3 51.3L72 56L67.3 60.7L67.3 67.3L60.7 67.3L56 72L51.3 67.3L44.7 67.3L44.7 60.7L40 56L44.7 51.3L44.7 44.7L51.3 44.7ZM28 -5L33 0L28 5L23 0ZM0 23L5 28L0 33L-5 28ZM56 23L61 28L56 33L51 28ZM28 51L33 56L28 61L23 56Z'/%3E%3C/svg%3E")}
+@font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rakkas-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rakkas-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400i.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-quran.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0f26);--card:light-dark(#fff,#121937);--soft:light-dark(#f2f5fc,#161f45);--ink:light-dark(#141a33,#eef0f8);--mut:light-dark(#5b627a,#a8b0c8);--line:light-dark(#e3e6f0,#263062);--cob:light-dark(#1f3c9e,#a9bcff);--band:light-dark(#1f3c9e,#172a6d);--tq:light-dark(#0b7d84,#5fd6d0);--red:light-dark(#c8442b,#ff8f74);--tint:light-dark(#e6f5f4,#0d2c3a);--sun:light-dark(#c8870f,#f2c14e);--on:#fff;--book:"Amiri",Georgia,"Times New Roman",serif;--ar:"Amiri","Geeza Pro","Noto Naskh Arabic",serif;--qr:"Amiri Quran","Amiri","Geeza Pro",serif;--disp:"Rakkas","Amiri",Georgia,"Times New Roman",serif;--arz:1;--top:calc(57px + env(safe-area-inset-top,0px));
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1.1' d='M24.0,12.0L27.5,15.5L32.5,15.5L32.5,20.5L36.0,24.0L32.5,27.5L32.5,32.5L27.5,32.5L24.0,36.0L20.5,32.5L15.5,32.5L15.5,27.5L12.0,24.0L15.5,20.5L15.5,15.5L20.5,15.5ZM24,12V0M36,24H48M24,36V48M12,24H0M15.5,15.5L3.5,3.5M32.5,15.5L44.5,3.5M32.5,32.5L44.5,44.5M15.5,32.5L3.5,44.5M0.0,-5.0L1.5,-3.5L3.5,-3.5L3.5,-1.5L5.0,0.0L3.5,1.5L3.5,3.5L1.5,3.5L0.0,5.0L-1.5,3.5L-3.5,3.5L-3.5,1.5L-5.0,0.0L-3.5,-1.5L-3.5,-3.5L-1.5,-3.5ZM48.0,-5.0L49.5,-3.5L51.5,-3.5L51.5,-1.5L53.0,0.0L51.5,1.5L51.5,3.5L49.5,3.5L48.0,5.0L46.5,3.5L44.5,3.5L44.5,1.5L43.0,0.0L44.5,-1.5L44.5,-3.5L46.5,-3.5ZM0.0,43.0L1.5,44.5L3.5,44.5L3.5,46.5L5.0,48.0L3.5,49.5L3.5,51.5L1.5,51.5L0.0,53.0L-1.5,51.5L-3.5,51.5L-3.5,49.5L-5.0,48.0L-3.5,46.5L-3.5,44.5L-1.5,44.5ZM48.0,43.0L49.5,44.5L51.5,44.5L51.5,46.5L53.0,48.0L51.5,49.5L51.5,51.5L49.5,51.5L48.0,53.0L46.5,51.5L44.5,51.5L44.5,49.5L43.0,48.0L44.5,46.5L44.5,44.5L46.5,44.5Z'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--card:#fff;--soft:#f2f5fc;--ink:#14203a;--mut:#5b6579;--line:#e1e6f2;--cob:#1d3f95;--band:#1d3f95;--tq:#08787b;--red:#c4372c;--tint:#e7f5f4}}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--card:#fff;--soft:#f2f5fc;--ink:#141a33;--mut:#5b627a;--line:#e3e6f0;--cob:#1f3c9e;--band:#1f3c9e;--tq:#0b7d84;--red:#c8442b;--tint:#e6f5f4;--sun:#c8870f}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -386,6 +392,179 @@ button.lnk{background:none;border:0;padding:0;color:var(--cob);text-decoration:u
 .dlg .box{width:100%;max-width:420px;padding:22px;border-radius:22px;background:var(--card)}
 .dlg h2{font-size:30px;margin-bottom:10px}
 </style>
+<style>
+/* ---------- refonte v11 : céramique, arcs et ciel ---------- */
+:root{--w-tq:light-dark(#0b7a80,#0a4852);--w-lp:light-dark(#1f3c9e,#172a6d);--w-br:light-dark(#a8432a,#5c2418);--w-sd:light-dark(#8a5a22,#4c3316);--w-nt:light-dark(#151c4a,#0e1436);
+ --a-tq:light-dark(#0b7a80,#5fd6d0);--a-lp:light-dark(#1f3c9e,#a9bcff);--a-br:light-dark(#a8432a,#ff9f84);--a-sd:light-dark(#8a5a22,#e9bd80);--a-nt:light-dark(#2b3a9e,#b9c5ff);
+ --acc:var(--a-lp);--skydim:light-dark(rgba(6,10,30,0),rgba(6,10,30,.42));
+ --oct:polygon(50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%,100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%);
+ --arc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M3.5,12V8C3.5,4.6 7.5,1.8 12,0C16.5,1.8 20.5,4.6 20.5,8V12Z'/%3E%3C/svg%3E");--archm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 66' preserveAspectRatio='none'%3E%3Cpath d='M0,66V46C0,24 30,13 50,0C70,13 100,24 100,46V66Z'/%3E%3C/svg%3E");--topbg:var(--band);--topink:#fff}
+@supports not (color:light-dark(#000,#fff)){:root{--w-tq:#0b7a80;--w-lp:#1f3c9e;--w-br:#a8432a;--w-sd:#8a5a22;--w-nt:#151c4a;--a-tq:#0b7a80;--a-lp:#1f3c9e;--a-br:#a8432a;--a-sd:#8a5a22;--a-nt:#2b3a9e;--skydim:transparent}}
+[data-tone=tq]{--band:var(--w-tq);--acc:var(--a-tq)}[data-tone=lp]{--band:var(--w-lp);--acc:var(--a-lp)}[data-tone=br]{--band:var(--w-br);--acc:var(--a-br)}
+[data-tone=sd]{--band:var(--w-sd);--acc:var(--a-sd)}[data-tone=nt]{--band:var(--w-nt);--acc:var(--a-nt)}
+h1,h2,h3,.bh{font-weight:400;letter-spacing:0}
+.stat b,.score b,.tsb b,.qdeg b,.facts b,.rnum b,.hij b,.tl b,.pt h3{font-weight:400}
+
+/* barre du haut : elle prend la couleur du mur ou du ciel */
+.top{background:var(--topbg);color:var(--topink);border-bottom:0;box-shadow:none}
+.brand,.brand .ar,.back,.ttl{color:inherit}
+.brand b{font-family:var(--disp);font-weight:400;font-size:27px;letter-spacing:.2px}
+.brand .ar{font-size:25px}
+.streak{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
+.ttl{font-weight:650}
+
+/* bandeaux : un mur de céramique bordé d'arcades */
+.band{position:relative}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:var(--bg);-webkit-mask:var(--arc) left bottom/24px 12px repeat-x;mask:var(--arc) left bottom/24px 12px repeat-x;pointer-events:none}
+.pagehead{padding:20px 0 36px}
+.pagehead h1{font-size:clamp(38px,10.4vw,52px);line-height:1.05}
+.pagehead p{font-size:16.5px;line-height:1.5;margin-top:12px}
+.phg{display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,28vw,150px);gap:16px;align-items:end}
+.phw{margin-bottom:-24px}.phw svg,.win{display:block;width:100%;height:auto}
+.phx .big{font-size:clamp(32px,8.6vw,44px)!important;line-height:1.55;margin:0 0 4px!important;color:#ffe2a0;opacity:1!important;text-align:left}
+.pagehead .pill{background:rgba(255,255,255,.16)}
+.mico{clip-path:var(--oct);border-radius:0;background:rgba(255,255,255,.16)}
+.boot{background:linear-gradient(180deg,#0b1340,#2a3b8c)!important}
+
+/* l'accueil : la ville sous le ciel */
+.hero.sky{position:relative;overflow:hidden;padding:0;color:light-dark(var(--sk),#fff);background:linear-gradient(180deg,var(--a),var(--b))}
+.sk-aube{background:radial-gradient(130% 55% at 8% 100%,rgba(255,200,150,.9),rgba(255,200,150,0) 70%),linear-gradient(180deg,var(--a),var(--b))!important}
+.sk-soir{background:radial-gradient(130% 55% at 92% 100%,rgba(255,160,96,.9),rgba(255,160,96,0) 70%),linear-gradient(180deg,var(--a),var(--b))!important}
+.sky::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}.sk-matin::before,.sk-midi::before,.sk-asr::before{background:var(--skydim)}
+.cels{position:absolute;inset:0;pointer-events:none}
+.st{position:absolute;border-radius:50%;background:#fff}
+.st.tw{animation:tw 3.4s ease-in-out var(--d) infinite alternate}
+@keyframes tw{to{opacity:.2}}
+.cel{position:absolute}
+.moon{left:76%;top:6%;width:58px;height:58px}
+.sun{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:radial-gradient(circle at 42% 40%,#fffbe9,#ffd662 72%);box-shadow:0 0 0 9px rgba(255,236,170,.32),0 0 0 22px rgba(255,236,170,.14)}
+.cl{position:absolute;height:auto;animation:drift 46s linear infinite alternate}.cl.c2{animation-duration:64s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.skl{position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:clamp(176px,46vw,250px)}
+.skl .l1{transform:translateY(calc(var(--py,0)*.12px))}.skl .l2{transform:translateY(calc(var(--py,0)*.06px))}
+.skyt{position:relative;z-index:3;padding-top:16px;padding-bottom:clamp(170px,44vw,236px)}
+.hdate{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:14.5px;font-weight:650}
+.hdate span{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.hdate svg{width:14px;height:14px}
+.sky .hk{margin:18px 0 0;color:inherit;font-size:15.5px;font-weight:650;opacity:.86}
+.sky h1{font-size:clamp(46px,13.4vw,66px);line-height:1.02;margin:4px 0 8px;max-width:9.5em}
+.sky .hs{margin:0;font-size:17px;line-height:1.45;max-width:22em;opacity:.95}
+.sky .hlink{color:inherit}
+.rmn .hdate{flex-direction:column;align-items:flex-start}
+.lnts{position:absolute;z-index:1;top:0;right:max(8px,3vw);display:flex;gap:4px;align-items:flex-start;pointer-events:none}
+.lnt{transform-origin:20px 0;animation:swing 4.8s ease-in-out infinite alternate}
+.lnt:nth-child(2){animation-duration:5.8s;animation-delay:-1.4s}.lnt:nth-child(3){animation-duration:4.3s;animation-delay:-2.2s}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.skm{position:absolute;z-index:3;right:max(14px,5vw);top:58px;width:clamp(116px,32vw,156px);aspect-ratio:1}
+.skm svg{position:absolute;inset:0;width:100%;height:100%}
+.skm .ar{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:4%;font-size:clamp(56px,15.5vw,76px);line-height:1;color:#fff}
+.skyt.gl .hk,.skyt.gl h1,.skyt.gl .hs,.skyt.gl .hlink{max-width:calc(100% - clamp(116px,32vw,156px) - 4px)}
+.sky.rise .l1{animation:rise 1.2s cubic-bezier(.2,.75,.25,1) backwards}
+.sky.rise .l2{animation:rise 1.2s .1s cubic-bezier(.2,.75,.25,1) backwards}
+.sky.rise .l3{animation:rise 1.2s .2s cubic-bezier(.2,.75,.25,1) backwards}
+.sky.rise .cel,.sky.rise .skm{animation:up 1.5s .25s cubic-bezier(.2,.75,.25,1) backwards}
+.sky.rise .skyt{animation:fade .8s .3s ease-out backwards}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes up{from{transform:translateY(26px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.prog{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px 4px;max-width:330px;margin-top:16px}
+.prog i{height:auto;aspect-ratio:1;border-radius:0;clip-path:var(--oct);background:color-mix(in srgb,currentColor 26%,transparent)}
+.prog i.on{background:#f2c14e}.prog i.now{background:#ff8f74}
+
+/* listes : des rangées groupées, une étoile pour chaque icône */
+.list{display:flex;flex-direction:column;gap:0}
+.list>*{margin-top:10px}.list>:first-child{margin-top:0}
+.list>.row+.row{margin-top:-1px}
+.row{min-height:70px;padding:12px 14px;gap:14px;border-radius:5px;background:var(--card)}
+.row:not(.row+.row){border-top-left-radius:22px;border-top-right-radius:22px}
+.row:not(:has(+.row)){border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+.row:active{background:var(--soft)}
+.row .ico{width:46px;height:46px;border-radius:0;clip-path:var(--oct);background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc)}
+.row .ico svg{width:22px;height:22px}
+.row .num,.row .arn{color:var(--acc)}
+.row.today{background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.sec,.list>.sec{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:30px 0 12px;font-size:28px;line-height:1.15}
+.sec::before{content:"";flex:none;width:15px;height:15px;background:var(--acc);clip-path:var(--oct)}
+.sec .sirey{flex-basis:100%;margin:2px 0 0 25px}
+.list>.sec:first-child{margin-top:4px}
+
+/* cartes */
+.card{border-radius:26px}
+.cat{display:flex;align-items:center;gap:8px;color:var(--acc);font-weight:700;font-size:14.5px}
+.cat::before{content:"";flex:none;width:10px;height:10px;background:currentColor;clip-path:var(--oct)}
+.qc .cat{display:flex}
+.btn{background:var(--acc);color:var(--bg);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn.ok{background:var(--tq);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 color-mix(in srgb,var(--tq) 55%,#000)}
+.btn2{border:0;border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.chk{border-radius:16px}
+.defi{background:light-dark(#fdf0ea,#2a1712);border-color:light-dark(#f4d2c4,#4a2318)}.defi .cat{color:var(--red)}
+.welcome{border:2px solid var(--acc)}
+.quote{margin:18px 0;padding:22px 20px 16px;border-radius:3px;background:var(--soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sun) 75%,transparent),inset 0 0 0 4px var(--soft),inset 0 0 0 5px color-mix(in srgb,var(--acc) 45%,transparent)}
+.quote svg{margin:0 auto 8px;color:var(--sun)}
+.quote p{font-family:var(--book);font-size:21px;line-height:1.45}
+.quote cite{display:block}
+.note{border-radius:18px}
+.say,.arq{border-radius:20px}
+
+/* le verset du jour : un panneau en arc, comme un mihrab */
+.card.votd{border:0;border-radius:0 0 26px 26px;padding:58px 22px 24px;text-align:center;background:var(--w-lp) var(--pat);color:#fff;-webkit-mask:var(--archm) center top/100% 66px no-repeat,linear-gradient(#000 0 0) 0 65px/100% calc(100% - 65px) no-repeat;mask:var(--archm) center top/100% 66px no-repeat,linear-gradient(#000 0 0) 0 65px/100% calc(100% - 65px) no-repeat}
+.votd .cat{justify-content:center;color:#ffe2a0}
+.votd .qa{text-align:center;color:#fff}
+.votd .tr{color:rgba(255,255,255,.93)}
+.votd .src{color:rgba(255,255,255,.72)}
+.votd .acts{justify-content:center}
+.votd .btn2,.ram .btn2{background:rgba(255,255,255,.15);color:#fff}
+.votd .fn{color:#ffe2a0}
+
+/* un nom de Dieu : un médaillon */
+.nmday{text-align:center}.nmday .cat,.nmday .acts{justify-content:center}
+.shm{position:relative;width:min(160px,46vw);aspect-ratio:1;margin:2px auto 8px}
+.shm svg{position:absolute;inset:0;width:100%;height:100%}
+.shm .nmbig{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding-bottom:6px;font-size:clamp(30px,9vw,40px);line-height:1.3;color:#fff}
+
+/* horaires : la course du soleil */
+.darc{display:block;width:100%;max-width:430px;height:auto;margin:12px auto 2px;color:var(--ink)}
+.ptl li.nx{background:color-mix(in srgb,var(--red) 10%,var(--card));color:var(--red)}
+
+/* Ramadan, profil */
+.card.ram{background:var(--w-nt) var(--pat);color:#fff;border:0}
+.card.ram .btn{background:#f2c14e;color:#151c4a;box-shadow:0 3px 0 #a9801e}
+.rnum{clip-path:var(--oct);border-radius:0;width:94px;height:94px;background:#f2c14e;color:#151c4a}
+.rnum span{font-weight:650}
+.ring{width:118px;height:118px}
+.stat b{color:var(--acc)}
+.badge svg{color:var(--sun)}.badge.off svg{color:var(--line)}
+
+/* barre d'onglets */
+.tabs{background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 26px rgba(12,20,60,.06)}
+.tabs a{position:relative}.tabs a svg{position:relative;z-index:1}
+.tabs a.on{color:var(--acc)}
+.tabs a.on::before{content:"";position:absolute;top:3px;left:50%;width:38px;height:38px;margin-left:-19px;background:color-mix(in srgb,var(--acc) 15%,var(--bg));clip-path:var(--oct)}
+
+/* mouvements : un fondu entre les pages, un éclat d'étoiles quand on valide */
+main.enter{animation:enter .26s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+.burst{position:fixed;z-index:70;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;background:var(--c);clip-path:var(--oct);animation:bst .8s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes bst{from{transform:rotate(var(--a)) translateY(0) scale(.3);opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scale(1) rotate(140deg);opacity:0}}
+
+/* bandeaux plus anciens : les accents restent lisibles sur chaque mur */
+.band .hk{color:#ffe2a0}
+.band .hglyph{text-shadow:none}
+.chips span{display:inline-block;padding:5px 12px;border-radius:99px}
+.sirc span{background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);font-weight:650}
+/* les commandes prennent la couleur de la rubrique */
+.tg[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.sw[aria-checked=true]{background:var(--acc)}
+.inp:focus{border-color:var(--acc)}
+.g30 .done{background:var(--acc);border-color:var(--acc)}
+.qbar i{background:var(--acc)}.score b{color:var(--acc)}
+.cnt{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.reveal{border-color:var(--acc);color:var(--acc)}
+.steps li::before{background:var(--acc);border-radius:0;clip-path:var(--oct)}
+</style>
 <nav class="tabs" aria-label="Navigation principale"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="box"><h2 id="dlgt">Tout recommencer ?</h2><p>Tes jours validés, tes défis, tes sourates apprises, tes scores, ton plan de lecture, tes favoris et ton journal seront effacés. Ton niveau et ta ville sont conservés. Cette action est définitive.</p><div class="acts"><button class="btn2" data-a="dlg-close">Annuler</button><button class="btn dangerf" data-a="reset-ok">Réinitialiser</button></div></div></div>
@@ -571,13 +750,7 @@ const nv=s=>s.verses.length;
 /* ---------- vues ---------- */
 function hero(d,isToday){
   const l=d<=28?D.letters[d-1]:null,ls=D.lesson[d];
-  const hd=hijriStr(new Date());
-  const meta=isToday?cap(fr(new Date(),{weekday:'long',day:'numeric',month:'long'}))+(hd?' · '+hd:''):'Jour '+d+' sur 30';
-  return'<section class="band hero"><div class="wrap"><p class="hmeta">'+esc(meta)+'</p><div class="hgrid"><div>'
-   +'<p class="hk">'+(isToday?'Jour '+d+' sur 30 · ':'')+(l?'Lettre du jour':'Leçon de lecture')+'</p>'
-   +'<h1>'+esc(l?l.name:ls.t)+'</h1><p class="hs">'+fmt(l?'Se prononce « '+l.snd+' »':(d===29?'Fatha, kasra, damma et soukoûn':'Et ta première lecture'))+'</p>'
-   +(l?'<a class="hlink" href="#lettre-'+d+'">Voir la lettre en détail</a>':'')
-   +'</div><div class="hglyph ar" lang="ar" aria-hidden="true">'+esc(l?l.ar:(d===29?'بَ':'بّ'))+'</div></div>'+prog(d)+'</div></section>';
+  return skyHero({k:'Jour '+d+' sur 30 · '+(l?'Lettre du jour':'Leçon de lecture'),t:esc(l?l.name:ls.t),s:fmt(l?'Se prononce « '+l.snd+' »':(d===29?'Fatha, kasra, damma et soukoûn':'Et ta première lecture')),link:l?'<a class="hlink" href="#lettre-'+d+'">Voir la lettre en détail</a>':'',glyph:l?l.ar:(d===29?'بَ':'بّ'),prog:prog(d)});
 }
 function knowCard(d,isToday){
   const x=D.days[d-1],done=S.done[d];let body='';
@@ -612,7 +785,7 @@ function pathCard(){
 function welcome(){return'<section class="card welcome"><h2>Bienvenue !</h2><p>'+fmt('Chaque jour, en trois minutes environ :')+'</p>'+dots(['**une connaissance** sur l\'islam,','**une lettre** de l\'alphabet arabe,','**un petit défi** pour la mettre en pratique.'])+'<p>'+fmt('En trente jours, tu connaîtras les bases de l\'islam et tout l\'alphabet. Comme l\'a dit le Prophète ﷺ : « Les actes les plus aimés d\'Allah sont les plus réguliers, même s\'ils sont peu nombreux. »')+'</p><button class="btn" data-a="intro">C\'est parti</button></section>'}
 function vPath(home){
   const d=todayDay();
-  if(d>30){const hd=hijriStr(new Date());return'<section class="band hero"><div class="wrap"><p class="hmeta">'+esc(cap(fr(new Date(),{weekday:'long',day:'numeric',month:'long'}))+(hd?' · '+hd:''))+'</p><div class="hgrid"><div><p class="hk">Parcours terminé</p><h1>Bravo !</h1><p class="hs">'+fmt('Trente jours, trente connaissances, tout l\'alphabet.')+'</p></div><div class="hglyph w ar" lang="ar" aria-hidden="true">اقْرَأْ</div></div>'+prog(0)+'</div></section><div class="wrap stack">'+rmTop()+'<section class="card"><h2>Et maintenant ?</h2>'+dots(['Apprends les sourates courtes par cœur, une à une.','Entraîne-toi à lire l\'arabe chaque jour avec les exercices.','Relis tes jours préférés : ils restent tous ouverts.','Rapproche-toi d\'une mosquée ou d\'un enseignant de confiance.'])+'<div class="acts"><a class="btn" href="#coran">Choisir une sourate</a><a class="btn2" href="#lire">S\'entraîner à lire</a></div></section>'+rmEnd()+pathCard()+'</div>'}
+  if(d>30){const hd=hijriStr(new Date());return skyHero({k:'Parcours terminé',t:'Bravo !',s:fmt('Trente jours, trente connaissances, tout l\'alphabet.'),prog:prog(0)})+'<div class="wrap stack">'+rmTop()+'<section class="card"><h2>Et maintenant ?</h2>'+dots(['Apprends les sourates courtes par cœur, une à une.','Entraîne-toi à lire l\'arabe chaque jour avec les exercices.','Relis tes jours préférés : ils restent tous ouverts.','Rapproche-toi d\'une mosquée ou d\'un enseignant de confiance.'])+'<div class="acts"><a class="btn" href="#coran">Choisir une sourate</a><a class="btn2" href="#lire">S\'entraîner à lire</a></div></section>'+rmEnd()+pathCard()+'</div>'}
   return hero(d,true)+'<div class="wrap stack">'+(S.intro?'':welcome())+rmTop()+knowCard(d,true)+defiCard(d)+letterCard(d)+(home?reviewCard()+prayerCard(true)+votdCard()+nomCard():'')+rmEnd()+pathCard()+'</div>';
 }
 function vDay(r){
@@ -621,7 +794,7 @@ function vDay(r){
   const nav='<div class="pn">'+(d>1?'<a class="btn2" href="#jour-'+(d-1)+'">Jour '+(d-1)+'</a>':'<span></span>')+(d<30&&canOpen(d+1)?'<a class="btn2" href="#jour-'+(d+1)+'">Jour '+(d+1)+'</a>':'<span></span>')+'</div>';
   return hero(d,false)+'<div class="wrap stack">'+knowCard(d,false)+defiCard(d)+letterCard(d)+nav+'</div>';
 }
-const head=(big,t,sub,extra)=>'<section class="band pagehead"><div class="wrap">'+(big?'<p class="big ar" lang="ar" aria-hidden="true">'+big+'</p>':'')+'<h1>'+fmt(t)+'</h1>'+(sub?'<p>'+fmt(sub)+'</p>':'')+(extra||'')+'</div></section>';
+const head=(big,t,sub,extra)=>{const th=THEME(cur),w=!!(big&&th.e);return'<section class="band pagehead'+(w?' phx':'')+'"><div class="wrap'+(w?' phg':'')+'">'+(w?'<div class="pht">':'')+(big?'<p class="big ar" lang="ar" aria-hidden="true">'+big+'</p>':'')+'<h1>'+fmt(t)+'</h1>'+(sub?'<p>'+fmt(sub)+'</p>':'')+(extra||'')+(w?'</div><div class="phw">'+win(th.e)+'</div>':'')+'</div></section>'};
 function blk(b){
   switch(b.t){
   case'p':return'<p>'+fmt(b.x)+'</p>';
@@ -649,7 +822,7 @@ function blk(b){
 }
 function vModule(r){
   const m=D.mod[r.id],i=D.modules.indexOf(m),nx=D.modules[i+1];
-  return'<section class="band pagehead"><div class="wrap"><span class="mico">'+MI[m.icon]+'</span><h1>'+fmt(m.t)+'</h1><p>'+fmt(m.sub)+'</p></div></section><div class="wrap mod">'+m.b.map(blk).join('')
+  return'<section class="band pagehead phx"><div class="wrap phg"><div class="pht"><h1>'+fmt(m.t)+'</h1><p>'+fmt(m.sub)+'</p></div><div class="phw">'+win(MODEM[m.id]||'glass')+'</div></div></section><div class="wrap mod">'+m.b.map(blk).join('')
    +(nx?'<div class="acts" style="margin-top:26px">'+row('module-'+nx.id,MI[nx.icon],nx.t,'Module suivant').replace('class="row"','class="row wide"')+'</div>':'')+'</div>';
 }
 const GRP=['Pour commencer','Courtes et essentielles','Pour aller plus loin'];
@@ -777,7 +950,7 @@ function prayerCard(compact){
   if(!L)return'<section class="card"><p class="cat">Horaires de prière</p><h3>Choisis ta ville</h3><p>'+fmt(`Les horaires sont calculés sur ton appareil à partir de ta ville. Rien n'est envoyé.`)+'</p><div class="acts"><a class="btn" href="#ville">Choisir ma ville</a></div></section>';
   const t=ptDay(0),nx=nextPrayer();if(!t||!nx)return'';
   const m=meth();
-  return'<section class="card pt"><p class="cat">Horaires · '+esc(cityName(L))+'</p><h3>'+esc(PN(nx.k))+(nx.tomorrow?' demain':'')+' à '+hm(nx.t,L.tz)+'</h3><p class="mut">'+cdSpan(nx.t)+'</p>'
+  return'<section class="card pt"><p class="cat">Horaires · '+esc(cityName(L))+'</p><h3>'+esc(PN(nx.k))+(nx.tomorrow?' demain':'')+' à '+hm(nx.t,L.tz)+'</h3><p class="mut">'+cdSpan(nx.t)+'</p>'+dayArc(t,nx,L)
    +(compact?'':'<ul class="ptl">'+D.meta.prayers.map(p=>'<li class="'+(p.id===nx.k&&!nx.tomorrow?'nx':'')+(p.id==='sunrise'?' sr':'')+'"><span>'+esc(p.t)+'</span><b>'+hm(t[p.id],L.tz)+'</b></li>').join('')+'</ul>')
    +'<p class="src">'+fmt('Méthode : '+m.t)+' · <a href="#methode">modifier</a> · <a href="#ville">autre ville</a></p></section>';
 }
@@ -822,7 +995,7 @@ function vWelcome(){
 function vLevel(){return head(null,'Ton niveau','Chaque niveau a son accueil et ses outils. Tu peux en changer quand tu veux : ta progression est conservée.')+'<div class="wrap stack">'+D.meta.levels.map(l=>lvCard(l.n,false)).join('')+'</div>'}
 const hdate=()=>{const hd=hijriStr(new Date());return cap(fr(new Date(),{weekday:'long',day:'numeric',month:'long'}))+(hd?' · '+hd:'')};
 function vHome1(){
-  return'<section class="band hero"><div class="wrap"><p class="hmeta">'+esc(hdate())+'</p><div class="hgrid"><div><p class="hk">Découvrir</p><h1>L\'islam en clair</h1><p class="hs">'+fmt('Ce que croient et font les musulmans, expliqué simplement.')+'</p></div><div class="hglyph w ar" lang="ar" aria-hidden="true">سَلَام</div></div></div></section>'
+  return skyHero({k:'Découvrir',t:'L\'islam en clair',s:fmt('Ce que croient et font les musulmans, expliqué simplement.')})
    +'<div class="wrap stack"><section class="card"><h3>Par où commencer</h3><div class="list" style="padding-top:4px">'+['islam-clair','fondements','foi','prophete','coran-guide'].map(id=>{const m=D.mod[id];return row('module-'+id,MI[m.icon]||MI.book,m.t,fmt(m.sub))}).join('')+'</div></section>'
    +votdCard()+nomCard()
    +'<section class="card"><p class="cat">Une question ?</p><h3>Les idées reçues</h3><p>'+fmt('« Allâh », est-ce un autre Dieu ? Les musulmans croient-ils en Jésus ? Que veut dire « jihâd » ? Les réponses, avec leurs sources.')+'</p><div class="acts"><a class="btn" href="#questions">Lire les réponses</a></div></section>'
@@ -831,10 +1004,7 @@ function vHome1(){
 }
 function vHome3(){
   const L=S.set.loc,nx=L?nextPrayer():null;
-  const top='<section class="band hero"><div class="wrap"><p class="hmeta">'+esc(hdate())+'</p><div class="hgrid"><div>'
-   +(nx?'<p class="hk">Prochaine prière · '+esc(L.name)+'</p><h1>'+esc(PN(nx.k))+'</h1><p class="hs">'+hm(nx.t,L.tz)+(nx.tomorrow?' demain':'')+', '+cdSpan(nx.t)+'</p>'
-        :'<p class="hk">Pratiquer</p><h1>As-salâmou \'alaykoum</h1><p class="hs">'+fmt('Choisis ta ville pour afficher les horaires de prière.')+'</p><a class="hlink" href="#ville">Choisir ma ville</a>')
-   +'</div><div class="hglyph w ar" lang="ar" aria-hidden="true">صَلَاة</div></div></div></section>';
+  const top=skyHero(nx?{k:'Prochaine prière · '+esc(L.name),t:esc(PN(nx.k)),s:hm(nx.t,L.tz)+(nx.tomorrow?' demain':'')+', '+cdSpan(nx.t)}:{k:'Pratiquer',t:'As-salâmou \'alaykoum',s:fmt('Choisis ta ville pour afficher les horaires de prière.'),link:'<a class="hlink" href="#ville">Choisir ma ville</a>'});
   return top+'<div class="wrap stack">'+rmTop()+(nx?prayerCard(false):prayerCard(false))+dkNow()+reviewCard()+'<div class="list" style="padding-top:0">'+resumeCard()+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+'</div>'+votdCard()+nomCard()+rmEnd()
    +(curDay()<=30?'<div class="list" style="padding-top:0">'+row('parcours',MI.path,'Le parcours de 30 jours','Jour '+Math.min(curDay(),30)+' · une connaissance, une lettre, un défi')+'</div>':'')+'</div>';
 }
@@ -1087,7 +1257,7 @@ function deepRows(){return row('tafsir',MI.tafsir,'Le tafsir des sourates',tfSub
 function vHome4(){
   const lv=LV(),soon={4:['Les mosquées proches de chez toi','La récitation audio','Les invocations du Coran'],5:['Sciences du Coran','Sciences du hadith','Fondements du fiqh','Textes classiques commentés'],6:['Corpus et chaînes de transmission','Fiqh comparé des quatre écoles','Histoire de l\'islam','Bibliothèque de textes classiques']}[lv]||[];
   const due=vdue().length+vRoom();
-  return'<section class="band hero"><div class="wrap"><p class="hmeta">'+esc(hdate())+'</p><div class="hgrid"><div><p class="hk">'+esc(D.meta.levels[lv-1].name)+'</p><h1>Étudier le Coran</h1><p class="hs">'+fmt('Le texte arabe d\'abord, la traduction à côté, et chaque jour un peu de vocabulaire.')+'</p><a class="hlink" href="#recherche">Rechercher dans le Coran</a></div><div class="hglyph w ar" lang="ar" aria-hidden="true">عِلْم</div></div></div></section>'
+  return skyHero({k:esc(D.meta.levels[lv-1].name),t:'Étudier le Coran',s:fmt('Le texte arabe d\'abord, la traduction à côté, et chaque jour un peu de vocabulaire.'),link:'<a class="hlink" href="#recherche">Rechercher dans le Coran</a>'})
    +'<div class="wrap stack">'+rmTop()+reviewCard()
    +(due?'<section class="card"><p class="cat">Vocabulaire du jour</p><h3>'+pl(due,'mot à réviser','mots à réviser')+'</h3><p class="mut">'+fmt('Quelques minutes pour reconnaître les mots les plus fréquents du Coran.')+'</p><div class="acts"><a class="btn" href="#vocabulaire-revision" data-a="vsnew">Réviser</a></div></section>':'')
    +'<div class="list" style="padding-top:0">'+resumeCard()+siraRow()+cpRow()+ppRow()+nmRow()+deepRows()+row('module-tajwid',MI.book,'Le tajwid','Les règles de récitation, avec exemples')+'</div>'+votdCard()+nomCard()+prayerCard(true)+rmEnd()
@@ -1234,7 +1404,7 @@ const nmRow=()=>row('noms',MI.names,'Les beaux noms de Dieu',pcount(S.nm)?nmSub(
 const nmCard=x=>{const on=isOn(S.nm,x.n);return'<a class="nmc'+(on?' on':'')+'" href="#nom-'+x.n+'"><span class="ar" lang="ar" dir="rtl">'+esc(x.ar)+'</span><b>'+fmt(x.tr)+'</b><small>'+fmt(x.fr)+'</small>'+(on?'<i class="nmok">'+I.check+'</i>':'')+'</a>'};
 const nmDay=()=>{const t=new Date(),i=Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,0,1))/864e5);return D.names[((i%NNM())+NNM())%NNM()]};
 function nomCard(){if(!D.names||!D.names.length)return'';const x=nmDay();
-  return'<section class="card nmday"><p class="cat">Un nom de Dieu</p><p class="ar nmbig" lang="ar" dir="rtl">'+esc(x.ar)+'</p><h3>'+fmt(x.tr+' · '+x.fr)+'</h3><p class="mut">'+fmt(x.x)+'</p><div class="acts"><a class="btn2" href="#nom-'+x.n+'">Découvrir ce nom</a><a class="btn2" href="#noms">Les '+NNM()+' noms</a></div></section>'}
+  return'<section class="card nmday"><p class="cat">Un nom de Dieu</p><div class="shm"><svg viewBox="0 0 120 120" aria-hidden="true">'+SHAMSA()+'</svg><p class="ar nmbig" lang="ar" dir="rtl">'+esc(x.ar)+'</p></div><h3>'+fmt(x.tr+' · '+x.fr)+'</h3><p class="mut">'+fmt(x.x)+'</p><div class="acts"><a class="btn2" href="#nom-'+x.n+'">Découvrir ce nom</a><a class="btn2" href="#noms">Les '+NNM()+' noms</a></div></section>'}
 const nmAr=x=>'<p class="ar nmv" lang="ar" dir="rtl">'+(x.arp?esc(x.arp)+' ':'')+'<mark>'+esc(x.arh)+'</mark>'+(x.arn?' '+esc(x.arn):'')+'</p>';
 function vNames(){
   const nx=D.names.find(x=>!isOn(S.nm,x.n)),n=pcount(S.nm),ts=D.meta.namesThemes||[];
@@ -1269,7 +1439,7 @@ function vNamesQuiz(){
   if(done)return head(null,'Quiz des beaux noms',Z.ok+' bonne'+(Z.ok>1?'s':'')+' réponse'+(Z.ok>1?'s':'')+' sur '+Z.qs.length)+'<div class="wrap mod gl"><section class="card"><p class="cat">Résultat</p><h3>'+fmt(Z.ok>=8?'Excellent, mâ châ\' Allâh !':Z.ok>=5?'Bien joué, continue !':'Chaque nom appris est un pas de plus.')+'</h3><p class="mut">'+fmt('Relis les noms qui t\'ont posé problème, puis recommence : les noms que tu as marqués comme connus sont proposés en dernier.')+'</p><div class="acts"><button class="btn" data-a="nqr">Recommencer</button><a class="btn2" href="#noms">Les '+NNM()+' noms</a></div></section></div>';
   const q=Z.qs[Z.i],x=D.names[q.n-1],pk=Z.pk;
   return head(null,'Quiz des beaux noms','Question '+(Z.i+1)+' sur '+Z.qs.length+' · '+pl(Z.ok,'bonne réponse','bonnes réponses'))
-   +'<div class="wrap mod gl"><section class="card gq"><p class="cat">Que signifie ce nom ?</p><p class="ar nmbig" lang="ar" dir="rtl">'+esc(x.ar)+'</p><p class="gqq">'+fmt(x.tr)+'</p><div class="opts">'
+   +'<div class="wrap mod gl"><section class="card gq"><p class="cat">Que signifie ce nom ?</p><div class="shm"><svg viewBox="0 0 120 120" aria-hidden="true">'+SHAMSA()+'</svg><p class="ar nmbig" lang="ar" dir="rtl">'+esc(x.ar)+'</p></div><p class="gqq">'+fmt(x.tr)+'</p><div class="opts">'
    +q.o.map(k=>{const y=D.names[k-1];return'<button class="opt'+(pk!=null?(k===q.n?' good':k===pk?' bad':''):'')+'" data-a="nq" data-k="'+k+'"'+(pk!=null?' disabled':'')+'>'+fmt(y.fr)+'</button>'}).join('')+'</div>'
    +(pk!=null?'<div class="qexp"><b>'+(pk===q.n?'Bonne réponse !':'Pas tout à fait.')+'</b> '+fmt(x.tr+' : '+x.fr+'. ')+'<a class="lnk" href="#nom-'+x.n+'">Voir ce nom</a></div><div class="acts"><button class="btn" data-a="nqn">'+(Z.i+1<Z.qs.length?'Question suivante':'Voir le résultat')+'</button></div>':'')
    +'</section></div>';
@@ -1310,6 +1480,225 @@ function vRamadanDay(r){
    +'<div class="pn">'+(n>0?'<a class="btn2" href="#ramadan-'+(n-1)+'">'+fmt(lab(n-1))+'</a>':'<a class="btn2" href="#ramadan">Sommaire</a>')+(n<31?'<a class="btn2" href="#ramadan-'+(n+1)+'">'+fmt(lab(n+1))+'</a>':'<a class="btn2" href="#ramadan">Sommaire</a>')+'</div>'
    +'<p class="src" style="margin-top:18px">'+fmt(RMSRC)+'</p></div>';
 }
+/* ---------- refonte : le ciel des prières, les fenêtres, les illustrations ---------- */
+let UID=0,SK=null,HERO_SEEN=0;
+I.moonS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const uid=p=>p+(++UID);
+const SKY={
+ nuit:{a:'#0b1340',b:'#2a3b8c',far:'#1e2c72',mid:'#151f59',near:'#0a1137',lit:'#ffd27a',ink:'#fff',night:1,stars:26},
+ aube:{a:'#262a69',b:'#f3a189',far:'#8b6aa5',mid:'#4a4385',near:'#2a2658',lit:'#ffc77d',ink:'#fff',night:1,stars:12,glow:'l'},
+ matin:{a:'#3d9de2',b:'#fde4b8',far:'#b6d6ea',ink:'#141a33'},
+ midi:{a:'#238fd9',b:'#c8ecf7',far:'#a8d4ea',ink:'#141a33'},
+ asr:{a:'#4a8fc8',b:'#f7ca84',far:'#c9ced0',ink:'#141a33',warm:1},
+ soir:{a:'#30276c',b:'#f08b52',far:'#a5587b',mid:'#5d3266',near:'#2c1a42',lit:'#ffd47c',ink:'#fff',night:1,stars:8,glow:'r'}
+};
+const DAYC={wall:'#f7eddc',wsh:'#dfc9a6',dome:'#17a2a8',dsh:'#0f7f86',cap:'#2446a8',csh:'#18307c',door:'#3b3552',gold:'#e3a32b',palm:'#2f8059',psh:'#21613f',trunk:'#8b5a33',gr:'#ead9b9',gsh:'#d7bf95',win:'#3b3552'};
+const archC=P=>P.night?{wall:P.mid,wsh:P.near,dome:P.mid,dsh:P.near,cap:P.mid,csh:P.near,door:P.lit,gold:P.lit,palm:P.near,psh:P.near,trunk:P.near,gr:P.near,gsh:P.near,win:P.lit}
+ :P.warm?Object.assign({},DAYC,{wall:'#f9e4c3',wsh:'#dcb47f',gr:'#efd5a7',gsh:'#d9b47c'}):DAYC;
+function skyNow(){
+  const now=Date.now(),d=new Date();let p,f,t=null,h=null;
+  try{t=ptDay(0)}catch(e){}
+  try{h=hijri(d)}catch(e){}
+  if(t&&t.fajr&&t.isha&&!isNaN(t.fajr)&&!isNaN(t.isha)){const T=k=>t[k].getTime();
+    p=now<T('fajr')?'nuit':now<T('sunrise')?'aube':now<T('dhuhr')-45*6e4?'matin':now<T('asr')?'midi':now<T('maghrib')-35*6e4?'asr':now<T('isha')?'soir':'nuit';
+    f=(now-T('sunrise'))/(T('maghrib')-T('sunrise'));
+  }else{const x=d.getHours()+d.getMinutes()/60;
+    p=x<5.5?'nuit':x<7.5?'aube':x<11.5?'matin':x<15?'midi':x<17.2?'asr':x<19.3?'soir':'nuit';f=(x-7.8)/(18.4-7.8)}
+  return{p,f,md:h&&h.d?h.d:14,P:SKY[p]};
+}
+const f1=n=>(Math.round(n*10)/10).toString();
+function star8(cx,cy,R){const r=R*.7654,o=[];for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,q=i%2?r:R;o.push(f1(cx+q*Math.cos(a))+','+f1(cy+q*Math.sin(a)))}return'M'+o.join('L')+'Z'}
+function moonSVG(cx,cy,r,day,col){
+  const age=(day+.6)%29.53,th=2*Math.PI*age/29.53,k=(1-Math.cos(th))/2,wax=age<14.77,rx=f1(r*Math.abs(Math.cos(th))),T=cx+','+(cy-r),B=cx+','+(cy+r);
+  const d=wax?'M'+T+'A'+r+','+r+' 0 0 1 '+B+'A'+rx+','+r+' 0 0 '+(k<.5?0:1)+' '+T+'Z':'M'+T+'A'+r+','+r+' 0 0 0 '+B+'A'+rx+','+r+' 0 0 '+(k<.5?1:0)+' '+T+'Z';
+  return'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff" fill-opacity=".13"/><path d="'+d+'" fill="'+(col||'#fff4d6')+'"/>';
+}
+const CLOUD='<path d="M18,36C5,36 4,23 15,21C15,10 30,6 38,15C44,4 62,4 68,17C76,11 92,13 94,25C106,23 114,32 107,36Z" fill="#fff" fill-opacity=".8"/>';
+const parc=(x,y,w,h)=>'M'+x+','+y+'V'+f1(y-h*.55)+'C'+x+','+f1(y-h*.86)+' '+f1(x+w*.36)+','+f1(y-h*.9)+' '+f1(x+w/2)+','+(y-h)+'C'+f1(x+w*.64)+','+f1(y-h*.9)+' '+(x+w)+','+f1(y-h*.86)+' '+(x+w)+','+f1(y-h*.55)+'V'+y+'Z';
+const domeP=(x,y,r,c)=>'<path d="M'+(x-r)+','+y+'A'+r+','+r+' 0 0 1 '+(x+r)+','+y+'Z" fill="'+c.dome+'"/><path d="M'+x+','+(y-r)+'A'+r+','+r+' 0 0 1 '+(x+r)+','+y+'H'+f1(x+r*.45)+'A'+f1(r*.45)+','+r+' 0 0 0 '+x+','+(y-r)+'Z" fill="'+c.dsh+'"/>';
+const bulb=(x,y,w,h,c)=>'<path d="M'+f1(x-w/2)+','+y+'C'+f1(x-w/2-2)+','+f1(y-h*.5)+' '+f1(x-w*.2)+','+f1(y-h*.7)+' '+x+','+(y-h)+'C'+f1(x+w*.2)+','+f1(y-h*.7)+' '+f1(x+w/2+2)+','+f1(y-h*.5)+' '+f1(x+w/2)+','+y+'Z" fill="'+c.dome+'"/><path d="M'+x+','+(y-h)+'C'+f1(x+w*.2)+','+f1(y-h*.7)+' '+f1(x+w/2+2)+','+f1(y-h*.5)+' '+f1(x+w/2)+','+y+'H'+f1(x+w*.16)+'C'+f1(x+w*.2)+','+f1(y-h*.5)+' '+f1(x+w*.1)+','+f1(y-h*.75)+' '+x+','+(y-h)+'Z" fill="'+c.dsh+'"/><path d="M'+x+','+(y-h)+'V'+(y-h-8)+'" stroke="'+c.gold+'" stroke-width="1.6"/>';
+const crescent=(x,y,s,col)=>'<path d="M'+f1(x-4*s)+','+y+'a'+f1(5*s)+','+f1(5*s)+' 0 1 0 '+f1(8*s)+',0a'+f1(3.6*s)+','+f1(3.6*s)+' 0 1 1 '+f1(-8*s)+',0z" fill="'+col+'"/>';
+function minaret(x,top,base,c,N){const h=base-top;
+  return'<rect x="'+(x-5)+'" y="'+top+'" width="10" height="'+h+'" fill="'+c.wall+'"/><rect x="'+x+'" y="'+top+'" width="5" height="'+h+'" fill="'+c.wsh+'"/>'
+   +'<rect x="'+(x-8)+'" y="'+f1(top+h*.4)+'" width="16" height="4" fill="'+c.wsh+'"/><rect x="'+(x-8)+'" y="'+f1(top+h*.18)+'" width="16" height="4" fill="'+c.wsh+'"/>'
+   +'<path d="M'+(x-6)+','+top+'L'+x+','+(top-26)+'L'+(x+6)+','+top+'Z" fill="'+c.cap+'"/><path d="M'+x+','+(top-26)+'L'+(x+6)+','+top+'H'+x+'Z" fill="'+c.csh+'"/>'
+   +'<path d="M'+x+','+(top-26)+'V'+(top-34)+'" stroke="'+c.gold+'" stroke-width="1.6"/>'+(N?'<rect x="'+(x-1.5)+'" y="'+f1(top+h*.27)+'" width="3" height="6" fill="'+c.win+'"/>':'');
+}
+function palm(x,base,h,c){
+  const tx=x+5,ty=base-h;let o='<path d="M'+x+','+base+'Q'+(x+7)+','+f1(base-h*.5)+' '+tx+','+ty+'" stroke="'+c.trunk+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+  for(const[a,L]of[[-100,20],[-168,26],[-140,30],[-112,25],[-68,25],[-40,30],[-12,26]]){const r=a*Math.PI/180;
+    o+='<path d="M'+tx+','+ty+'Q'+f1(tx+L*.55*Math.cos(r))+','+f1(ty+L*.55*Math.sin(r)-4)+' '+f1(tx+L*Math.cos(r))+','+f1(ty+L*Math.sin(r)+L*.45)+'" stroke="'+(a>-90?c.psh:c.palm)+'" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+  return o;
+}
+function house(x,y,w,c,N,n){let o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(190-y)+'" fill="'+c.wall+'"/><rect x="'+(x+w-Math.round(w*.3))+'" y="'+y+'" width="'+Math.round(w*.3)+'" height="'+(190-y)+'" fill="'+c.wsh+'"/>';
+  for(let i=0;i<(n||1);i++)o+='<path d="'+parc(x+6+i*12,y+20,6,11)+'" fill="'+c.win+'"'+(N&&(x+i)%3===1?' fill-opacity=".35"':'')+'/>';return o}
+function skyline(K){
+  const P=K.P,c=archC(P),N=!!P.night;
+  const L1='<path d="M0,152C70,134 130,148 200,138C270,128 320,144 400,134C470,124 530,140 600,130V190H0Z" fill="'+P.far+'"/>';
+  let L2=minaret(52,98,190,c,N)+house(20,150,44,c,N,2)+house(66,140,32,c,N)
+   +'<rect x="104" y="146" width="56" height="44" fill="'+c.wall+'"/><rect x="142" y="146" width="18" height="44" fill="'+c.wsh+'"/><rect x="116" y="130" width="32" height="16" fill="'+c.wall+'"/><rect x="138" y="130" width="10" height="16" fill="'+c.wsh+'"/>'
+   +bulb(132,132,34,44,c)+'<path d="'+parc(126,178,12,20)+'" fill="'+c.win+'"/>'
+   +house(166,156,40,c,N,2)+domeP(186,156,10,c)
+   +minaret(226,64,190,c,N)+minaret(374,64,190,c,N)
+   +'<rect x="232" y="140" width="136" height="50" fill="'+c.wall+'"/><rect x="340" y="140" width="28" height="50" fill="'+c.wsh+'"/>'
+   +domeP(260,142,16,c)+domeP(340,142,16,c)
+   +'<rect x="270" y="116" width="60" height="26" fill="'+c.wall+'"/><rect x="312" y="116" width="18" height="26" fill="'+c.wsh+'"/>'
+   +[276,288,300,312].map(x=>'<path d="'+parc(x,138,6,11)+'" fill="'+c.win+'"/>').join('')
+   +domeP(300,118,32,c)+'<path d="M300,86V72" stroke="'+c.gold+'" stroke-width="2"/><circle cx="300" cy="78" r="2.6" fill="'+c.gold+'"/>'+crescent(300,66,1,c.gold)
+   +'<path d="'+parc(290,190,20,32)+'" fill="'+c.door+'"/>'+[246,262,328,344].map(x=>'<path d="'+parc(x,178,10,17)+'" fill="'+c.win+'"/>').join('')
+   +house(392,152,40,c,N,2)+house(430,144,34,c,N)+domeP(447,144,12,c)
+   +'<rect x="478" y="148" width="46" height="42" fill="'+c.wall+'"/><rect x="510" y="148" width="14" height="42" fill="'+c.wsh+'"/><rect x="488" y="136" width="24" height="12" fill="'+c.wall+'"/>'+bulb(500,138,28,34,c)
+   +house(530,156,44,c,N,2)+minaret(562,106,190,c,N);
+  let mer='';for(let x=0;x<600;x+=11)mer+='M'+x+',181V178H'+(x+2)+'V175H'+(x+6)+'V178H'+(x+8)+'V181Z';
+  let L3='<path d="'+mer+'" fill="'+(N?P.near:c.gsh)+'"/><rect x="0" y="180.5" width="600" height="9.5" fill="'+(N?P.near:c.gsh)+'"/><rect x="0" y="186" width="600" height="4" fill="'+(N?P.near:c.gr)+'" fill-opacity="'+(N?1:.9)+'"/>';
+  L3+=palm(22,190,66,c)+palm(54,190,46,c)+palm(546,190,52,c)+palm(578,190,70,c);
+  return'<svg class="skl" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="l1">'+L1+'</g><g class="l2">'+L2+'</g><g class="l3">'+L3+'</g></svg>';
+}
+function celestial(K,noBody){
+  const P=K.P;let o='';
+  if(P.stars){let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<P.stars;i++){const x=f1(3+rnd()*94),y=f1(3+rnd()*(P.night&&K.p==='nuit'?50:30)),z=f1(1.2+rnd()*1.8);o+='<i class="st'+(i%4===0?' tw':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+z+'px;height:'+z+'px;--d:'+f1(i%7*.6)+'s"></i>'}}
+  if(!noBody){
+    if(K.p==='nuit')o+='<svg class="cel moon" viewBox="0 0 60 60" aria-hidden="true">'+moonSVG(30,30,22,K.md)+'</svg>';
+    else if(K.f>0&&K.f<1&&K.p!=='aube')o+='<span class="cel sun" style="left:'+f1(76+16*K.f)+'%;top:'+f1(36-16*Math.sin(Math.PI*K.f))+'%"></span>';
+  }
+  if(!P.night)o+='<svg class="cl" style="left:5%;top:58%;width:120px" viewBox="0 0 120 40" aria-hidden="true">'+CLOUD+'</svg><svg class="cl c2" style="left:58%;top:51%;width:92px" viewBox="0 0 120 40" aria-hidden="true">'+CLOUD+'</svg>';
+  return o;
+}
+function lanternSVG(gc,len){const g=uid('lg');
+  return'<svg class="lnt" viewBox="0 0 40 '+(len+64)+'" style="width:40px;height:'+(len+64)+'px" aria-hidden="true"><defs><radialGradient id="'+g+'"><stop offset="0" stop-color="#ffe39a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>'
+   +'<path d="M20,0V'+(len+4)+'" stroke="#e9b04a" stroke-width="1.2"/><g transform="translate(20,'+len+')">'+LANT(gc,g)+'</g></svg>';
+}
+const LANT=(gc,g)=>'<circle cx="0" cy="30" r="22" fill="url(#'+g+')"/><circle cx="0" cy="5" r="3" fill="none" stroke="#e9b04a" stroke-width="1.6"/><path d="M-8,14C-8,9 -4,8 0,8C4,8 8,9 8,14Z" fill="#e9b04a"/><path d="M-11,14H11L13,18H-13Z" fill="#c98a2a"/>'
+ +'<path d="M-12,18H12L10,42H-10Z" fill="'+gc+'" fill-opacity=".92"/><path d="M-4.5,18L-3.8,42M4.5,18L3.8,42" stroke="#e9b04a" stroke-width="1.5"/><path d="M-12,18H12M-10,42H10" stroke="#e9b04a" stroke-width="1.8"/>'
+ +'<path d="M-9.5,21L-6.5,21L-6,39L-8.6,39Z" fill="#fff" fill-opacity=".4"/><path d="M-10,42L0,53L10,42Z" fill="#c98a2a"/><path d="M-1.2,53H1.2V58H-1.2Z" fill="#e9b04a"/>';
+const LAMPS=()=>'<div class="lnts" aria-hidden="true">'+lanternSVG('#d8492d',46)+lanternSVG('#17a2a8',18)+lanternSVG('#e9b04a',62)+'</div>';
+
+/* les fenêtres : un arc, le ciel du moment, un emblème */
+function hills(P,c,y){return'<path d="M0,'+(y+8)+'C30,'+(y-4)+' 52,'+(y+4)+' 76,'+y+'C96,'+(y-4)+' 110,'+(y+2)+' 120,'+y+'V172H0Z" fill="'+P.far+'"/>'}
+const EM={
+ lamp:(P,c)=>{const g=uid('lg');return'<defs><radialGradient id="'+g+'"><stop offset="0" stop-color="#ffe7a3" stop-opacity="'+(P.night?.95:.7)+'"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>'
+  +'<circle cx="60" cy="104" r="'+(P.night?48:38)+'" fill="url(#'+g+')"/><g stroke="#e9b04a" stroke-width="1.6" fill="none"><path d="M60,0V36"/><circle cx="60" cy="40" r="4"/><path d="M58,44L42,80M62,44L78,80M60,44V64" stroke-dasharray="2.4 1.6"/></g>'
+  +'<path d="M41,64H79L73,84C87,88 89,112 74,118L67,120V126L73,131H47L53,126V120L46,118C31,112 33,88 47,84Z" fill="#17a2a8"/>'
+  +'<path d="M66,64H79L73,84C87,88 89,112 74,118L67,120V126L73,131H62V120C74,110 72,90 66,84Z" fill="#0f7f86"/>'
+  +'<path d="M41,64H79L77,70H43Z" fill="#e9b04a"/><path d="M47,84H73" stroke="#e9b04a" stroke-width="3"/><path d="M46,90C41,97 41,108 47,114" stroke="#fff" stroke-opacity=".6" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+  +'<g fill="#e9b04a"><circle cx="50" cy="101" r="2.3"/><circle cx="60" cy="97" r="2.3"/><circle cx="70" cy="101" r="2.3"/><path d="M60,105l4,4-4,4-4-4z"/></g><path d="M60,88c3,4 4,7 0,10c-4-3-3-6 0-10z" fill="#fff6c8"/><path d="M47,131H73V137H47Z" fill="#c98a2a"/>'},
+ book:(P,c)=>{const g=uid('bg');return'<defs><radialGradient id="'+g+'"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="88" r="46" fill="url(#'+g+')"/>'
+  +'<path d="M26,158L86,108L93,114L33,164Z" fill="#8a5530"/><path d="M94,158L34,108L27,114L87,164Z" fill="#a8693b"/>'
+  +'<path d="M60,124L16,104V76L60,96Z" fill="#c8442b"/><path d="M60,124L104,104V76L60,96Z" fill="#9c3422"/>'
+  +'<path d="M60,119L21,101V74L60,92Z" fill="#fffaf0"/><path d="M60,119L99,101V74L60,92Z" fill="#efe4cc"/>'
+  +'<path d="M26,81L55,94M26,87L55,100M26,93L55,106M26,99L55,112" stroke="#2a2f4a" stroke-opacity=".32" stroke-width="1.5"/><path d="M65,94L94,81M65,100L94,87M65,106L94,93M65,112L94,99" stroke="#2a2f4a" stroke-opacity=".28" stroke-width="1.5"/>'
+  +'<path d="M25,77L56,91M64,91L95,77" stroke="#e3a32b" stroke-width="3.2"/><path d="M60,92V119" stroke="#d3c2a0" stroke-width="1.6"/>'},
+ mosque:(P,c)=>hills(P,c,132)
+  +'<rect x="91" y="58" width="10" height="100" fill="'+c.wall+'"/><rect x="96" y="58" width="5" height="100" fill="'+c.wsh+'"/><rect x="88" y="94" width="16" height="4" fill="'+c.wsh+'"/><rect x="88" y="74" width="16" height="4" fill="'+c.wsh+'"/>'
+  +'<path d="M90,58L96,32L102,58Z" fill="'+c.cap+'"/><path d="M96,32L102,58H96Z" fill="'+c.csh+'"/>'
+  +'<rect x="20" y="122" width="70" height="36" fill="'+c.wall+'"/><rect x="72" y="122" width="18" height="36" fill="'+c.wsh+'"/><rect x="36" y="108" width="40" height="16" fill="'+c.wall+'"/><rect x="64" y="108" width="12" height="16" fill="'+c.wsh+'"/>'
+  +domeP(56,110,22,c)+'<path d="M56,88V76" stroke="'+c.gold+'" stroke-width="2"/>'+crescent(56,71,.9,c.gold)
+  +'<path d="'+parc(48,158,16,24)+'" fill="'+c.door+'"/><path d="'+parc(27,146,8,14)+'" fill="'+c.win+'"/><path d="'+parc(75,146,8,14)+'" fill="'+c.win+'"/>',
+ lantern:(P,c)=>{const g=uid('lg');return'<defs><radialGradient id="'+g+'"><stop offset="0" stop-color="#ffe39a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>'
+  +crescent(30,40,1.3,'#ffe7a3')
+  +[[38,62,.95,'#d8492d'],[64,34,1.25,'#17a2a8'],[90,74,.9,'#e9b04a']].map(([x,y,s,gc])=>'<path d="M'+x+',0V'+y+'" stroke="#e9b04a" stroke-width="1.1"/><g transform="translate('+x+','+y+') scale('+s+')">'+LANT(gc,g)+'</g>').join('')},
+ palms:(P,c)=>'<path d="M10,124L34,84L46,96L64,62L90,110L110,100V172H10Z" fill="'+(P.night?P.mid:'#c39567')+'"/><path d="M64,62L90,110L74,110L62,86Z" fill="'+(P.night?P.near:'#a27449')+'"/>'
+  +'<path d="M0,142C40,128 72,138 120,128V172H0Z" fill="'+(P.night?P.near:'#e9c98f')+'"/><path d="M0,154C44,146 82,154 120,148V172H0Z" fill="'+(P.night?P.near:'#dcb276')+'"/>'
+  +palm(30,160,64,c)+palm(86,162,42,c),
+ stars:(P,c)=>hills(P,c,138)+'<path d="'+star8(60,76,34)+'" fill="#f2c14e"/><path d="'+star8(60,76,22)+'" fill="#fff4cf"/><circle cx="60" cy="76" r="7" fill="#f2c14e"/>'
+  +[[24,40],[96,44],[30,112],[94,110],[60,26]].map(([x,y])=>'<path d="'+star8(x,y,4)+'" fill="#fff4cf"/>').join(''),
+ glass:(P,c)=>{const cols=['#17a2a8','#e9b04a','#d8492d','#5a78e0'],dim=P.night?.62:.9;let o='<rect x="0" y="0" width="120" height="172" fill="'+(P.night?'#2a3166':'#f3ead8')+'"/>';
+  let k=0;for(let y=30;y<=158;y+=24){const sh=((y-30)/24)%2?12:0;for(let x=12+sh;x<=110;x+=24){if(Math.hypot(x-60,y-96)<34){k++;continue}o+='<path d="'+star8(x,y,9)+'" fill="'+cols[k++%4]+'" fill-opacity="'+dim+'"/>'}}
+  return o+'<path d="'+star8(60,96,30)+'" fill="#d8492d" fill-opacity="'+dim+'"/><path d="'+star8(60,96,19)+'" fill="#e9b04a"/><path d="'+star8(60,96,10)+'" fill="#17a2a8"/>'},
+ qalam:(P,c)=>'<g transform="rotate(-7 52 118)"><rect x="22" y="74" width="58" height="76" rx="2" fill="#fffaf0"/><rect x="22" y="74" width="58" height="76" rx="2" fill="none" stroke="#e3a32b" stroke-width="1.4"/><text x="51" y="132" font-family="Amiri,serif" font-size="50" text-anchor="middle" fill="#1f3c9e">ن</text></g>'
+  +'<ellipse cx="88" cy="157" rx="18" ry="4" fill="#0b1238" fill-opacity=".22"/><path d="M73,156C71,138 105,138 103,156Z" fill="#1f3c9e"/><path d="M88,140C98,141 103,147 103,156H92C93,149 92,144 88,140Z" fill="#162c78"/><rect x="82" y="132" width="12" height="7" rx="2" fill="#e3a32b"/><path d="M75,150H101" stroke="#e3a32b" stroke-width="2"/>'
+  +'<path d="M87,136L106,64" stroke="#a06a35" stroke-width="5" stroke-linecap="round"/><path d="M106,64L108,55L103,62Z" fill="#3a2418"/>',
+ kaaba:(P,c)=>hills(P,c,124)+'<ellipse cx="60" cy="156" rx="60" ry="16" fill="#f4efe6"/><ellipse cx="60" cy="155" rx="44" ry="10" fill="none" stroke="#dcd3c2" stroke-width="1.3"/>'
+  +'<path d="M30,94L60,100V152L30,142Z" fill="#1d1d24"/><path d="M60,100L92,92V142L60,152Z" fill="#0c0c10"/><path d="M30,94L62,87L92,92L60,100Z" fill="#2f2f39"/>'
+  +'<path d="M30,105L60,111L92,103" stroke="#e3a32b" stroke-width="4.4" fill="none"/><path d="M67,146V125L78,122V143Z" fill="#e3a32b"/>',
+ scale:(P,c)=>hills(P,c,140)+'<path d="M60,42V146" stroke="#c98a2a" stroke-width="4.5"/><path d="M42,156H78L71,145H49Z" fill="#c98a2a"/><circle cx="60" cy="42" r="5" fill="#e9b04a"/>'
+  +'<path d="M22,58H98" stroke="#e9b04a" stroke-width="3.6" stroke-linecap="round"/><path d="M22,58L11,94M22,58L33,94M98,58L87,94M98,58L109,94" stroke="#e9b04a" stroke-width="1.1"/>'
+  +'<path d="M8,94H36C34,102 28,106 22,106C16,106 10,102 8,94Z" fill="#e9b04a"/><path d="M84,94H112C110,102 104,106 98,106C92,106 86,102 84,94Z" fill="#e9b04a"/><path d="M22,94H36C34,102 28,106 22,106Z" fill="#c98a2a"/><path d="M98,94H112C110,102 104,106 98,106Z" fill="#c98a2a"/>',
+ beads:(P,c)=>{let o='<path d="M60,0V30" stroke="#e9b04a" stroke-width="1.4"/><circle cx="60" cy="33" r="4" fill="none" stroke="#e9b04a" stroke-width="1.8"/>';
+  for(let i=0;i<33;i++){const t=-Math.PI/2+.18+i*(2*Math.PI-.36)/32,x=60+30*Math.cos(t),y=84+46*Math.sin(t)+(Math.sin(t)>0?0:0);o+='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="4.3" fill="'+(i===10||i===21?'#e9b04a':'#17a2a8')+'"/><circle cx="'+f1(x-1.3)+'" cy="'+f1(y-1.4)+'" r="1.4" fill="#fff" fill-opacity=".7"/>'}
+  return o+'<rect x="56.5" y="128" width="7" height="14" rx="3" fill="#e9b04a"/><path d="M57,142L52,164M59,142L58,166M61,142L62,166M63,142L68,164" stroke="#d8492d" stroke-width="2" stroke-linecap="round"/>'},
+ moon:(P,c)=>hills(P,c,140)+'<g>'+moonSVG(60,74,26,10,'#fff4d6')+'</g>'+[2,6,10,15,20,25,28].map((d,i)=>{const t=Math.PI*(i/6),x=f1(60-44*Math.cos(t)),y=f1(136-26*Math.sin(t));return'<g>'+moonSVG(+x,+y,6,d,'#fff4d6')+'</g>'}).join(''),
+ fountain:(P,c)=>hills(P,c,134)+'<path d="M16,158H104L97,130H23Z" fill="'+DAYC.wall+'"/><path d="M78,130H97L104,158H82Z" fill="'+DAYC.wsh+'"/><path d="M23,130H97" stroke="#17a2a8" stroke-width="4"/>'
+  +'<rect x="54" y="80" width="12" height="50" fill="'+DAYC.wall+'"/><rect x="60" y="80" width="6" height="50" fill="'+DAYC.wsh+'"/><path d="M45,82A15,15 0 0 1 75,82Z" fill="#17a2a8"/><path d="M60,67V60" stroke="#e3a32b" stroke-width="2"/>'
+  +'<path d="M54,96C43,96 39,110 37,128M66,96C77,96 81,110 83,128M54,110C47,110 45,119 44,128M66,110C73,110 75,119 76,128" stroke="#7fdde0" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+};
+const ARCH='M10,160V66C10,40 36,22 60,8C84,22 110,40 110,66V160Z';
+function win(em){
+  const K=SK||skyNow(),P=K.P,c=archC(P),g=uid('wg'),cp=uid('wc'),full=em==='glass';
+  let sky='';
+  if(!full){if(P.stars)for(let i=0;i<7;i++)sky+='<circle cx="'+(18+i*14)+'" cy="'+(40+((i*37)%30))+'" r="'+(i%3?1:1.5)+'" fill="#fff" fill-opacity=".85"/>';
+    if(K.p==='nuit'&&em!=='lantern'&&em!=='stars'&&em!=='moon')sky+=moonSVG(88,44,9,K.md);
+    else if(!P.night&&!['book','lamp','moon','stars','glass'].includes(em))sky+='<circle cx="88" cy="46" r="15" fill="#fff3c0" fill-opacity=".35"/><circle cx="88" cy="46" r="8.5" fill="#ffe08a"/>'}
+  return'<svg class="win" viewBox="0 0 120 172" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.a+'"/><stop offset="1" stop-color="'+P.b+'"/></linearGradient><clipPath id="'+cp+'"><path d="'+ARCH+'"/></clipPath></defs>'
+   +'<rect x="1.5" y="1.5" width="117" height="158" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/><path d="'+star8(19,17,5)+'" fill="#fff" fill-opacity=".55"/><path d="'+star8(101,17,5)+'" fill="#fff" fill-opacity=".55"/>'
+   +'<path d="'+ARCH+'" fill="url(#'+g+')"/><g clip-path="url(#'+cp+')">'+sky+(EM[em]?EM[em](P,c):'')+'</g>'
+   +'<path d="'+ARCH+'" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M16,160V67C16,44 39,28 60,15C81,28 104,44 104,67V160" fill="none" stroke="#f2c14e" stroke-opacity=".75" stroke-width="1"/>'
+   +'<rect x="0" y="158" width="120" height="14" rx="2" fill="#fff"/><rect x="0" y="168" width="120" height="4" fill="#000" fill-opacity=".1"/></svg>';
+}
+
+/* les thèmes : la couleur du mur et l'emblème de chaque rubrique */
+const MODEM={'islam-clair':'mosque',fondements:'glass',foi:'stars',prophete:'palms','coran-guide':'book','idees-recues':'lamp',priere:'mosque',purification:'fountain',jeune:'lantern',zakat:'scale',hajj:'kaaba',licite:'scale',droits:'glass',expressions:'qalam',calendrier:'moon',tajwid:'qalam'};
+const GRT={'Découvrir l\'islam':'tq','Pratiquer':'br','Vivre sa foi':'sd','Approfondir':'lp'};
+const THM={apprendre:'tq lamp',questions:'tq lamp',lire:'tq qalam',lettre:'tq',quiz:'tq',parcours:'tq glass',jour:'tq',
+ coran:'lp book',sourate:'lp',lecture:'lp',recherche:'lp book',plan:'lp book',tafsir:'lp book',tafsir1:'lp',revisions:'lp book',vocabulaire:'lp qalam','vocabulaire-revision':'lp qalam',
+ pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam','zakat-calcul':'br scale',
+ progres:'nt glass',niveau:'nt glass',bienvenue:'nt glass',ramadan:'nt lantern',rmd:'nt lantern',
+ sira:'sd palms',sira1:'sd palms',compagnons:'sd palms',comp1:'sd',prophetes:'lp stars',proph1:'lp',noms:'lp glass',nom1:'lp','noms-quiz':'lp glass',
+ hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam'};
+function THEME(r){
+  if(r.v==='module'||r.v==='questions'){const m=D.mod[r.v==='questions'?'idees-recues':r.id];return{t:m?GRT[m.grp]||'lp':'lp',e:m?MODEM[m.id]||'glass':'glass'}}
+  const x=(THM[r.v]||'lp glass').split(' ');return{t:x[0],e:x[1]||null};
+}
+
+/* l'accueil : la ville sous le ciel du moment */
+function skyHero(o){
+  const K=SK||skyNow(),P=K.P,first=!HERO_SEEN,dt=new Date(),hd=hijriStr(dt);HERO_SEEN=1;
+  const r=ramadan(),rn=!!(r&&r.now);
+  return'<section class="hero sky sk-'+K.p+(first?' rise':'')+(rn?' rmn':'')+'" style="--a:'+P.a+';--b:'+P.b+';--sk:'+P.ink+'">'
+   +'<div class="cels" aria-hidden="true">'+celestial(K,!!o.glyph||rn)+'</div>'+(rn?LAMPS():'')
+   +(o.glyph?'<div class="skm" aria-hidden="true"><svg viewBox="0 0 120 120">'+SHAMSA()+'</svg><span class="ar">'+esc(o.glyph)+'</span></div>':'')
+   +'<div class="wrap skyt'+(o.glyph?' gl':'')+'"><p class="hdate"><span>'+esc(cap(fr(dt,{weekday:'long',day:'numeric',month:'long'})))+'</span>'+(hd?'<span class="hj">'+I.moonS+esc(hd)+'</span>':'')+'</p>'
+   +(o.k?'<p class="hk">'+o.k+'</p>':'')+'<h1>'+o.t+'</h1>'+(o.s?'<p class="hs">'+o.s+'</p>':'')+(o.link||'')+(o.prog||'')+'</div>'
+   +skyline(K)+'</section>';
+}
+function SHAMSA(){let o='';for(let i=0;i<24;i++){const a=i*15;o+='<path d="M60,4C64,10 64,16 60,20C56,16 56,10 60,4Z" fill="#f2c14e" transform="rotate('+a+' 60 60)"/>'}
+  return o+'<circle cx="60" cy="60" r="44" fill="#1f3c9e"/><circle cx="60" cy="60" r="40" fill="none" stroke="#f2c14e" stroke-width="1.6"/><circle cx="60" cy="60" r="36" fill="#17a2a8" fill-opacity=".28"/>'}
+
+/* les horaires : la course du soleil */
+function dayArc(t,nx,L){
+  const now=Date.now(),T=k=>t[k].getTime(),x0=64,x1=276,yH=98,top=26;
+  const X=ms=>x0+(x1-x0)*(ms-T('sunrise'))/(T('maghrib')-T('sunrise'));
+  const Y=x=>{const u=(x-x0)/(x1-x0);return yH-(yH-top)*Math.sin(Math.PI*Math.max(0,Math.min(1,u)))};
+  const pts=[['fajr',x0-42,yH+12],['sunrise',x0,yH],['dhuhr',X(T('dhuhr')),0],['asr',X(T('asr')),0],['maghrib',x1,yH],['isha',x1+42,yH+12]].map(([k,x,y])=>[k,x,y||Y(x)]);
+  const lbl={fajr:'Fajr',sunrise:'Lever',dhuhr:'Dhohr',asr:'\'Asr',maghrib:'Maghrib',isha:'\'Ichâ\''};
+  let cx,cy,day=now>=T('sunrise')&&now<=T('maghrib');
+  if(day){cx=X(now);cy=Y(cx)}else{const before=now<T('sunrise');cx=before?x0-21:x1+21;cy=yH-6}
+  let d='M'+x0+','+yH;for(let i=1;i<=24;i++){const x=x0+(x1-x0)*i/24;d+='L'+f1(x)+','+f1(Y(x))}
+  return'<svg class="darc" viewBox="0 0 340 140" role="img" aria-label="La course du soleil aujourd\'hui"><path d="M8,'+yH+'H332" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>'
+   +'<path d="'+d+'" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="3 4"/>'
+   +pts.map(([k,x,y])=>{const on=nx&&nx.k===k&&!nx.tomorrow;return'<path d="'+star8(x,y,on?7:5)+'" fill="'+(on?'var(--red)':'var(--card)')+'" stroke="'+(on?'var(--red)':'currentColor')+'" stroke-opacity="'+(on?1:.55)+'" stroke-width="1.4"/><text x="'+f1(x)+'" y="'+f1(k==='dhuhr'||k==='asr'?y-12:y+23)+'" text-anchor="middle" font-size="13.5" fill="currentColor" fill-opacity="'+(on?1:.7)+'" font-weight="'+(on?700:500)+'">'+lbl[k]+'</text>'}).join('')
+   +(day?'<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="9" fill="#ffd35c"/><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="15" fill="#ffd35c" fill-opacity=".25"/>':'<g transform="translate('+f1(cx-11)+','+f1(cy-30)+')">'+moonSVG(11,11,9,(SK||skyNow()).md,'#d9a520')+'</g>')+'</svg>';
+}
+
+/* le profil : une rosace de trente pétales */
+function rosette30(n){let o='';for(let i=0;i<30;i++){o+='<path d="M54,6C59,13 59,21 54,27C49,21 49,13 54,6Z" fill="'+(i<n?'#f2c14e':'#fff')+'" fill-opacity="'+(i<n?1:.2)+'" transform="rotate('+(i*12)+' 54 54)"/>'}
+  return'<svg class="ring" viewBox="0 0 108 108" role="img" aria-label="'+n+' jours sur 30">'+o+'<circle cx="54" cy="54" r="24" fill="#fff" fill-opacity=".12"/><text x="54" y="61" text-anchor="middle" fill="#fff" font-size="21" font-family="Rakkas,Amiri,serif">'+n+'/30</text></svg>';
+}
+
+/* les gestes : un éclat d'étoiles quand on valide */
+let LCK={x:0,y:0,t:0};
+document.addEventListener('pointerdown',e=>{LCK={x:e.clientX,y:e.clientY,t:Date.now()}},true);
+function burst(x,y){
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  if(x==null){if(Date.now()-LCK.t>1500)return;x=LCK.x;y=LCK.y}
+  const b=document.createElement('div');b.className='burst';b.setAttribute('aria-hidden','true');b.style.left=x+'px';b.style.top=y+'px';
+  b.innerHTML=Array.from({length:12},(_,i)=>'<i style="--a:'+(i*30)+'deg;--d:'+(34+(i%3)*16)+'px;--c:'+['#f2c14e','#17a2a8','#d8492d'][i%3]+'"></i>').join('');
+  document.body.appendChild(b);setTimeout(()=>b.remove(),950);
+}
+/* le défilement : la ville glisse doucement sous le ciel */
+let PXR=0;
+addEventListener('scroll',()=>{if(PXR)return;PXR=requestAnimationFrame(()=>{PXR=0;const s=document.querySelector('.sky');if(s)s.style.setProperty('--py',Math.min(scrollY,420))})},{passive:true});
 /* ---------- profil ---------- */
 const BADGES=[
  ['Premier pas','Valider le jour 1',()=>!!S.done[1]],['Une semaine','Valider 7 jours',()=>nDone()>=7],['Mi-parcours','Valider 15 jours',()=>nDone()>=15],['Parcours complet','Valider les 30 jours',()=>nDone()>=30],
@@ -1319,7 +1708,7 @@ const BADGES=[
 const BC=['var(--cob)','var(--tq)','var(--red)'];
 function vProg(){
   const nd=nDone(),st=streak(),bs=bestStreak(),nm=memoCount(),nl=Object.keys(S.seen).length,nj=pcount(S.juz),nq=Object.keys(S.quiz).length,lv=LV(),L=S.set.loc;
-  const C=2*Math.PI*44,ring='<svg class="ring" viewBox="0 0 108 108" role="img" aria-label="'+nd+' jours sur 30"><circle cx="54" cy="54" r="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle cx="54" cy="54" r="44" fill="none" stroke="#9be8e3" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(C*nd/30).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 54 54)"/><text x="54" y="62" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Amiri,Georgia,serif">'+nd+'/30</text></svg>';
+  const ring=rosette30(nd);
   const stat=(v,l)=>'<div class="stat"><b>'+v+'</b><small>'+l+'</small></div>';
   const sw=(k,t,sub)=>'<div class="set"><span><b>'+t+'</b>'+(sub?'<small>'+fmt(sub)+'</small>':'')+'</span><button class="sw" role="switch" data-a="sw" data-k="'+k+'" aria-checked="'+!!S.set[k]+'" aria-label="'+esc(t)+'"></button></div>';
   const ok=R.ready&&!R.ro;
@@ -1388,15 +1777,21 @@ function tabsHTML(){
   return t.map(([h,lb,i])=>'<a href="#'+h+'" data-t="'+h+'">'+i+lb+'</a>').join('');
 }
 let TABK='';
+let LH=null;
 function render(){
   if(!D)return;
+  SK=skyNow();
   const r=cur=parse(),tab=tabOf(r),sub=!TOP.includes(r.v)||(r.v==='questions'&&LV()!==1);
   const nav=document.querySelector('.tabs'),k=String(LV());if(TABK!==k){nav.innerHTML=tabsHTML();TABK=k}
   nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#back').hidden=!sub;$('#brand').hidden=sub;$('#ttl').hidden=!sub;$('#ttl').textContent=sub?title(r):'';
   const st=streak();$('#streak').hidden=!st;$('#streakn').textContent=st;
   document.documentElement.style.setProperty('--arz',S.set.arz||1);
+  {const th=THEME(r),RS=document.documentElement.style,ld=CSS.supports('color','light-dark(#000,#fff)');document.documentElement.dataset.tone=th.t;
+   if(r.v==='aujourdhui'&&LV()){RS.setProperty('--topbg',ld?'light-dark('+SK.P.a+',color-mix(in srgb,'+SK.P.a+' 58%,#060a1e))':SK.P.a);RS.setProperty('--topink',ld?'light-dark('+SK.P.ink+',#fff)':SK.P.ink)}else{RS.removeProperty('--topbg');RS.removeProperty('--topink')}}
   try{V.innerHTML=VIEWS[r.v](r)}catch(e){V.innerHTML='<div class="wrap stack"><section class="card"><h2>Oups</h2><p>Cette page n\'a pas pu s\'afficher.</p><a class="btn" href="#aujourdhui">Revenir à l\'accueil</a></section></div>';console.error(e)}
+  if(LH!==null&&LH!==location.hash){V.classList.remove('enter');void V.offsetWidth;V.classList.add('enter')}LH=location.hash;
+  {const mt=document.querySelector('meta[name=theme-color]');if(mt)try{mt.content=getComputedStyle($('.top')).backgroundColor}catch(e){}}
   if(PEND&&r.v==='lecture'){const el=document.getElementById('v-'+PEND);if(el){PEND=0;requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}}
 }
 const scr={};let last=location.hash,NAV=0;
@@ -1414,7 +1809,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 setInterval(()=>{let again=false;document.querySelectorAll('.cd[data-t]').forEach(el=>{const ms=+el.dataset.t-Date.now();if(ms<=0)again=true;else el.textContent='dans '+dur(ms)});if(again)render()},30000);
 
 /* ---------- actions ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=nb(m);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+let tt;function toast(m){if(/( lue?s?[ .!,]|termin|ajouté|validé|relevé|bravo|mâ châ)/i.test(m))burst();const t=$('#toast');t.textContent=nb(m);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
 const dlg=$('#dlg');
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 function setLevel(n){
@@ -1442,7 +1837,7 @@ document.addEventListener('click',e=>{
   if(a==='hd'){const n=b.dataset.n,on=isOn(S.hd,n);S.hd[n]=on?-now:now;commit();render();if(!on)toast(pcount(S.hd)===42?'Les 42 hadiths sont lus, mâ châ\' Allâh !':'Hadith '+n+' lu.');return}
   if(a==='vsnew'){VS=null;return}
   if(a==='rm'){const n=b.dataset.n,on=isOn(S.rm,n);S.rm[n]=on?-now:now;commit();render();if(!on)toast(rmRead()===30&&+n>=1&&+n<=30?'Les 30 jours du parcours sont lus, mâ châ\' Allâh !':'Leçon lue.');return}
-  if(a==='rmc'){const k=b.dataset.k,on=isOn(S.rmc,k);S.rmc[k]=on?-now:now;commit();render();return}
+  if(a==='rmc'){const k=b.dataset.k,on=isOn(S.rmc,k);S.rmc[k]=on?-now:now;commit();render();if(!on)burst();return}
   if(a==='nm'){const n=b.dataset.n,on=isOn(S.nm,n);S.nm[n]=on?-now:now;commit();render();if(!on)toast(pcount(S.nm)===NNM()?'Les '+NNM()+' noms sont connus, mâ châ\' Allâh !':'Nom ajouté à ceux que tu connais.');return}
   if(a==='nq'){if(NQZ&&NQZ.pk==null){const k=+b.dataset.k;NQZ.pk=k;if(k===NQZ.qs[NQZ.i].n)NQZ.ok++;render()}return}
   if(a==='nqn'){if(NQZ){NQZ.i++;NQZ.pk=null;render();window.scrollTo(0,0)}return}
