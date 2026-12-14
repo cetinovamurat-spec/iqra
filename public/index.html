@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iqra', l'islam pas à pas</title>
-<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, à son niveau. On y lit le Coran en arabe avec sa traduction, on suit les horaires de prière, la qibla et les invocations, la sîra, les prophètes, les noms de Dieu, le Ramadan, le tafsir et l'arabe. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment, au-dessus d'une ville de coupoles et de minarets, aux couleurs des céramiques d'Iznik.">
+<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, à son niveau. On y lit et on écoute le Coran en arabe avec sa traduction, on suit les horaires de prière, la qibla, les mosquées proches et les invocations, la sîra, les prophètes, les noms de Dieu, le Ramadan, le tafsir et l'arabe. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment, au-dessus d'une ville de coupoles et de minarets, aux couleurs des céramiques d'Iznik.">
 <meta name="theme-color" content="#1f3c9e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -573,8 +573,39 @@ main.enter{animation:enter .26s ease-out}
 .dgch{margin:0}.dgch button{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:0;border-radius:99px;background:color-mix(in srgb,var(--acc) 11%,var(--card));color:var(--acc);font:inherit;font-weight:650;font-size:14.5px}
 .stack>.sec{scroll-margin-top:calc(var(--top) + 12px)}
 </style>
+<style>
+/* le lecteur de récitation */
+.apl{position:fixed;z-index:35;left:max(10px,calc((100% - 680px)/2 + 10px));right:max(10px,calc((100% - 680px)/2 + 10px));bottom:calc(72px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;padding:7px 6px 7px 8px;border-radius:24px;background:var(--w-nt) var(--pat);color:#fff;box-shadow:0 12px 32px rgba(10,15,45,.3)}
+.apl[hidden]{display:none}
+.apt{flex:1 1 auto;min-width:0;padding:0 8px}
+.apt b{display:block;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apt small{display:block;font-size:13px;line-height:1.3;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apb{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:transparent;color:inherit}
+.apb svg{width:22px;height:22px}.apb:disabled{opacity:.35}
+.apm{width:50px;height:50px;border-radius:0;clip-path:var(--oct);background:#f2c14e;color:#151c4a}
+.apr.on{color:#f2c14e}.apr i{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:11px;font-weight:800;line-height:1}
+body.apon main{padding-bottom:calc(166px + env(safe-area-inset-bottom,0px))}
+body.apon #toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
+.vplay{display:grid;place-items:center;width:44px;height:40px;border:0;border-radius:12px;background:none;color:var(--mut)}
+.vplay svg{width:21px;height:21px}
+.lsn{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 2px;padding:9px 14px 9px 10px;border:0;border-radius:22px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--ink);text-align:left;font:inherit}
+.lsi{flex:none;display:grid;place-items:center;width:46px;height:46px;clip-path:var(--oct);background:var(--acc);color:var(--bg)}.lsi svg{width:20px;height:20px}
+.lsn b{display:block;font-size:16.5px;line-height:1.3}.lsn small{display:block;font-size:14px;line-height:1.3;color:var(--mut)}
+.lsnote{margin:14px 0 0}
+.vs .playing{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;border-radius:16px;background:color-mix(in srgb,var(--acc) 9%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.vs .playing .v{border-bottom-color:transparent}
+.sel{flex:none;max-width:56%;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+/* les mosquées proches */
+.mqbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mqr{flex:1 1 210px;margin:0}
+.mqst{padding:18px 0}
+.mqmap{margin:0;padding:14px 14px 16px;text-align:center}
+.mqmap svg{display:block;width:100%;max-width:330px;margin:0 auto;color:var(--ink)}
+.mqmap figcaption{margin-top:8px;font-size:14.5px;color:var(--mut)}
+</style>
 <nav class="tabs" aria-label="Navigation principale"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="aplayer" class="apl" hidden></div>
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="box"><h2 id="dlgt">Tout recommencer ?</h2><p>Tes jours validés, tes défis, tes sourates apprises, tes scores, ton plan de lecture, tes favoris et ton journal seront effacés. Ton niveau et ta ville sont conservés. Cette action est définitive.</p><div class="acts"><button class="btn2" data-a="dlg-close">Annuler</button><button class="btn dangerf" data-a="reset-ok">Réinitialiser</button></div></div></div>
 
 <script>/*! adhan-js 4.4.6 | MIT License | Copyright (c) 2016 Batoul Apps | https://github.com/batoulapps/adhan-js */
@@ -842,12 +873,12 @@ function vSurah0(r){
   const s=D.sur[r.id];if(SV.id!==s.id)SV={id:s.id,mem:false,rev:new Set()};
   const on=isOn(S.memo,s.id),st=S.set,B=D.meta.basmala,i=D.surahs.indexOf(s),pv=D.surahs[i-1],nx=D.surahs[i+1];
   const cls=[st.ar?'':'hideA',st.ph?'':'hideP',st.fr?'':'hideF',SV.mem?'mem':''].join(' ');
-  const vs=s.verses.map(v=>v.lines?v.lines.map((l,j)=>vline(v.n+'-'+j,l,j===0?v.n:null)).join(''):vline(String(v.n),v,v.n)).join('');
+  const vs=s.verses.map(v=>'<div data-av="'+s.n+':'+v.n+'">'+(v.lines?v.lines.map((l,j)=>vline(v.n+'-'+j,l,j===0?v.n:null)).join(''):vline(String(v.n),v,v.n))+'</div>').join('');
   return'<section class="band pagehead sh"><div class="wrap"><p class="big ar" lang="ar">'+esc(s.arname)+'</p><h1>'+fmt(s.name)+'</h1><p>'+fmt(s.mean)+'</p><p class="chips"><span>'+fmt(s.ref||'Sourate '+s.n)+'</span><span>'+(s.id==='kursi'?'1 verset':pl(nv(s),'verset')+(s.upto?' sur 19':''))+'</span><span>'+esc(s.place)+'</span></p></div></section>'
    +'<div class="wrap"><p class="intro">'+fmt(s.intro)+'</p>'
-   +'<div class="tools" role="toolbar" aria-label="Affichage des versets">'+tg('ar','Arabe',st.ar)+tg('ph','Phonétique',st.ph)+tg('fr','Sens',st.fr)+'<button class="tg" data-a="mem" aria-pressed="'+SV.mem+'">Mémoriser</button></div>'
+   +(INCL?'<p class="src lsnote">'+fmt('La récitation audio s\'écoute dans la version installée de l\'application.')+'</p>':'<button class="lsn" data-a="aps"><span class="lsi">'+I.play+'</span><span><b>Écouter la sourate</b><small>'+esc(recOf()[2])+'</small></span></button>')+'<div class="tools" role="toolbar" aria-label="Affichage des versets">'+tg('ar','Arabe',st.ar)+tg('ph','Phonétique',st.ph)+tg('fr','Sens',st.fr)+'<button class="tg" data-a="mem" aria-pressed="'+SV.mem+'">Mémoriser</button></div>'
    +(SV.mem?'<p class="note">'+I.info+'<span>'+fmt('Mode mémorisation : récite chaque verset de mémoire en t\'aidant du sens, puis touche « Afficher » pour vérifier.')+'</span></p>':'')
-   +'<div class="vs '+cls+'">'+(s.basmala?'<div class="bsm"><p class="qa" lang="ar" dir="rtl">'+esc(B.ar)+'</p><p class="ph">'+phs(B.ph)+'</p><p class="fr">'+fmt(B.fr)+'</p></div>':'')+vs+'</div>'
+   +'<div class="vs '+cls+'">'+(s.basmala?'<div class="bsm" data-av="'+s.n+':0"><p class="qa" lang="ar" dir="rtl">'+esc(B.ar)+'</p><p class="ph">'+phs(B.ph)+'</p><p class="fr">'+fmt(B.fr)+'</p></div>':'')+vs+'</div>'
    +'<section class="card keepc"><h3>Ce qu\'il faut retenir</h3>'+dots(s.keep)+'</section>'
    +'<button class="btn wide'+(on?' ok':'')+'" data-a="memo" data-id="'+esc(s.id)+'" aria-pressed="'+on+'">'+(on?I.check+'Je la connais par cœur':'Je la connais par cœur')+'</button>'
    +'<div class="pn">'+(pv?'<a class="btn2" href="#sourate-'+esc(pv.id)+'">'+fmt(pv.name)+'</a>':'<span></span>')+(nx?'<a class="btn2" href="#sourate-'+esc(nx.id)+'">'+fmt(nx.name)+'</a>':'<span></span>')+'</div>'
@@ -1013,7 +1044,7 @@ function vHome1(){
 function vHome3(){
   const L=S.set.loc,nx=L?nextPrayer():null;
   const top=skyHero(nx?{k:'Prochaine prière · '+esc(L.name),t:esc(PN(nx.k)),s:hm(nx.t,L.tz)+(nx.tomorrow?' demain':'')+', '+cdSpan(nx.t)}:{k:'Pratiquer',t:'As-salâmou \'alaykoum',s:fmt('Choisis ta ville pour afficher les horaires de prière.'),link:'<a class="hlink" href="#ville">Choisir ma ville</a>'});
-  return top+'<div class="wrap stack">'+rmTop()+(nx?prayerCard(false):prayerCard(false))+dkNow()+reviewCard()+'<div class="list" style="padding-top:0">'+resumeCard()+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+'</div>'+votdCard()+nomCard()+rmEnd()
+  return top+'<div class="wrap stack">'+rmTop()+(nx?prayerCard(false):prayerCard(false))+dkNow()+reviewCard()+'<div class="list" style="padding-top:0">'+resumeCard()+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+row('mosquees',MI.pin,'Les mosquées proches','Autour de ta ville')+'</div>'+votdCard()+nomCard()+rmEnd()
    +(curDay()<=30?'<div class="list" style="padding-top:0">'+row('parcours',MI.path,'Le parcours de 30 jours','Jour '+Math.min(curDay(),30)+' · une connaissance, une lettre, un défi')+'</div>':'')+'</div>';
 }
 function vToday(){const l=LV();if(!l)return vWelcome();if(l===1)return vHome1();if(l===2)return vPath(true);if(l===3)return vHome3();return vHome4()}
@@ -1048,12 +1079,12 @@ function vLecture(r){
   if(!q)return hd+'<div class="wrap"><p class="mut" style="padding:26px 0">'+(QERR?'La sourate n\'a pas pu être chargée. Vérifie ta connexion, puis réessaie.':'Chargement de la sourate…')+'</p></div>';
   const sj=new Set(D.meta.sajda),cls=[st.ar?'':'hideA',st.tr?'':'hideT',SV2.mem?'mem':''].join(' ');
   const vs=q.a.map((a,i)=>{const v=i+1,key='L'+s.n+'-'+v,on=!!(b&&b.s===s.n&&b.v===v),sjd=sj.has(s.n+':'+v);
-    return'<div class="v'+(SV2.rev.has(key)?' rev':'')+(on?' bmd':'')+'" id="v-'+v+'"><div class="vt"><span class="num'+(v>99?' n3':'')+'">'+I.star+'<b>'+v+'</b></span><p class="qa" lang="ar" dir="rtl">'+esc(a)+(sjd?' <span class="sjm" aria-hidden="true">۩</span>':'')+'</p><button class="reveal" data-a="rev2" data-k="'+key+'">Afficher le verset '+v+'</button></div><p class="tr">'+trf(q.t[i],s.n)+'</p><div class="vbar">'+(sjd?'<small class="mut">Verset de prosternation</small>':'')+'<button class="bmk'+(on?' on':'')+'" data-a="bm" data-s="'+s.n+'" data-v="'+v+'" aria-pressed="'+on+'" aria-label="Marque-page au verset '+v+'">'+(on?I.bmF:I.bm)+'</button></div></div>'}).join('');
+    return'<div class="v'+(SV2.rev.has(key)?' rev':'')+(on?' bmd':'')+'" id="v-'+v+'" data-av="'+s.n+':'+v+'"><div class="vt"><span class="num'+(v>99?' n3':'')+'">'+I.star+'<b>'+v+'</b></span><p class="qa" lang="ar" dir="rtl">'+esc(a)+(sjd?' <span class="sjm" aria-hidden="true">۩</span>':'')+'</p><button class="reveal" data-a="rev2" data-k="'+key+'">Afficher le verset '+v+'</button></div><p class="tr">'+trf(q.t[i],s.n)+'</p><div class="vbar">'+(sjd?'<small class="mut">Verset de prosternation</small>':'')+(INCL?'':'<button class="vplay" data-a="apv" data-sv="'+s.n+':'+v+'" aria-label="Écouter le verset '+v+'">'+I.vol+'</button>')+'<button class="bmk'+(on?' on':'')+'" data-a="bm" data-s="'+s.n+'" data-v="'+v+'" aria-pressed="'+on+'" aria-label="Marque-page au verset '+v+'">'+(on?I.bmF:I.bm)+'</button></div></div>'}).join('');
   const pv=D.sm[s.n-2],nx=D.sm[s.n];
   return hd+'<div class="wrap">'+(s.rich?'<p class="note">'+I.info+'<span>'+fmt('Cette sourate a aussi une page pour l\'apprendre, avec la phonétique et un sens simplifié.')+' <a href="#sourate-'+esc(s.rich)+'">L\'ouvrir</a></span></p>':'')+tfNote(s.n)
-   +'<div class="tools" role="toolbar" aria-label="Affichage des versets">'+tg('ar','Arabe',st.ar)+tg('tr','Traduction',st.tr)+'<button class="tg" data-a="mem2" aria-pressed="'+SV2.mem+'">Mémoriser</button></div>'
+   +(INCL?'<p class="src lsnote">'+fmt('La récitation audio s\'écoute dans la version installée de l\'application.')+'</p>':'<button class="lsn" data-a="aps"><span class="lsi">'+I.play+'</span><span><b>Écouter la sourate</b><small>'+esc(recOf()[2])+'</small></span></button>')+'<div class="tools" role="toolbar" aria-label="Affichage des versets">'+tg('ar','Arabe',st.ar)+tg('tr','Traduction',st.tr)+'<button class="tg" data-a="mem2" aria-pressed="'+SV2.mem+'">Mémoriser</button></div>'
    +(SV2.mem?'<p class="note">'+I.info+'<span>'+fmt('Mode mémorisation : récite chaque verset de mémoire, puis touche « Afficher » pour vérifier.')+'</span></p>':'')
-   +'<div class="vs '+cls+'">'+(s.n!==1&&s.n!==9?'<div class="bsm"><p class="qa" lang="ar" dir="rtl">'+esc(D.meta.basmala.ar)+'</p></div>':'')+(s.n===9?'<p class="note">'+I.info+'<span>'+fmt('At-Tawba est la seule sourate qui ne commence pas par la basmala.')+'</span></p>':'')+vs+'</div>'
+   +'<div class="vs '+cls+'">'+(s.n!==1&&s.n!==9?'<div class="bsm" data-av="'+s.n+':0"><p class="qa" lang="ar" dir="rtl">'+esc(D.meta.basmala.ar)+'</p></div>':'')+(s.n===9?'<p class="note">'+I.info+'<span>'+fmt('At-Tawba est la seule sourate qui ne commence pas par la basmala.')+'</span></p>':'')+vs+'</div>'
    +'<div class="pn">'+(pv?'<a class="btn2" href="#lecture-'+pv.n+'">'+fmt(pv.name)+'</a>':'<span></span>')+(nx?'<a class="btn2" href="#lecture-'+nx.n+'">'+fmt(nx.name)+'</a>':'<span></span>')+'</div>'
    +'<p class="src" style="margin-top:18px">'+fmt('Texte arabe : Tanzil Project (tanzil.net). Traduction : Muhammad Hamidullah, publiée par QuranEnc (quranenc.com), version 1.0.0.')+'</p></div>';
 }
@@ -1089,7 +1120,7 @@ function vPratique(){
   const L=S.set.loc,q=qibla();
   return head('صَلَاة','Pratique','Horaires de prière, qibla, invocations et calendrier.')+'<div class="wrap stack">'+prayerCard(false)
    +(L&&q!=null?'<a class="card qc" href="#qibla">'+compassSVG(q,'cmps')+'<span><span class="cat">Qibla</span><b>'+Math.round(q)+'° · vers le '+dir8(q)+'</b><small>'+fmt('Depuis '+cityName(L))+'</small></span></a>':'')
-   +'<div class="list" style="padding-top:0">'+row('invocations',MI.hands,'Invocations','Matin et soir, après la prière, au quotidien')+row('tasbih',MI.beads,'Tasbîh','Un compteur pour tes glorifications')+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+rmRow()+row('module-calendrier',MI.moon,'Calendrier hégirien','Les mois, les fêtes, Ramadan')+row('module-priere',MI.prayer,'La prière pas à pas','Ablutions, gestes et paroles')+row('zakat-calcul',MI.coin,'Calculer ma zakât','Une estimation à partir de ton épargne')+row('journal',MI.pen,'Mon journal','Tes notes, privées')+'</div>'+ramadanCard()+'</div>';
+   +'<div class="list" style="padding-top:0">'+row('mosquees',MI.pin,'Les mosquées proches','Autour de ta ville, d\'après OpenStreetMap')+row('invocations',MI.hands,'Invocations','Matin et soir, après la prière, au quotidien')+row('tasbih',MI.beads,'Tasbîh','Un compteur pour tes glorifications')+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+rmRow()+row('module-calendrier',MI.moon,'Calendrier hégirien','Les mois, les fêtes, Ramadan')+row('module-priere',MI.prayer,'La prière pas à pas','Ablutions, gestes et paroles')+row('zakat-calcul',MI.coin,'Calculer ma zakât','Une estimation à partir de ton épargne')+row('journal',MI.pen,'Mon journal','Tes notes, privées')+'</div>'+ramadanCard()+'</div>';
 }
 let CQ='';
 function cityHits(q){q=strip(q).trim();if(!q)return Array.from({length:Math.min(25,CT.length)},(_,i)=>i);const a=[],b=[];for(let i=0;i<CT.length;i++){const c=CT[i],n=strip(c[0]),al=c[7]?strip(c[7]):'';if(n.startsWith(q)||al.startsWith(q)){a.push(i);if(a.length>=40)break}else if(b.length<40&&(n.includes(q)||al.includes(q)))b.push(i)}return a.concat(b).slice(0,40)}
@@ -1265,13 +1296,13 @@ function vZakat(){
 /* niveau 4 et plus : l'accueil d'étude */
 function deepRows(){return row('tafsir',MI.tafsir,'Le tafsir des sourates',tfSub())+row('arabe',MI.gram,'Comprendre l\'arabe du Coran',pcount(S.gr)+' leçons terminées sur '+NG())+row('hadiths',MI.quote,'Les 40 hadiths de Nawawî',pcount(S.hd)+' lus sur 42')+row('vocabulaire',MI.cards,'Le vocabulaire du Coran',vknown()+' mots maîtrisés sur '+D.meta.vocab.n)+row('revisions',MI.repeat,'Révisions des sourates',pl(mrDue().length,'sourate à réviser','sourates à réviser')+' aujourd\'hui')}
 function vHome4(){
-  const lv=LV(),soon={4:['Les mosquées proches de chez toi','La récitation audio'],5:['Sciences du Coran','Sciences du hadith','Fondements du fiqh','Textes classiques commentés'],6:['Corpus et chaînes de transmission','Fiqh comparé des quatre écoles','Histoire de l\'islam','Bibliothèque de textes classiques']}[lv]||[];
+  const lv=LV(),soon={4:[],5:['Sciences du Coran','Sciences du hadith','Fondements du fiqh','Textes classiques commentés'],6:['Corpus et chaînes de transmission','Fiqh comparé des quatre écoles','Histoire de l\'islam','Bibliothèque de textes classiques']}[lv]||[];
   const due=vdue().length+vRoom();
   return skyHero({k:esc(D.meta.levels[lv-1].name),t:'Étudier le Coran',s:fmt('Le texte arabe d\'abord, la traduction à côté, et chaque jour un peu de vocabulaire.'),link:'<a class="hlink" href="#recherche">Rechercher dans le Coran</a>'})
    +'<div class="wrap stack">'+rmTop()+reviewCard()
    +(due?'<section class="card"><p class="cat">Vocabulaire du jour</p><h3>'+pl(due,'mot à réviser','mots à réviser')+'</h3><p class="mut">'+fmt('Quelques minutes pour reconnaître les mots les plus fréquents du Coran.')+'</p><div class="acts"><a class="btn" href="#vocabulaire-revision" data-a="vsnew">Réviser</a></div></section>':'')
    +'<div class="list" style="padding-top:0">'+resumeCard()+siraRow()+cpRow()+ppRow()+nmRow()+deepRows()+row('module-tajwid',MI.book,'Le tajwid','Les règles de récitation, avec exemples')+'</div>'+votdCard()+nomCard()+prayerCard(true)+rmEnd()
-   +'<section class="card"><p class="cat">En préparation pour ton niveau</p><h3>Bientôt dans Iqra\'</h3>'+dots(soon)+'</section></div>';
+   +(soon.length?'<section class="card"><p class="cat">En préparation pour ton niveau</p><h3>Bientôt dans Iqra\'</h3>'+dots(soon)+'</section>':'')+'</div>';
 }
 
 /* ---------- cours d'arabe : comprendre la langue du Coran ---------- */
@@ -1652,7 +1683,7 @@ const MODEM={'islam-clair':'mosque',fondements:'glass',foi:'stars',prophete:'pal
 const GRT={'Découvrir l\'islam':'tq','Pratiquer':'br','Vivre sa foi':'sd','Approfondir':'lp'};
 const THM={apprendre:'tq lamp',questions:'tq lamp',lire:'tq qalam',lettre:'tq',quiz:'tq',parcours:'tq glass',jour:'tq',
  coran:'lp book',sourate:'lp',lecture:'lp',recherche:'lp book',plan:'lp book',tafsir:'lp book',tafsir1:'lp',revisions:'lp book',vocabulaire:'lp qalam','vocabulaire-revision':'lp qalam',
- pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam','zakat-calcul':'br scale',
+ pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam','zakat-calcul':'br scale',mosquees:'br mosque',
  progres:'nt glass',niveau:'nt glass',bienvenue:'nt glass',ramadan:'nt lantern',rmd:'nt lantern',
  sira:'sd palms',sira1:'sd palms',compagnons:'sd palms',comp1:'sd',prophetes:'lp stars',proph1:'lp',noms:'lp glass',nom1:'lp','noms-quiz':'lp glass',
  hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam'};
@@ -1721,6 +1752,126 @@ function vDuasCoran(){
    +c.items.map((it,i)=>(it.g!==g?(g=it.g,'<h2 class="sec" id="dg'+g+'">'+esc(c.groups[g])+'</h2>'):'')+dkItem(it,'coran-'+i)).join('')
    +'<p class="src">'+fmt('Textes arabes : le Coran, d\'après le texte de Tanzil, avec la traduction de Muhammad Hamidullah. Phonétique rédigée pour l\'application, à relire avec un imam.')+'</p></div>';
 }
+/* ---------- écouter le Coran, trouver une mosquée ---------- */
+const INCL=/claude/.test(location.hostname);
+Object.assign(I,{
+ play:ic('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
+ pause:ic('<path d="M8.5 5v14M15.5 5v14" stroke-width="3.2"/>'),
+ next:ic('<path d="M5.5 5.5v13l9-6.5z" fill="currentColor"/><path d="M18 5v14" stroke-width="2.6"/>'),
+ rep:ic('<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-2a4 4 0 0 1 4-4h12M7 21.5l-3-3 3-3"/><path d="M20 12.5v2a4 4 0 0 1-4 4H4"/>'),
+ x:ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+ vol:ic('<path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/>')
+});
+const RECS=[['ar.alafasy',128,'Mishary Alafasy','Voix claire et douce'],['ar.husary',128,'Mahmoud Al-Husary','Lent et très articulé, idéal pour apprendre'],['ar.abdulsamad',64,'Abdul Basit Abd as-Samad','Voix ample, rythme posé'],['ar.minshawi',128,'Mohamed Al-Minshawi','Récitation émouvante et mesurée'],['ar.mahermuaiqly',128,'Maher Al-Muaiqly','Récitation fluide']];
+const recOf=()=>RECS.find(r=>r[0]===S.set.rec)||RECS[0];
+let OFF=null;
+const gid=(s,v)=>{if(!OFF){OFF=[0];for(const m of D.sm)OFF.push(OFF[OFF.length-1]+m.nv)}return OFF[s-1]+v};
+const aurl=(s,v)=>{const r=recOf();return'https://cdn.islamic.network/quran/audio/'+r[1]+'/'+r[0]+'/'+(v?gid(s,v):1)+'.mp3'};
+
+/* le lecteur : verset par verset, avec le verset en cours surligné */
+const AP={q:[],i:0,rep:0,left:0,on:false,h:''};let AU=null,AN=null;
+const apQueue=()=>[...V.querySelectorAll('[data-av]')].map(e=>e.dataset.av.split(':').map(Number));
+function apStart(sv){
+  if(INCL){toast('La récitation s\'écoute dans la version installée de l\'application.');return}
+  const q=apQueue();if(!q.length)return;
+  let i=sv?q.findIndex(([s,v])=>s===sv[0]&&v===sv[1]):0;if(i<0)i=0;
+  AP.q=q;AP.i=i;AP.left=AP.rep;AP.h=location.hash;apLoad(true);
+}
+function apLoad(play){
+  if(!AU){AU=new Audio();AU.preload='auto';
+    AU.addEventListener('ended',apEnded);
+    AU.addEventListener('play',()=>{AP.on=true;apUI()});AU.addEventListener('pause',()=>{AP.on=false;apUI()});
+    AU.addEventListener('error',()=>{if(!AU.getAttribute('src'))return;apStop();toast('La récitation n\'a pas pu être chargée. Vérifie ta connexion.')})}
+  const[s,v]=AP.q[AP.i];AU.src=aurl(s,v);
+  if(play){try{const p=AU.play();if(p&&p.catch)p.catch(()=>{AP.on=false;apUI()})}catch(e){}}
+  const n=AP.q[AP.i+1];if(n){if(!AN){AN=new Audio();AN.preload='auto'}AN.src=aurl(n[0],n[1])}
+  apUI();apHi(true);apMeta();
+}
+function apEnded(){
+  if(AP.rep===99||AP.left>1){if(AP.rep!==99)AP.left--;AU.currentTime=0;AU.play().catch(()=>{});return}
+  if(AP.i<AP.q.length-1){AP.i++;AP.left=AP.rep;apLoad(true)}else{AP.on=false;apUI();apHi(false)}
+}
+function apStep(d){const i=AP.i+d;if(i<0||i>=AP.q.length)return;AP.i=i;AP.left=AP.rep;apLoad(true)}
+function apStop(){AP.q=[];AP.on=false;if(AU){AU.pause();AU.removeAttribute('src');try{AU.load()}catch(e){}}apUI();apHi(false)}
+function apUI(){
+  const el=document.getElementById('aplayer');if(!el)return;
+  if(!AP.q.length){el.hidden=true;document.body.classList.remove('apon');return}
+  const[s,v]=AP.q[AP.i],sm=D.sm[s-1],r=recOf(),rl=AP.rep===99?'en boucle':AP.rep?AP.rep+' fois':'non';
+  el.hidden=false;document.body.classList.add('apon');
+  el.innerHTML='<button class="apb apm" data-a="app" aria-label="'+(AP.on?'Pause':'Écouter')+'">'+(AP.on?I.pause:I.play)+'</button>'
+   +'<div class="apt"><b>'+fmt(sm.name+' · '+(v?'verset '+v:'basmala'))+'</b><small>'+esc(r[2])+(AP.q.length>1?' · '+(AP.i+1)+' sur '+AP.q.length:'')+'</small></div>'
+   +'<button class="apb apr'+(AP.rep?' on':'')+'" data-a="apr" aria-label="Répéter chaque verset : '+rl+'">'+I.rep+(AP.rep?'<i>'+(AP.rep===99?'∞':AP.rep)+'</i>':'')+'</button>'
+   +'<button class="apb" data-a="apn" aria-label="Verset suivant"'+(AP.i<AP.q.length-1?'':' disabled')+'>'+I.next+'</button>'
+   +'<button class="apb" data-a="apx" aria-label="Fermer le lecteur">'+I.x+'</button>';
+}
+function apHi(scroll){
+  V.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
+  if(!AP.q.length||location.hash!==AP.h)return;
+  const[s,v]=AP.q[AP.i],el=V.querySelector('[data-av="'+s+':'+v+'"]');
+  if(el){el.classList.add('playing');if(scroll)try{el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){}}
+}
+function apMeta(){
+  try{if(!('mediaSession' in navigator)||typeof MediaMetadata==='undefined')return;const[s,v]=AP.q[AP.i],sm=D.sm[s-1];
+    navigator.mediaSession.metadata=new MediaMetadata({title:sm.name+' · '+(v?'verset '+v:'basmala'),artist:recOf()[2],album:'Iqra\'',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    if(!apMeta.h){apMeta.h=1;const ms=navigator.mediaSession;ms.setActionHandler('play',()=>AU&&AU.play());ms.setActionHandler('pause',()=>AU&&AU.pause());ms.setActionHandler('nexttrack',()=>apStep(1));ms.setActionHandler('previoustrack',()=>apStep(-1))}
+  }catch(e){}
+}
+const recSel=()=>'<select id="recsel" class="sel" aria-label="Récitateur">'+RECS.map(r=>'<option value="'+r[0]+'"'+(r===recOf()?' selected':'')+'>'+esc(r[2])+'</option>').join('')+'</select>';
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='recsel'){S.set.rec=e.target.value;S.st=Date.now();commit();render();toast('Récitateur : '+recOf()[2]+'.');if(AP.q.length&&AU)apLoad(!AU.paused)}});
+
+/* les mosquées autour de la ville, ou de la position, d'après OpenStreetMap */
+const MQ={k:'',st:'',items:[],t:0,here:null,r:5};
+const mqCenter=()=>MQ.here||(S.set.loc?{lat:S.set.loc.lat,lng:S.set.loc.lng,name:S.set.loc.name}:null);
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))};
+const brg=(a,b,c,d)=>{const r=Math.PI/180;return Math.atan2(Math.sin((d-b)*r)*Math.cos(c*r),Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r))};
+const km=d=>d<1?(Math.round(d*100)*10)+' m':(Math.round(d*10)/10).toString().replace('.',',')+' km';
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const mqDir=m=>IOS?'https://maps.apple.com/?daddr='+m.lat+','+m.lng:'https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lng;
+function mqLoad(){
+  const c=mqCenter();if(!c||INCL)return;
+  const la=+(+c.lat).toFixed(3),ln=+(+c.lng).toFixed(3),k=la+','+ln+','+MQ.r;
+  if(MQ.k===k)return;
+  MQ.k=k;MQ.items=[];MQ.st='load';
+  try{const o=(JSON.parse(localStorage.getItem('iqra.mq')||'{}')||{})[k];if(o&&Date.now()-o.t<7*864e5){MQ.items=o.items;MQ.t=o.t;MQ.st='ok';return}}catch(e){}
+  const q='[out:json][timeout:25];nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+MQ.r*1000+','+la+','+ln+');out center;';
+  (async()=>{
+    let els=null;
+    for(const u of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
+      try{const res=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(res.ok){els=(await res.json()).elements||[];break}}catch(e){}}
+    if(MQ.k!==k)return;
+    if(!els)MQ.st='err';
+    else{MQ.items=els.map(e=>{const p=e.center||e,t=e.tags||{};if(p.lat==null||p.lon==null)return null;
+        const ad=[[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '),[t['addr:postcode'],t['addr:city']].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+        return{n:String(t.name||t['name:fr']||''),a:ad,lat:+p.lat,lng:+p.lon,d:hav(la,ln,p.lat,p.lon),b:brg(la,ln,p.lat,p.lon)}}).filter(Boolean).sort((x,y)=>x.d-y.d).slice(0,40);
+      MQ.st='ok';MQ.t=Date.now();try{let o=JSON.parse(localStorage.getItem('iqra.mq')||'{}');if(!o||typeof o!=='object'||Array.isArray(o)||o.k)o={};o[k]={t:MQ.t,items:MQ.items};const ks=Object.keys(o).sort((x,y)=>o[y].t-o[x].t);for(const x of ks.slice(6))delete o[x];localStorage.setItem('iqra.mq',JSON.stringify(o))}catch(e){}}
+    if(cur.v==='mosquees')render();
+  })();
+}
+function mqRadar(){
+  const R=MQ.r,P=128;let o='<circle cx="150" cy="150" r="'+P+'" fill="none" stroke="currentColor" stroke-opacity=".2"/><circle cx="150" cy="150" r="'+P/2+'" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 5"/>'
+   +'<path d="M150,16V284M16,150H284" stroke="currentColor" stroke-opacity=".08"/><text x="150" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity=".65">N</text>'
+   +'<text x="'+(150+P*.74)+'" y="'+(150-P*.74-4)+'" font-size="11.5" fill="currentColor" fill-opacity=".6">'+R+' km</text><text x="'+(150+P*.37)+'" y="'+(150-P*.37-4)+'" font-size="11.5" fill="currentColor" fill-opacity=".6">'+String(R/2).replace('.',',')+' km</text>';
+  MQ.items.slice(0,15).map((m,i)=>[m,i]).reverse().forEach(([m,i])=>{const r=Math.min(m.d/R,1)*P,x=150+r*Math.sin(m.b),y=150-r*Math.cos(m.b);
+    o+='<path d="'+star8(x,y,10)+'" fill="var(--acc)" stroke="var(--card)" stroke-width="1.5"/><text x="'+f1(x)+'" y="'+f1(y+3.8)+'" text-anchor="middle" font-size="10" font-weight="800" fill="var(--bg)">'+(i+1)+'</text>'});
+  o+='<path d="'+star8(150,150,8)+'" fill="var(--red)"/>';
+  return'<figure class="card mqmap"><svg viewBox="0 0 300 300" role="img" aria-label="Les mosquées les plus proches, placées selon leur direction et leur distance">'+o+'</svg><figcaption>'+fmt('Le point rouge : '+(MQ.here?'ta position':'le centre de '+mqCenter().name)+'. Les étoiles : les mosquées les plus proches, numérotées comme dans la liste.')+'</figcaption></figure>';
+}
+function vMosques(){
+  const c=mqCenter();
+  const hd=head('مَسَاجِد','Les mosquées proches',c?'Autour de '+(MQ.here?'ta position':c.name)+', d\'après la carte libre OpenStreetMap.':'D\'après la carte libre OpenStreetMap.');
+  if(!c)return hd+'<div class="wrap stack"><section class="card"><h3>Choisis ta ville</h3><p>'+fmt('La recherche se fait autour de la ville que tu as choisie pour les horaires de prière.')+'</p><div class="acts"><a class="btn" href="#ville">Choisir ma ville</a></div></section></div>';
+  const osm='https://www.openstreetmap.org/search?query='+encodeURIComponent('mosquée')+'#map=14/'+(+c.lat).toFixed(4)+'/'+(+c.lng).toFixed(4);
+  if(INCL)return hd+'<div class="wrap stack"><section class="card"><h3>Ouvrir la carte</h3><p>'+fmt('Dans claude.ai, l\'application ne peut pas interroger la carte en direct : la liste des mosquées s\'affiche dans la version installée. Ici, tu peux ouvrir la carte autour de '+c.name+'.')+'</p><div class="acts"><a class="btn" href="'+esc(osm)+'" target="_blank" rel="noopener">Ouvrir la carte</a></div></section></div>';
+  mqLoad();
+  const bar='<div class="mqbar"><div class="seg2 mqr" role="group" aria-label="Distance">'+[2,5,10].map(r=>'<button data-a="mqr" data-r="'+r+'" aria-pressed="'+(MQ.r===r)+'">'+r+' km</button>').join('')+'</div>'
+   +'<button class="btn2" data-a="mqgeo">'+MI.pin+(MQ.here?'Autour de ma ville':'Autour de ma position')+'</button></div>';
+  let body;
+  if(MQ.st==='err')body='<section class="card"><h3>La recherche n\'a pas abouti</h3><p>'+fmt('Vérifie ta connexion, puis réessaie. Tu peux aussi ouvrir la carte.')+'</p><div class="acts"><button class="btn" data-a="mqf">Réessayer</button><a class="btn2" href="'+esc(osm)+'" target="_blank" rel="noopener">Ouvrir la carte</a></div></section>';
+  else if(MQ.st!=='ok')body='<p class="mut mqst">'+fmt('Recherche des mosquées dans un rayon de '+MQ.r+' km…')+'</p>';
+  else if(!MQ.items.length)body='<section class="card"><h3>Aucune mosquée trouvée</h3><p>'+fmt('La carte n\'indique aucune mosquée dans un rayon de '+MQ.r+' km. Essaie une distance plus grande.')+'</p></section>';
+  else body=mqRadar()+'<div class="list">'+MQ.items.map((m,i)=>'<a class="row" href="'+esc(mqDir(m))+'" target="_blank" rel="noopener"><span class="num'+(i>=99?' n3':'')+'">'+I.star+'<b>'+(i+1)+'</b></span><span><b>'+esc(m.n||'Mosquée ou salle de prière')+'</b><small>'+esc((m.a?m.a+' · ':'')+km(m.d))+'</small></span><span class="chev">'+I.chev+'</span></a>').join('')+'</div>';
+  return hd+'<div class="wrap stack">'+bar+body+'<p class="src">'+fmt('Données © contributeurs OpenStreetMap (licence ODbL). La carte est complétée par des bénévoles : une mosquée peut manquer, et ses horaires font foi. Touche une mosquée pour obtenir l\'itinéraire. Pour la recherche, la position, arrondie à une centaine de mètres, est envoyée au service Overpass d\'OpenStreetMap.')+'</p></div>';
+}
 /* ---------- profil ---------- */
 const BADGES=[
  ['Premier pas','Valider le jour 1',()=>!!S.done[1]],['Une semaine','Valider 7 jours',()=>nDone()>=7],['Mi-parcours','Valider 15 jours',()=>nDone()>=15],['Parcours complet','Valider les 30 jours',()=>nDone()>=30],
@@ -1739,7 +1890,7 @@ function vProg(){
    +'<div class="stats">'+stat(st,st>1?'jours d\'affilée':'jour d\'affilée')+stat(bs,'meilleure série')+stat(nm,nm>1?'sourates par cœur':'sourate par cœur')+stat(nj,'juz\' lus sur 30')+stat(nl,nl>1?'lettres découvertes':'lettre découverte')+stat(nq,nq>1?'quiz terminés':'quiz terminé')+'</div>'
    +'<section class="card"><h3>Badges</h3><div class="badges">'+BADGES.map((b,i)=>{const on=b[2]();return'<div class="badge'+(on?'':' off')+'">'+(on?I.starF(BC[i%3]):I.star)+'<b>'+fmt(b[0])+'</b><small>'+fmt(b[1])+'</small></div>'}).join('')+'</div></section>'
    +'<section class="card"><h3>Réglages</h3><div class="set"><span><b>Taille du texte arabe</b></span><div class="seg" role="group" aria-label="Taille du texte arabe">'+[[1,'أ'],[1.2,'أ+'],[1.4,'أ++']].map(([v,l])=>'<button data-a="arz" data-v="'+v+'" aria-pressed="'+(S.set.arz===v)+'">'+l+'</button>').join('')+'</div></div>'
-   +sw('ph','Afficher la phonétique','La prononciation en lettres latines, sous le texte arabe.')+sw('fr','Afficher le sens simplifié','La reformulation en français simple, dans les sourates à apprendre.')+sw('tr','Afficher la traduction','La traduction de Muhammad Hamidullah, dans le Coran complet.')+sw('free','Mode libre','Ouvre les 30 jours du parcours sans attendre le lendemain.')
+   +sw('ph','Afficher la phonétique','La prononciation en lettres latines, sous le texte arabe.')+sw('fr','Afficher le sens simplifié','La reformulation en français simple, dans les sourates à apprendre.')+sw('tr','Afficher la traduction','La traduction de Muhammad Hamidullah, dans le Coran complet.')+'<div class="set"><span><b>Récitateur</b><small>'+fmt(INCL?'Pour écouter le Coran dans la version installée de l\'application.':recOf()[3])+'</small></span>'+recSel()+'</div>'+sw('free','Mode libre','Ouvre les 30 jours du parcours sans attendre le lendemain.')
    +'<div class="set"><span><b>Horaires de prière</b><small>'+fmt(L?cityName(L)+' · '+meth().t:'Aucune ville choisie')+'</small></span><a class="btn2" href="#ville">'+(L?'Modifier':'Choisir')+'</a></div></section>'
    +'<section class="card"><h3>À propos et sources</h3>'+D.meta.about.map(p=>'<p>'+fmt(p)+'</p>').join('')+'<p><a href="https://tanzil.net">tanzil.net</a> · <a href="https://quranenc.com/fr/home">quranenc.com</a> · <a href="https://sunnah.com">sunnah.com</a> · <a href="https://github.com/batoulapps/adhan-js">adhan</a> · <a href="https://www.geonames.org">geonames.org</a></p><p class="src">'+fmt(ok?'Ta progression est enregistrée sur ton compte : tu la retrouves sur tous tes appareils.':'Ta progression est enregistrée sur cet appareil.')+'</p></section>'
    +'<button class="btn2 danger wide" data-a="reset">Réinitialiser ma progression</button></div>';
@@ -1749,8 +1900,8 @@ function vProg(){
 const TOP=['aujourdhui','apprendre','coran','pratique','progres','questions'];
 const VIEWS={aujourdhui:vToday,parcours:()=>vPath(false),jour:vDay,apprendre:vLearn,module:vModule,coran:vCoran,sourate:vSurah,lecture:vLecture,recherche:vSearch,plan:vPlan,
  lire:vRead,lettre:vLetter,progres:vProg,quiz:vQuiz,pratique:vPratique,ville:vCity,methode:vMethod,qibla:vQibla,invocations:vAdhkarList,adhkar:vAdhkar,tasbih:vTasbih,
- journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
-const SIMPLE=['ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
+ journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
+const SIMPLE=['mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
 let cur={v:'aujourdhui'};
 function parse(){
   const h=location.hash.slice(1);let m;
@@ -1782,13 +1933,13 @@ function tabOf(r){
   if(v==='quiz')return QUIZ[r.id].tab==='lire'?'apprendre':QUIZ[r.id].tab;
   if(['sourate','lecture','recherche','plan'].includes(v))return'coran';
   if(['ramadan','rmd'].includes(v))return'pratique';
-  if(['ville','methode','qibla','invocations','adhkar','tasbih'].includes(v))return l===1?'aujourdhui':'pratique';
+  if(['ville','methode','qibla','invocations','adhkar','tasbih','mosquees'].includes(v))return l===1?'aujourdhui':'pratique';
   if(['journal','niveau'].includes(v))return'progres';
   if(v==='bienvenue')return'aujourdhui';
   return v;
 }
 function title(r){
-  const T={parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât'};
+  const T={parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât'};
   if(T[r.v])return T[r.v];
   if(r.v==='jour')return'Jour '+r.d;if(r.v==='module')return D.mod[r.id].t.replace(/ ﷺ/,'');if(r.v==='sourate')return D.sur[r.id].name;
   if(r.v==='lecture')return D.sm[r.n-1].name;if(r.v==='hadith')return'Hadith '+r.n;if(r.v==='gram')return'Leçon '+r.n;if(r.v==='tafsir1')return'Tafsir';if(r.v==='sira1')return'Épisode '+r.n;if(r.v==='comp1')return D.cpi[r.id].sn;if(r.v==='rmd')return r.n===0?'Se préparer':r.n===31?'Après le Ramadan':'Jour '+r.n;if(r.v==='nom1')return D.names[r.n-1].tr;if(r.v==='proph1')return r.id==='muhammad'?'Muhammad ﷺ':D.ppi[r.id].name;if(r.v==='adhkar')return r.id==='favoris'?'Mes favoris':D.dk[r.id].t;
@@ -1812,7 +1963,7 @@ function render(){
   {const th=THEME(r),RS=document.documentElement.style,ld=CSS.supports('color','light-dark(#000,#fff)');document.documentElement.dataset.tone=th.t;
    if(r.v==='aujourdhui'&&LV()){RS.setProperty('--topbg',ld?'light-dark('+SK.P.a+',color-mix(in srgb,'+SK.P.a+' 58%,#060a1e))':SK.P.a);RS.setProperty('--topink',ld?'light-dark('+SK.P.ink+',#fff)':SK.P.ink)}else{RS.removeProperty('--topbg');RS.removeProperty('--topink')}}
   try{V.innerHTML=VIEWS[r.v](r)}catch(e){V.innerHTML='<div class="wrap stack"><section class="card"><h2>Oups</h2><p>Cette page n\'a pas pu s\'afficher.</p><a class="btn" href="#aujourdhui">Revenir à l\'accueil</a></section></div>';console.error(e)}
-  if(LH!==null&&LH!==location.hash){V.classList.remove('enter');void V.offsetWidth;V.classList.add('enter')}LH=location.hash;
+  if(LH!==null&&LH!==location.hash){V.classList.remove('enter');void V.offsetWidth;V.classList.add('enter')}LH=location.hash;apHi(false);
   {const mt=document.querySelector('meta[name=theme-color]');if(mt)try{mt.content=getComputedStyle($('.top')).backgroundColor}catch(e){}}
   if(PEND&&r.v==='lecture'){const el=document.getElementById('v-'+PEND);if(el){PEND=0;requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}}
 }
@@ -1859,6 +2010,15 @@ document.addEventListener('click',e=>{
   if(a==='hd'){const n=b.dataset.n,on=isOn(S.hd,n);S.hd[n]=on?-now:now;commit();render();if(!on)toast(pcount(S.hd)===42?'Les 42 hadiths sont lus, mâ châ\' Allâh !':'Hadith '+n+' lu.');return}
   if(a==='vsnew'){VS=null;return}
   if(a==='rm'){const n=b.dataset.n,on=isOn(S.rm,n);S.rm[n]=on?-now:now;commit();render();if(!on)toast(rmRead()===30&&+n>=1&&+n<=30?'Les 30 jours du parcours sont lus, mâ châ\' Allâh !':'Leçon lue.');return}
+  if(a==='aps'){apStart(null);return}
+  if(a==='apv'){apStart(b.dataset.sv.split(':').map(Number));return}
+  if(a==='app'){if(AU&&AP.q.length){if(AU.paused)AU.play().catch(()=>{});else AU.pause()}return}
+  if(a==='apn'){apStep(1);return}
+  if(a==='apr'){AP.rep={0:3,3:99,99:0}[AP.rep];AP.left=AP.rep;apUI();toast(AP.rep===99?'Le verset se répète en boucle.':AP.rep?'Chaque verset sera récité '+AP.rep+' fois.':'Répétition arrêtée.');return}
+  if(a==='apx'){apStop();return}
+  if(a==='mqr'){MQ.r=+b.dataset.r;render();return}
+  if(a==='mqf'){MQ.k='';try{localStorage.removeItem('iqra.mq')}catch(e){}render();return}
+  if(a==='mqgeo'){if(MQ.here){MQ.here=null;render();return}const fail=()=>toast('La localisation n\'est pas disponible ici.');try{if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(p=>{MQ.here={lat:p.coords.latitude,lng:p.coords.longitude,name:'ta position'};render()},fail,{timeout:10000,maximumAge:600000})}catch(err){fail()}return}
   if(a==='dgo'){const el=document.getElementById('dg'+b.dataset.i);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
   if(a==='rmc'){const k=b.dataset.k,on=isOn(S.rmc,k);S.rmc[k]=on?-now:now;commit();render();if(!on)burst();return}
   if(a==='nm'){const n=b.dataset.n,on=isOn(S.nm,n);S.nm[n]=on?-now:now;commit();render();if(!on)toast(pcount(S.nm)===NNM()?'Les '+NNM()+' noms sont connus, mâ châ\' Allâh !':'Nom ajouté à ceux que tu connais.');return}

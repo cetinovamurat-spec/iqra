@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment (calculé d'après les horaires de prière), aux couleurs des céramiques d'Iznik.
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment (calculé d'après les horaires de prière), aux couleurs des céramiques d'Iznik.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -19,6 +19,8 @@ Ce dossier contient l'application complète. Mise en ligne sur un hébergement g
 - Boussole du téléphone pour la qibla.
 - La progression est enregistrée sur l'appareil (pas de synchronisation entre appareils).
 - Les polices sont fournies avec l'application (dossier `fonts/`) : aucun appel à un service extérieur.
+- La récitation du Coran, verset par verset, avec le verset en cours surligné, la répétition (3 fois ou en boucle) et cinq récitateurs au choix (Profil, Réglages). Le son vient d'Islamic Network (alquran.cloud) : il faut une connexion.
+- Les mosquées proches de ta ville ou de ta position, d'après OpenStreetMap, avec l'itinéraire. Il faut une connexion.
 
 ## Mettre à jour une version déjà en ligne
 
@@ -57,6 +59,8 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Les invocations du Coran (43 invocations en 10 thèmes) : texte arabe et traduction extraits mot pour mot de Tanzil et de la traduction Hamidullah ; phonétique et contexte rédigés pour l'application ; hadiths cités (Abû Dâwoud 1479, al-Boukhârî 5009 et 6389, at-Tirmidhî 3505) vérifiés sur sunnah.com.
 - Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
 - Villes : GeoNames (CC BY 4.0).
+- Récitations : fichiers audio d'Islamic Network (cdn.islamic.network, API alquran.cloud), lus en direct et jamais copiés dans l'application : Mishary Alafasy, Mahmoud Al-Husary, Abdul Basit Abd as-Samad, Mohamed Al-Minshawi, Maher Al-Muaiqly.
+- Mosquées : données © contributeurs OpenStreetMap (ODbL), interrogées en direct par le service Overpass (position arrondie à une centaine de mètres), gardées 7 jours sur l'appareil.
 - Polices : Rakkas (Zeynep Akay) et Amiri, Amiri Quran (Khaled Hosny, projet Amiri), sous licence SIL Open Font License 1.1 (textes dans `fonts/`).
 - Illustrations, motifs et icône : dessinés pour l'application, sans représentation d'êtres vivants.
 
