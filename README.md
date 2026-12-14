@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 40 hadiths de Nawawî, cours d'arabe, tafsir.
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, 40 hadiths de Nawawî, cours d'arabe, tafsir.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -49,6 +49,7 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Cours « Comprendre l'arabe du Coran » : leçons rédigées pour l'application, exemples tirés du texte de Tanzil.
 - Tafsir des sourates : explications rédigées pour l'application d'après at-Tabarî, al-Qurtubî, Ibn Kathîr et as-Sa'dî ; références des hadiths vérifiées.
 - La sîra en 24 épisodes : récit rédigé pour l'application d'après les sources classiques de la sîra (Ibn Hichâm, Ibn Kathîr) et les recueils de hadiths ; références des hadiths vérifiées, dates de l'ère commune approximatives.
+- Les compagnons du Prophète en 24 portraits : rédigés pour l'application d'après la sîra d'Ibn Hichâm, les Tabaqât d'Ibn Sa'd, al-Isâba d'Ibn Hajar et les recueils de hadiths ; références des hadiths vérifiées, dates de l'ère commune approximatives.
 - Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
 - Villes : GeoNames (CC BY 4.0).
 
