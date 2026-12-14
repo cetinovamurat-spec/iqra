@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, 40 hadiths de Nawawî, cours d'arabe, tafsir. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment (calculé d'après les horaires de prière), aux couleurs des céramiques d'Iznik.
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe et traduction), horaires de prière, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment (calculé d'après les horaires de prière), aux couleurs des céramiques d'Iznik.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -54,6 +54,7 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Les histoires des prophètes (24 récits, d'Adam à Jésus, et le sceau des prophètes) : rédigées pour l'application à partir du Coran (traduction Hamidullah) et de hadiths authentiques ; références vérifiées, détails des commentateurs et des historiens signalés comme tels.
 - Les beaux noms de Dieu (99 noms) : 88 noms tirés du Coran, dont la présence dans le verset cité est vérifiée automatiquement sur le texte Tanzil, et 11 noms tirés de hadiths authentiques (références vérifiées) ; sens et explications rédigés pour l'application.
 - Le parcours du Ramadan (30 jours, plus « Se préparer » et « Après le Ramadan ») : leçons rédigées pour l'application ; versets en traduction Hamidullah (Tanzil) ; hadiths tirés d'al-Boukhârî, Mouslim, Abû Dâwoud et at-Tirmidhî, références vérifiées sur sunnah.com ; dates estimées selon le calendrier Umm al-Qura.
+- Les invocations du Coran (43 invocations en 10 thèmes) : texte arabe et traduction extraits mot pour mot de Tanzil et de la traduction Hamidullah ; phonétique et contexte rédigés pour l'application ; hadiths cités (Abû Dâwoud 1479, al-Boukhârî 5009 et 6389, at-Tirmidhî 3505) vérifiés sur sunnah.com.
 - Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
 - Villes : GeoNames (CC BY 4.0).
 - Polices : Rakkas (Zeynep Akay) et Amiri, Amiri Quran (Khaled Hosny, projet Amiri), sous licence SIL Open Font License 1.1 (textes dans `fonts/`).
