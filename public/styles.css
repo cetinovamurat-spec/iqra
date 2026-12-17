@@ -1188,3 +1188,34 @@ main.enter :is(.stack,.list)>:nth-child(n+6){animation-delay:200ms}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* =====================================================================
+   16. LE BON COMPORTEMENT — fiches, mentions, défi
+   ===================================================================== */
+/* une mention : obligatoire (plein), recommandé (cerclé), déconseillé (cerclé de soleil),
+   interdit (soleil plein), avis divergents (pointillé) */
+.akt{display:inline-flex;align-items:center;justify-self:start;min-height:26px;padding:2px 11px;border-radius:var(--r-pill);
+  font-weight:700;font-size:11px;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.akt.t-o{background:var(--fg);color:var(--bg)}
+.akt.t-r{box-shadow:inset 0 0 0 1.5px var(--fg);color:var(--fg)}
+.akt.t-d{box-shadow:inset 0 0 0 1.5px var(--sunt);color:var(--sunt)}
+.akt.t-i{background:var(--sun);color:var(--onsun)}
+.akt.t-v{outline:1.5px dashed var(--fg3);outline-offset:-1.5px;color:var(--fg2)}
+.aklg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+/* les deux listes d'une fiche */
+.akc{margin:0 0 var(--sp-3)}
+.akc h3{margin:0 0 var(--sp-2)}
+.akl{display:grid;margin:0;padding:0;list-style:none}
+.akl li{display:grid;gap:var(--sp-2);padding:14px 0;border-top:1px solid var(--line)}
+.akl li:first-child{border-top:0;padding-top:var(--sp-2)}
+.akl li:last-child{padding-bottom:0}
+.akl b{display:block;font-weight:700;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.akl small{display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);line-height:1.45;color:var(--fg2)}
+/* une longue citation reste lisible : un corps un peu plus petit */
+.quote.long p{font-size:clamp(22px,5.7vw,30px);line-height:1.06}
+/* le défi de la semaine, sous les listes */
+.akd{margin:var(--sp-4) 0 var(--sp-2)}
+.akd~.cpch{margin-bottom:var(--sp-6)}
+.akd+.btn.wide,.cpch+.btn.wide{margin-top:var(--sp-4)}
+@media (min-width:760px){.akl li{grid-template-columns:150px minmax(0,1fr);align-items:start;gap:var(--sp-4)}.akl .akt{margin-top:1px}}
+@media (forced-colors:active){.akt{border:1px solid CanvasText}}

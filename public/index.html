@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iqra', l'islam pas à pas</title>
-<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, à son niveau. On y lit et on écoute le Coran en arabe avec sa traduction, on suit les horaires de prière, la qibla, les mosquées proches et les invocations, la sîra, les prophètes, les noms de Dieu, le Ramadan, le tafsir et l'arabe. L'interface suit le ciel de l'heure, de l'aube à la nuit : chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon.">
+<meta name="claude:search" content="Iqra' est une application web en français pour découvrir, pratiquer et étudier l'islam, à son niveau. On y lit et on écoute le Coran en arabe avec sa traduction, on suit les horaires de prière, la qibla, les mosquées proches et les invocations, la sîra, les prophètes, les noms de Dieu, le bon comportement au quotidien, le Ramadan, le tafsir et l'arabe. L'interface suit le ciel de l'heure, de l'aube à la nuit : chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon.">
 <meta name="theme-color" content="#B5D3EC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -69,7 +69,7 @@ const MI={
 
 /* ---------- état et sauvegarde ---------- */
 const KEY='iqra.v1';
-const fresh=()=>({v:1,ep:0,done:{},defi:{},memo:{},seen:{},quiz:{},juz:{},fav:{},jr:{},voc:{},mr:{},hd:{},vnew:{},gr:{},tf:{},si:{},cp:{},pp:{},nm:{},rm:{},rmc:{},bm:null,bmt:0,set:{arz:1,ar:true,ph:true,fr:true,tr:true,free:false,lvl:0,loc:null,pm:'mwl',asr:'shafi',pmok:false},st:0,intro:false});
+const fresh=()=>({v:1,ep:0,done:{},defi:{},memo:{},seen:{},quiz:{},juz:{},fav:{},jr:{},voc:{},mr:{},hd:{},vnew:{},gr:{},tf:{},si:{},cp:{},pp:{},nm:{},rm:{},rmc:{},ak:{},akd:{},bm:null,bmt:0,set:{arz:1,ar:true,ph:true,fr:true,tr:true,free:false,lvl:0,loc:null,pm:'mwl',asr:'shafi',pmok:false},st:0,intro:false});
 const norm=o=>Object.assign(fresh(),o,{set:Object.assign(fresh().set,(o&&o.set)||{})});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=norm(JSON.parse(raw))}catch(e){}
@@ -98,7 +98,7 @@ function merge(a,b){
   for(const[k,v]of Object.entries(b.quiz||{}))m.quiz[k]=Math.max(+v||0,m.quiz[k]||0);
   if((b.st||0)>(a.st||0)){m.set=Object.assign({},m.set,b.set||{});m.st=b.st}
   m.intro=!!(a.intro||b.intro);
-  m.juz=lww(a.juz,b.juz);m.fav=lww(a.fav,b.fav);m.hd=lww(a.hd,b.hd);m.gr=lww(a.gr,b.gr);m.tf=lww(a.tf,b.tf);m.si=lww(a.si,b.si);m.cp=lww(a.cp,b.cp);m.pp=lww(a.pp,b.pp);m.nm=lww(a.nm,b.nm);m.rm=lww(a.rm,b.rm);m.rmc=lww(a.rmc,b.rmc);
+  m.juz=lww(a.juz,b.juz);m.fav=lww(a.fav,b.fav);m.hd=lww(a.hd,b.hd);m.gr=lww(a.gr,b.gr);m.tf=lww(a.tf,b.tf);m.si=lww(a.si,b.si);m.cp=lww(a.cp,b.cp);m.pp=lww(a.pp,b.pp);m.nm=lww(a.nm,b.nm);m.rm=lww(a.rm,b.rm);m.rmc=lww(a.rmc,b.rmc);m.ak=lww(a.ak,b.ak);m.akd=lww(a.akd,b.akd);
   const byT=(x,y)=>{const o=Object.assign({},x||{});for(const[k,v]of Object.entries(y||{}))if(v&&(!o[k]||(v.t||0)>(o[k].t||0)))o[k]=v;return o};m.voc=byT(a.voc,b.voc);m.mr=byT(a.mr,b.mr);
   m.vnew=Object.assign({},a.vnew||{});for(const[k,v]of Object.entries(b.vnew||{}))m.vnew[k]=Math.max(m.vnew[k]||0,v);
   const tv=x=>x?Math.max(x.del||0,x.t||0):0;m.jr=Object.assign({},a.jr||{});for(const[k,v]of Object.entries(b.jr||{}))if(!m.jr[k]||tv(v)>tv(m.jr[k])||(v.del&&!m.jr[k].del))m.jr[k]=v;
@@ -155,15 +155,15 @@ const memoCount=()=>D.surahs.filter(s=>isOn(S.memo,s.id)).length;
 /* ---------- contenu ---------- */
 let D=null;const QUIZ={};
 function index(arr){
-  D={days:[],letters:[],lesson:{},phrases:[],say:{},modules:[],mod:{},surahs:[],sur:{},quiz:[],sm:[],adhkar:[],dk:{},hadiths:[],vocab:[],gram:[],tafs:{},sira:[],comp:[],cpi:{},proph:[],ppi:{},names:[],rmd:[]};
+  D={days:[],letters:[],lesson:{},phrases:[],say:{},modules:[],mod:{},surahs:[],sur:{},quiz:[],sm:[],adhkar:[],dk:{},hadiths:[],vocab:[],gram:[],tafs:{},sira:[],comp:[],cpi:{},proph:[],ppi:{},names:[],rmd:[],akh:[],aki:{}};
   for(const r of arr){
     if(r.k==='meta')D.meta=r;else if(r.k==='day')D.days[r.d-1]=r;else if(r.k==='letter')D.letters[r.i-1]=r;
     else if(r.k==='lesson')D.lesson[r.d]=r;else if(r.k==='phrase')D.phrases.push(r);else if(r.k==='say')D.say[r.id]=r;
     else if(r.k==='module'){D.modules.push(r);D.mod[r.id]=r}else if(r.k==='surah'){D.surahs.push(r);D.sur[r.id]=r}else if(r.k==='quiz')D.quiz.push(r);
     else if(r.k==='sm')D.sm[r.n-1]=r;else if(r.k==='adhkar'){D.adhkar.push(r);D.dk[r.id]=r}
-    else if(r.k==='hadith')D.hadiths[r.n-1]=r;else if(r.k==='vocab')D.vocab=r.items;else if(r.k==='gram')D.gram[r.n-1]=r;else if(r.k==='tafsir')D.tafs[r.id]=r;else if(r.k==='sira')D.sira[r.n-1]=r;else if(r.k==='comp'){D.comp[r.n-1]=r;D.cpi[r.id]=r}else if(r.k==='proph'){D.proph[r.n-1]=r;D.ppi[r.id]=r}else if(r.k==='name')D.names[r.n-1]=r;else if(r.k==='rmd')D.rmd[r.n]=r;
+    else if(r.k==='hadith')D.hadiths[r.n-1]=r;else if(r.k==='vocab')D.vocab=r.items;else if(r.k==='gram')D.gram[r.n-1]=r;else if(r.k==='tafsir')D.tafs[r.id]=r;else if(r.k==='sira')D.sira[r.n-1]=r;else if(r.k==='comp'){D.comp[r.n-1]=r;D.cpi[r.id]=r}else if(r.k==='proph'){D.proph[r.n-1]=r;D.ppi[r.id]=r}else if(r.k==='name')D.names[r.n-1]=r;else if(r.k==='rmd')D.rmd[r.n]=r;else if(r.k==='akh'){D.akh[r.n-1]=r;D.aki[r.id]=r}
   }
-  buildQuiz();
+  buildQuiz();akQuiz();
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuffle(a).slice(0,n);
@@ -470,7 +470,7 @@ function vHome1(){
 function vHome3(){
   const L=S.set.loc,nx=L?nextPrayer():null;
   const top=skyHero(nx?{k:'Prochaine prière · '+esc(L.name),t:esc(PN(nx.k)),s:hm(nx.t,L.tz)+(nx.tomorrow?' demain':'')+', '+cdSpan(nx.t)}:{k:'Pratiquer',t:'As-salâmou \'alaykoum',s:fmt('Choisis ta ville pour afficher les horaires de prière.'),link:'<a class="hlink" href="#ville">Choisir ma ville</a>'});
-  return top+'<div class="wrap stack">'+rmTop()+(nx?prayerCard(false):prayerCard(false))+dkNow()+reviewCard()+'<div class="list" style="padding-top:0">'+resumeCard()+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+row('mosquees',MI.pin,'Les mosquées proches','Autour de ta ville')+'</div>'+votdCard()+nomCard()+rmEnd()
+  return top+'<div class="wrap stack">'+rmTop()+(nx?prayerCard(false):prayerCard(false))+dkNow()+reviewCard()+'<div class="list" style="padding-top:0">'+resumeCard()+row('plan',MI.plan,'Le Coran en 30 jours',pcount(S.juz)+' juz\' lus sur 30')+row('mosquees',MI.pin,'Les mosquées proches','Autour de ta ville')+akRow()+'</div>'+votdCard()+nomCard()+rmEnd()
    +(curDay()<=30?'<div class="list" style="padding-top:0">'+row('parcours',MI.path,'Le parcours de 30 jours','Jour '+Math.min(curDay(),30)+' · une connaissance, une lettre, un défi')+'</div>':'')+'</div>';
 }
 function vToday(){const l=LV();if(!l)return vWelcome();if(l===1)return vHome1();if(l===2)return vPath(true);if(l===3)return vHome3();return vHome4()}
@@ -478,9 +478,9 @@ function vToday(){const l=LV();if(!l)return vWelcome();if(l===1)return vHome1();
 /* apprendre */
 function vLearn(){
   const lv=LV()||2,grs=[...new Set(D.modules.map(m=>m.grp))];
-  const mods=grs.map(g=>'<h2 class="sec">'+esc(g)+'</h2>'+D.modules.filter(m=>m.grp===g).map(m=>row('module-'+m.id,MI[m.icon]||MI.book,m.t,fmt(m.sub))+(m.id==='prophete'?siraRow()+cpRow()+ppRow():'')+(m.id==='foi'?nmRow():'')+(m.id==='jeune'?rmRow():'')).join('')+(g==='Approfondir'?deepRows():'')).join('');
+  const mods=grs.map(g=>'<h2 class="sec">'+esc(g)+'</h2>'+D.modules.filter(m=>m.grp===g).map(m=>row('module-'+m.id,MI[m.icon]||MI.book,m.t,fmt(m.sub))+(m.id==='prophete'?siraRow()+cpRow()+ppRow():'')+(m.id==='foi'?nmRow():'')+(m.id==='jeune'?rmRow():'')+(m.id==='droits'?akRow():'')).join('')+(g==='Approfondir'?deepRows():'')).join('');
   const read='<h2 class="sec">Lire l\'arabe</h2>'+row('lire',MI.abc,'L\'alphabet et la lecture','28 lettres, les voyelles, des exercices')+(lv!==2?row('parcours',MI.path,'Le parcours de 30 jours',pl(nDone(),'jour validé','jours validés')+' sur 30'):'');
-  const tests='<h2 class="sec">Se tester</h2>'+['bases','licite'].map(id=>row('quiz-'+id,MI.quiz,QUIZ[id].t,esc(QUIZ[id].sub)+(S.quiz[id]!=null?' · meilleur score '+S.quiz[id]+'/'+QUIZ[id].n:''))).join('');
+  const tests='<h2 class="sec">Se tester</h2>'+['bases','licite','comportement'].filter(id=>QUIZ[id]).map(id=>row('quiz-'+id,MI.quiz,QUIZ[id].t,esc(QUIZ[id].sub)+(S.quiz[id]!=null?' · meilleur score '+S.quiz[id]+'/'+QUIZ[id].n:''))).join('');
   return head('عِلْم','Apprendre','Les bases de l\'islam expliquées simplement, avec leurs sources.')+'<div class="wrap list">'+(lv===2?read+mods:mods+read)+tests+'</div>';
 }
 
@@ -727,7 +727,7 @@ function vHome4(){
   return skyHero({k:esc(D.meta.levels[lv-1].name),t:'Étudier le Coran',s:fmt('Le texte arabe d\'abord, la traduction à côté, et chaque jour un peu de vocabulaire.'),link:'<a class="hlink" href="#recherche">Rechercher dans le Coran</a>'})
    +'<div class="wrap stack">'+rmTop()+reviewCard()
    +(due?'<section class="card"><p class="cat">Vocabulaire du jour</p><h3>'+pl(due,'mot à réviser','mots à réviser')+'</h3><p class="mut">'+fmt('Quelques minutes pour reconnaître les mots les plus fréquents du Coran.')+'</p><div class="acts"><a class="btn" href="#vocabulaire-revision" data-a="vsnew">Réviser</a></div></section>':'')
-   +'<div class="list" style="padding-top:0">'+resumeCard()+siraRow()+cpRow()+ppRow()+nmRow()+deepRows()+row('module-tajwid',MI.book,'Le tajwid','Les règles de récitation, avec exemples')+'</div>'+votdCard()+nomCard()+prayerCard(true)+rmEnd()
+   +'<div class="list" style="padding-top:0">'+resumeCard()+siraRow()+cpRow()+ppRow()+nmRow()+akRow()+deepRows()+row('module-tajwid',MI.book,'Le tajwid','Les règles de récitation, avec exemples')+'</div>'+votdCard()+nomCard()+prayerCard(true)+rmEnd()
    +(soon.length?'<section class="card"><p class="cat">En préparation pour ton niveau</p><h3>Bientôt dans Iqra\'</h3>'+dots(soon)+'</section>':'')+'</div>';
 }
 
@@ -1112,7 +1112,7 @@ const THM={apprendre:'tq lamp',questions:'tq lamp',lire:'tq qalam',lettre:'tq',q
  pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam','zakat-calcul':'br scale',mosquees:'br mosque',
  progres:'nt glass',niveau:'nt glass',bienvenue:'nt glass',ramadan:'nt lantern',rmd:'nt lantern',
  sira:'sd palms',sira1:'sd palms',compagnons:'sd palms',comp1:'sd',prophetes:'lp stars',proph1:'lp',noms:'lp glass',nom1:'lp','noms-quiz':'lp glass',
- hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam'};
+ hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam',comportement:'sd glass',akh1:'sd'};
 function THEME(r){
   if(r.v==='adhkar'&&r.id==='coran')return{t:'lp',e:'book'};
   if(r.v==='module'||r.v==='questions'){const m=D.mod[r.v==='questions'?'idees-recues':r.id];return{t:m?GRT[m.grp]||'lp':'lp',e:m?MODEM[m.id]||'glass':'glass'}}
@@ -1298,12 +1298,51 @@ function vMosques(){
   else body=mqRadar()+'<div class="list">'+MQ.items.map((m,i)=>'<a class="row" href="'+esc(mqDir(m))+'" target="_blank" rel="noopener"><span class="num'+(i>=99?' n3':'')+'">'+I.star+'<b>'+(i+1)+'</b></span><span><b>'+esc(m.n||'Mosquée ou salle de prière')+'</b><small>'+esc((m.a?m.a+' · ':'')+km(m.d))+'</small></span><span class="chev">'+I.chev+'</span></a>').join('')+'</div>';
   return hd+'<div class="wrap stack">'+bar+body+'<p class="src">'+fmt('Données © contributeurs OpenStreetMap (licence ODbL). La carte est complétée par des bénévoles : une mosquée peut manquer, et ses horaires font foi. Touche une mosquée pour obtenir l\'itinéraire. Pour la recherche, la position, arrondie à une centaine de mètres, est envoyée au service Overpass d\'OpenStreetMap.')+'</p></div>';
 }
+/* ---------- le bon comportement (al-akhlâq) ---------- */
+MI.akh=ic('<path d="M12 20.4s-7.6-4.5-7.6-10.3A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.6 2.6c0 5.8-7.6 10.3-7.6 10.3z"/>');
+const NAK=()=>D.akh.length;
+const AKSRC='Fiches rédigées par l\'application à partir du Coran (traduction Hamidullah) et de hadiths authentiques, à relire avec un imam. Hadiths tirés d\'al-Boukhârî et de Mouslim, et d\'autres recueils quand al-Albânî les juge authentiques ou bons. Pour une situation personnelle, demande conseil à un imam de confiance.';
+const AKT={o:'Obligatoire',r:'Recommandé',d:'Déconseillé',i:'Interdit',v:'Avis divergents'};
+const akTag=c=>'<span class="akt t-'+c+'">'+AKT[c]+'</span>';
+const akSub=()=>pl(pcount(S.ak),'fiche lue','fiches lues')+' sur '+NAK()+(pcount(S.akd)?' · '+pl(pcount(S.akd),'défi relevé','défis relevés'):'');
+const akRow=()=>D.akh&&D.akh.length?row('comportement',MI.akh,'Le bon comportement',pcount(S.ak)?akSub():NAK()+' fiches : la parole, la famille, les voisins, l\'argent…'):'';
+const akItem=x=>{const on=isOn(S.ak,x.id),dn=isOn(S.akd,x.id);return'<a class="row" href="#comportement-'+x.id+'"><span class="num'+(on?' on':'')+'">'+I.star+'<b>'+x.n+'</b></span><span><b>'+fmt(x.t)+'</b><small>'+fmt(x.sub)+(on?' · <em class="okc">lue</em>':'')+(dn?' · <em class="okc">défi relevé</em>':'')+'</small></span><span class="chev">'+I.chev+'</span></a>'};
+const akBlk=b=>{const h=blk(b);return b.t==='quote'&&(b.x||'').length>140?h.replace('<blockquote class="quote">','<blockquote class="quote long">'):h};
+const akList=(h,a)=>'<section class="card akc"><h3>'+h+'</h3><ul class="akl">'+a.map(([c,t,n])=>'<li>'+akTag(c)+'<span><b>'+fmt(t)+'</b>'+(n?'<small>'+fmt(n)+'</small>':'')+'</span></li>').join('')+'</ul></section>';
+function vAkh(){
+  const nx=D.akh.find(x=>!isOn(S.ak,x.id)),n=pcount(S.ak),gs=D.meta.akhGroups||[],qb=S.quiz.comportement;
+  return head('الأَخْلَاق','Le bon comportement',NAK()+' fiches pour vivre sa foi avec les autres : ce que disent le Coran et la Sounna, ce qui est demandé, ce qui est interdit, et un défi pour s\'exercer.','<p class="pill">'+akSub()+'</p>')
+   +'<div class="wrap mod gl">'+(D.meta.akhIntro||[]).map(akBlk).join('')
+   +'<div class="aklg" aria-label="Les mentions des fiches">'+['o','r','d','i','v'].map(akTag).join('')+'</div>'
+   +'<div class="acts" style="margin:18px 0 6px">'+(nx?'<a class="btn" href="#comportement-'+nx.id+'">'+fmt((n?'Continuer : ':'Commencer : ')+nx.t)+'</a>':'<a class="btn2" href="#comportement-'+D.akh[0].id+'">Relire depuis le début</a>')
+   +'<a class="btn2" href="#quiz-comportement">'+(qb!=null?'Refaire le quiz · '+qb+'/10':'Le quiz')+'</a></div></div>'
+   +'<div class="wrap">'+gs.map(([g,y])=>'<h2 class="sec">'+esc(g)+'<small class="sirey">'+esc(y)+'</small></h2><div class="list" style="padding-top:6px">'+D.akh.filter(x=>x.grp===g).map(akItem).join('')+'</div>').join('')
+   +'<p class="src">'+fmt(AKSRC)+'</p></div>';
+}
+function vAkhOne(r){
+  const x=D.aki[r.id],on=isOn(S.ak,x.id),dn=isOn(S.akd,x.id),pv=D.akh[x.n-2],nx=D.akh[x.n];
+  return head(esc(x.ar),x.t,x.tr+' · '+x.sub)
+   +'<div class="wrap mod gl"><p class="chips sirc"><span>'+esc(x.grp)+'</span><span>Fiche '+x.n+' sur '+NAK()+'</span></p>'+x.b.map(akBlk).join('')
+   +'<h2 class="bh">En pratique</h2>'+akList('Ce qui est demandé',x.do)+akList('Ce qui est interdit ou déconseillé',x.dont)
+   +'<section class="card defi akd"><p class="cat">Le défi de la semaine</p><p>'+fmt(x.defi)+'</p><button class="chk" data-a="akd" data-id="'+x.id+'" aria-pressed="'+dn+'">'+(dn?I.check+'Défi relevé':'Je relève le défi')+'</button></section>'
+   +(x.more&&x.more.length?'<h2 class="bh">Pour aller plus loin</h2><p class="cpch">'+x.more.map(([h,l])=>'<a href="#'+esc(h)+'">'+fmt(l)+'</a>').join('')+'</p>':'')
+   +'<button class="btn wide'+(on?' ok':'')+'" data-a="ak" data-id="'+x.id+'" aria-pressed="'+on+'">'+(on?I.check+'Fiche lue':'J\'ai lu cette fiche')+'</button>'
+   +'<div class="pn">'+(pv?'<a class="btn2" href="#comportement-'+pv.id+'">'+fmt(pv.t)+'</a>':'<a class="btn2" href="#comportement">Sommaire</a>')+(nx?'<a class="btn2" href="#comportement-'+nx.id+'">'+fmt(nx.t)+'</a>':'<a class="btn2" href="#comportement">Sommaire</a>')+'</div>'
+   +'<p class="src" style="margin-top:18px">'+fmt(AKSRC)+'</p></div>';
+}
+/* le quiz : classer des actes tirés des fiches (les avis divergents n'y figurent pas) */
+function akQuiz(){
+  if(!D.akh||!D.akh.length)return;
+  const M={o:0,r:1,d:3,i:4},pool=[];
+  for(const x of D.akh)for(const it of x.do.concat(x.dont))if(it[0] in M)pool.push({q:it[1],a:M[it[0]],e:(it[2]?it[2]+' ':'')+'Fiche « '+x.t+' ».'});
+  QUIZ.comportement={t:'Quiz : le bon comportement',sub:'Obligatoire, recommandé, déconseillé ou interdit ? 10 actes à classer',n:10,tab:'apprendre',gen:()=>pick(pool,10).map(p=>({q:p.q,o:D.meta.cats,a:p.a,e:p.e,cat:true}))};
+}
 /* ---------- profil ---------- */
 const BADGES=[
  ['Premier pas','Valider le jour 1',()=>!!S.done[1]],['Une semaine','Valider 7 jours',()=>nDone()>=7],['Mi-parcours','Valider 15 jours',()=>nDone()>=15],['Parcours complet','Valider les 30 jours',()=>nDone()>=30],
  ['Régularité','7 jours d\'affilée',()=>bestStreak()>=7],['Al-Fâtiha','La connaître par cœur',()=>isOn(S.memo,'1')],['Les protectrices','Al-Ikhlâs, Al-Falaq, An-Nâs',()=>['112','113','114'].every(k=>isOn(S.memo,k))],
  ['Cinq sourates','Cinq sourates par cœur',()=>memoCount()>=5],['Lecteur','8/10 au quiz des lettres',()=>(S.quiz.lettres||0)>=8],['Les bases','12/14 au quiz des bases',()=>(S.quiz.bases||0)>=12],
- ['Premier juz\'','Lire un juz\' du Coran',()=>pcount(S.juz)>=1],['Khatm','Lire les 30 juz\'',()=>pcount(S.juz)>=30],['Quarante hadiths','Lire les 42 hadiths de Nawawî',()=>pcount(S.hd)>=42],['Vocabulaire','Maîtriser 50 mots du Coran',()=>vknown()>=50],['Ramadan','Lire les 30 jours du parcours du Ramadan',()=>rmRead()>=30],['Beaux noms','Connaître les 99 noms de Dieu',()=>pcount(S.nm)>=NNM()],['Prophètes','Lire les 24 histoires des prophètes',()=>pcount(S.pp)>=NPP()],['Compagnons','Lire les 24 portraits des compagnons',()=>pcount(S.cp)>=NCP()],['Sîra','Lire les 24 épisodes de la sîra',()=>pcount(S.si)>=NS()],['Exégèse','Lire le tafsir des 16 sourates',()=>tfRead()>=tfList().length],['Grammaire','Terminer le cours d\'arabe',()=>pcount(S.gr)>=NG()],['Fidélité','Réviser une sourate apprise',()=>Object.values(S.mr||{}).some(e=>e&&e.b>=1)]];
+ ['Premier juz\'','Lire un juz\' du Coran',()=>pcount(S.juz)>=1],['Khatm','Lire les 30 juz\'',()=>pcount(S.juz)>=30],['Quarante hadiths','Lire les 42 hadiths de Nawawî',()=>pcount(S.hd)>=42],['Vocabulaire','Maîtriser 50 mots du Coran',()=>vknown()>=50],['Ramadan','Lire les 30 jours du parcours du Ramadan',()=>rmRead()>=30],['Beaux noms','Connaître les 99 noms de Dieu',()=>pcount(S.nm)>=NNM()],['Prophètes','Lire les 24 histoires des prophètes',()=>pcount(S.pp)>=NPP()],['Bon comportement','Lire les 25 fiches du bon comportement',()=>D.akh.length>0&&pcount(S.ak)>=NAK()],['Compagnons','Lire les 24 portraits des compagnons',()=>pcount(S.cp)>=NCP()],['Sîra','Lire les 24 épisodes de la sîra',()=>pcount(S.si)>=NS()],['Exégèse','Lire le tafsir des 16 sourates',()=>tfRead()>=tfList().length],['Grammaire','Terminer le cours d\'arabe',()=>pcount(S.gr)>=NG()],['Fidélité','Réviser une sourate apprise',()=>Object.values(S.mr||{}).some(e=>e&&e.b>=1)]];
 const BC=['var(--cob)','var(--tq)','var(--red)'];
 function vProg(){
   const nd=nDone(),st=streak(),bs=bestStreak(),nm=memoCount(),nl=Object.keys(S.seen).length,nj=pcount(S.juz),nq=Object.keys(S.quiz).length,lv=LV(),L=S.set.loc;
@@ -1326,8 +1365,8 @@ function vProg(){
 const TOP=['aujourdhui','apprendre','coran','pratique','progres','questions'];
 const VIEWS={aujourdhui:vToday,parcours:()=>vPath(false),jour:vDay,apprendre:vLearn,module:vModule,coran:vCoran,sourate:vSurah,lecture:vLecture,recherche:vSearch,plan:vPlan,
  lire:vRead,lettre:vLetter,progres:vProg,quiz:vQuiz,pratique:vPratique,ville:vCity,methode:vMethod,qibla:vQibla,invocations:vAdhkarList,adhkar:vAdhkar,tasbih:vTasbih,
- journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
-const SIMPLE=['mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
+ journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,comportement:vAkh,akh1:vAkhOne,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
+const SIMPLE=['comportement','mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
 let cur={v:'aujourdhui'};
 function parse(){
   const h=location.hash.slice(1);let m;
@@ -1342,6 +1381,7 @@ function parse(){
   if((m=/^nom-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=D.names.length)return{v:'nom1',n:+m[1]};
   if((m=/^prophete-([a-z]+(?:-[a-z]+)*)$/.exec(h))&&(D.ppi[m[1]]||m[1]==='muhammad'))return{v:'proph1',id:m[1]};
   if((m=/^compagnon-([a-z]+(?:-[a-z]+)*)$/.exec(h))&&D.cpi[m[1]])return{v:'comp1',id:m[1]};
+  if((m=/^comportement-([a-z]+(?:-[a-z]+)*)$/.exec(h))&&D.aki&&D.aki[m[1]])return{v:'akh1',id:m[1]};
   if((m=/^sira-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=D.sira.length)return{v:'sira1',n:+m[1]};
   if((m=/^tafsir-([a-z0-9]+)$/.exec(h))&&D.tafs[m[1]])return{v:'tafsir1',id:m[1]};
   if((m=/^arabe-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=D.gram.length)return{v:'gram',n:+m[1]};
@@ -1353,7 +1393,7 @@ function tabOf(r){
   const v=r.v,l=LV();
   if(v==='jour'||v==='parcours')return l===2?'aujourdhui':'apprendre';
   if(v==='module')return r.id==='idees-recues'&&l===1?'questions':'apprendre';
-  if(v==='lire'||v==='lettre'||['noms','noms-quiz','nom1','prophetes','proph1','compagnons','comp1','sira','sira1','arabe','gram','hadiths','hadith','vocabulaire','vocabulaire-revision'].includes(v))return'apprendre';
+  if(v==='lire'||v==='lettre'||['comportement','akh1','noms','noms-quiz','nom1','prophetes','proph1','compagnons','comp1','sira','sira1','arabe','gram','hadiths','hadith','vocabulaire','vocabulaire-revision'].includes(v))return'apprendre';
   if(v==='revisions'||v==='tafsir'||v==='tafsir1')return'coran';
   if(v==='zakat-calcul')return l===1?'aujourdhui':'pratique';
   if(v==='quiz')return QUIZ[r.id].tab==='lire'?'apprendre':QUIZ[r.id].tab;
@@ -1365,10 +1405,11 @@ function tabOf(r){
   return v;
 }
 function title(r){
-  const T={parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât'};
+  const T={parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât',comportement:'Le bon comportement'};
   if(T[r.v])return T[r.v];
   if(r.v==='jour')return'Jour '+r.d;if(r.v==='module')return D.mod[r.id].t.replace(/ ﷺ/,'');if(r.v==='sourate')return D.sur[r.id].name;
   if(r.v==='lecture')return D.sm[r.n-1].name;if(r.v==='hadith')return'Hadith '+r.n;if(r.v==='gram')return'Leçon '+r.n;if(r.v==='tafsir1')return'Tafsir';if(r.v==='sira1')return'Épisode '+r.n;if(r.v==='comp1')return D.cpi[r.id].sn;if(r.v==='rmd')return r.n===0?'Se préparer':r.n===31?'Après le Ramadan':'Jour '+r.n;if(r.v==='nom1')return D.names[r.n-1].tr;if(r.v==='proph1')return r.id==='muhammad'?'Muhammad ﷺ':D.ppi[r.id].name;if(r.v==='adhkar')return r.id==='favoris'?'Mes favoris':D.dk[r.id].t;
+  if(r.v==='akh1')return D.aki[r.id].t;
   if(r.v==='lettre')return'Lettre '+D.letters[r.i-1].name;if(r.v==='quiz')return QUIZ[r.id].t;return'';
 }
 function tabsHTML(){
@@ -1451,6 +1492,8 @@ document.addEventListener('click',e=>{
   if(a==='nq'){if(NQZ&&NQZ.pk==null){const k=+b.dataset.k;NQZ.pk=k;if(k===NQZ.qs[NQZ.i].n)NQZ.ok++;render()}return}
   if(a==='nqn'){if(NQZ){NQZ.i++;NQZ.pk=null;render();window.scrollTo(0,0)}return}
   if(a==='nqr'){nqNew();if(location.hash!=='#noms-quiz'){location.hash='noms-quiz'}else{render();window.scrollTo(0,0)}return}
+  if(a==='ak'){const id=b.dataset.id,on=isOn(S.ak,id);S.ak[id]=on?-now:now;commit();render();if(!on)toast(pcount(S.ak)===NAK()?'Les '+NAK()+' fiches sont lues, mâ châ\' Allâh !':'Fiche lue.');return}
+  if(a==='akd'){const id=b.dataset.id,on=isOn(S.akd,id);S.akd[id]=on?-now:now;commit();render();if(!on)toast('Défi relevé, bravo !');return}
   if(a==='pp'){const id=b.dataset.id,on=isOn(S.pp,id);S.pp[id]=on?-now:now;commit();render();if(!on)toast(pcount(S.pp)===NPP()?'Les '+NPP()+' histoires sont lues, mâ châ\' Allâh !':'Histoire lue.');return}
   if(a==='cp'){const id=b.dataset.id,on=isOn(S.cp,id);S.cp[id]=on?-now:now;commit();render();if(!on)toast(pcount(S.cp)===NCP()?'Les '+NCP()+' portraits sont lus, mâ châ\' Allâh !':'Portrait lu.');return}
   if(a==='si'){const n=b.dataset.n,on=isOn(S.si,n);S.si[n]=on?-now:now;commit();render();if(!on)toast(pcount(S.si)===NS()?'Les '+NS()+' épisodes sont lus, mâ châ\' Allâh !':'Épisode '+n+' lu.');return}
