@@ -1245,3 +1245,32 @@ main.enter :is(.stack,.list)>:nth-child(n+6){animation-delay:200ms}
 .fqim .ar{margin:0 0 var(--sp-1);font-size:30px;line-height:1.5;font-weight:600;text-align:right}
 .fqim h3{margin-bottom:var(--sp-2)}
 .fqim .card.on{box-shadow:var(--sh-ring)}
+
+/* =====================================================================
+   18. NOUVEAU MUSULMAN — la frise des quatre temps, les étapes
+   ===================================================================== */
+/* la frise : quatre temps sur une même ligne d'horizon. Chaque temps a son point
+   (cerclé, puis soleil au centre quand c'est le temps en cours, puis soleil plein
+   quand tout est fait) et son trait, qui se remplit au fil des actions cochées */
+.nufr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--sp-1) 0 var(--sp-5);padding:0;list-style:none}
+.nufr li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:var(--sp-2);margin:0;padding:0}
+.nudot{grid-row:1;grid-column:1;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--fg3);color:var(--onsun);transition:background var(--d-med),box-shadow var(--d-med)}
+.nudot svg{width:15px;height:15px;stroke-width:2.6}
+.nubar{grid-row:1;grid-column:2;display:block;height:3px;margin:0 6px;border-radius:2px;background:var(--line);overflow:hidden}
+.nubar i{display:block;height:100%;border-radius:inherit;background:var(--fg)}
+.nufr b{grid-row:2;grid-column:1/-1;padding-right:var(--sp-1);font-weight:700;font-size:13px;line-height:1.2;color:var(--fg2)}
+.nufr li.cur .nudot{box-shadow:inset 0 0 0 2px var(--fg)}
+.nufr li.cur .nudot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.nufr li.cur b,.nufr li.done b{color:var(--fg)}
+.nufr li.done .nudot{background:var(--sun);box-shadow:none}
+/* la carte de l'accueil */
+.nuhm .nufr{margin:var(--sp-4) 0 var(--sp-2)}
+/* épingler le parcours sur l'accueil ; l'annonce sous le niveau proposé */
+.nupin{margin-top:var(--sp-3)}
+.nuob{margin:0;text-align:center}
+/* les actions d'une étape : souvent sur deux lignes, donc des cases arrondies plutôt que des pastilles */
+.nuck{margin:var(--sp-5) 0 var(--sp-2)}
+.nuck .rmci{border-radius:var(--r-s);padding-top:12px;padding-bottom:12px;line-height:1.35}
+.nuck~.bh{margin-top:var(--sp-6)}
+@media (min-width:760px){.nufr b{font-size:14px}}
+@media (forced-colors:active){.nudot,.nubar{border:1px solid CanvasText}.nubar i{background:CanvasText}}
