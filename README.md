@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. Chaque page s'ouvre comme une fenêtre en arc sur le ciel du moment (calculé d'après les horaires de prière), aux couleurs des céramiques d'Iznik.
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. L'interface suit le ciel de l'heure, calculé d'après les horaires de prière : de l'aube à la nuit, chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon (design « Horizon »).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -61,7 +61,7 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Villes : GeoNames (CC BY 4.0).
 - Récitations : fichiers audio d'Islamic Network (cdn.islamic.network, API alquran.cloud), lus en direct et jamais copiés dans l'application : Mishary Alafasy, Mahmoud Al-Husary, Abdul Basit Abd as-Samad, Mohamed Al-Minshawi, Maher Al-Muaiqly.
 - Mosquées : données © contributeurs OpenStreetMap (ODbL), interrogées en direct par le service Overpass (position arrondie à une centaine de mètres), gardées 7 jours sur l'appareil.
-- Polices : Rakkas (Zeynep Akay) et Amiri, Amiri Quran (Khaled Hosny, projet Amiri), sous licence SIL Open Font License 1.1 (textes dans `fonts/`).
-- Illustrations, motifs et icône : dessinés pour l'application, sans représentation d'êtres vivants.
+- Polices : Bricolage Grotesque (Mathieu Triay), Noto Naskh Arabic (projet Noto, Google) et Rakkas (Zeynep Akay), sous licence SIL Open Font License 1.1 (textes dans `fonts/`).
+- Design « Horizon » (le ciel de l'heure, le soleil, la lune, les étoiles, les grands mots arabes sur l'horizon) et icône : dessinés pour l'application, sans représentation d'êtres vivants.
 
 Les contenus doivent être relus par des imams et des enseignants avant une diffusion large.

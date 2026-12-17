@@ -1,7 +1,7 @@
 /* Iqra' : fonctionnement hors-ligne de la version installable (hors claude.ai) */
-const V = 'iqra-v4-2';
-const CORE = ['./', 'index.html', 'content.json', 'cities.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'fonts/rakkas-latin.woff2', 'fonts/amiri-latin-400.woff2', 'fonts/amiri-arabic-400.woff2', 'fonts/amiri-quran.woff2'];
+const V = 'iqra-v5-1';
+const CORE = ['./', 'index.html', 'styles.css', 'content.json', 'cities.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+  'fonts/bricolage-grotesque-latin.woff2', 'fonts/bricolage-cond-latin.woff2', 'fonts/noto-naskh-arabic.woff2', 'fonts/rakkas-arabic.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

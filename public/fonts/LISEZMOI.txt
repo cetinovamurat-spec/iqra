@@ -1,0 +1,18 @@
+Polices de l'application Iqra'
+==============================
+
+Toutes ces polices sont sous licence libre SIL Open Font License 1.1
+(https://openfontlicense.org) et proviennent de Google Fonts.
+
+Direction 3 « Horizon »
+- bricolage-grotesque-latin(-ext).woff2 : Bricolage Grotesque (Mathieu Triay), texte courant,
+  graisses 400 à 700, taille optique 14.
+- bricolage-cond-latin(-ext).woff2 : Bricolage Grotesque, coupe étroite (largeur 75) et grasse (800),
+  taille optique 96, pour les grands titres.
+  Dans les fichiers « latin », le trait d'union insécable (U+2011) et l'espace fine insécable (U+202F),
+  très utilisés par l'application, ont été ajoutés à la table des caractères.
+- noto-naskh-arabic.woff2 : Noto Naskh Arabic (Google), tout le texte arabe, graisses 400 à 700.
+- rakkas-arabic.woff2 : Rakkas (Zeynep Akay), les grands mots arabes posés sur l'horizon.
+
+Le texte complet de la licence accompagne chaque police : OFL-Bricolage-Grotesque.txt,
+OFL-Noto-Naskh-Arabic.txt et OFL-Rakkas.txt.

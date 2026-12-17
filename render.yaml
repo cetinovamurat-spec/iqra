@@ -17,3 +17,6 @@ services:
       - path: /content.json
         name: Cache-Control
         value: no-cache
+      - path: /styles.css
+        name: Cache-Control
+        value: no-cache
