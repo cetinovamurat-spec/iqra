@@ -1274,3 +1274,31 @@ main.enter :is(.stack,.list)>:nth-child(n+6){animation-delay:200ms}
 .nuck~.bh{margin-top:var(--sp-6)}
 @media (min-width:760px){.nufr b{font-size:14px}}
 @media (forced-colors:active){.nudot,.nubar{border:1px solid CanvasText}.nubar i{background:CanvasText}}
+
+/* =====================================================================
+   19. PRÉPARER SON HAJJ — le trajet, le compte à rebours, les étapes
+   ===================================================================== */
+/* le trajet des jours du hajj : quatre lieux posés sur la ligne d'horizon, d'ouest en est ;
+   les trajets en arcs pointillés, ceux de l'étape tracés en soleil */
+.hjr{margin:var(--sp-2) 0 var(--sp-4);padding:var(--sp-4) var(--sp-3) var(--sp-3)}
+.hjr svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
+.hjr figcaption{margin:var(--sp-2) auto 0;max-width:34em;font-size:var(--fs-sm);line-height:1.4;color:var(--fg2);text-align:center}
+.hjbase{stroke:var(--line);stroke-width:2}
+.hjl{fill:none;stroke:var(--fg3);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}
+.hjl.on{stroke:var(--sun);stroke-width:2.6;stroke-dasharray:none}
+.hja{fill:var(--fg3)}
+.hja.on{fill:var(--sun)}
+.hjd{font:700 12px/1 var(--font);fill:var(--fg2);text-anchor:middle}
+.hjd.on{fill:var(--fg)}
+.hjn{font:600 13px/1 var(--font);fill:var(--fg2);text-anchor:middle}
+.hjn.on{font-weight:700;fill:var(--fg)}
+.hjk,.hjs{fill:var(--fg)}
+.hjb{fill:var(--sun)}
+.hjt{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}
+.hjh{fill:var(--fg3);opacity:.5}
+.hjo{fill:var(--sun);opacity:.22}
+/* le compte à rebours en tête du guide ; l'épingle « Je pars cette année » et son explication */
+.hjcd{margin:0 0 var(--sp-4)}
+.hjhint{margin:var(--sp-2) 0 var(--sp-4);font-size:var(--fs-sm)}
+.list.hjst{padding-top:0}
+@media (forced-colors:active){.hjl.on{stroke:Highlight}.hja.on,.hjb,.hjo{fill:Highlight}}
