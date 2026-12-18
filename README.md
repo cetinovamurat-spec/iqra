@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le bon comportement en 25 fiches, le fiqh des quatre écoles, un parcours en 16 étapes pour les nouveaux musulmans, un guide pour préparer son hajj, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. L'interface suit le ciel de l'heure, calculé d'après les horaires de prière : de l'aube à la nuit, chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon (design « Horizon »).
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le bon comportement en 25 fiches, le fiqh des quatre écoles, un parcours en 16 étapes pour les nouveaux musulmans, un guide pour préparer son hajj, la synchronisation entre appareils sans compte, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. L'interface suit le ciel de l'heure, calculé d'après les horaires de prière : de l'aube à la nuit, chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon (design « Horizon »).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -17,7 +17,7 @@ Ce dossier contient l'application complète. Mise en ligne sur un hébergement g
 - Fonctionne hors connexion après la première visite.
 - Bouton « Me localiser » pour les horaires de prière.
 - Boussole du téléphone pour la qibla.
-- La progression est enregistrée sur l'appareil (pas de synchronisation entre appareils).
+- La progression est enregistrée sur l'appareil. Pour la retrouver sur un autre appareil, ouvrir Profil › Mes appareils : elle part dans un lien, un code ou un fichier (sans compte, rien n'est envoyé à un serveur), et l'autre appareil la fusionne avec la sienne après un aperçu de ce qui change. Le journal privé n'est inclus que si on le demande.
 - Les polices sont fournies avec l'application (dossier `fonts/`) : aucun appel à un service extérieur.
 - La récitation du Coran, verset par verset, avec le verset en cours surligné, la répétition (3 fois ou en boucle) et cinq récitateurs au choix (Profil, Réglages). Le son vient d'Islamic Network (alquran.cloud) : il faut une connexion.
 - Les mosquées proches de ta ville ou de ta position, d'après OpenStreetMap, avec l'itinéraire. Il faut une connexion.

@@ -455,7 +455,7 @@ function vWelcome(){
   const qs=D.meta.ob,done=qs.every(q=>OBA[q.id]);
   return'<section class="band pagehead"><div class="wrap"><p class="big ar" lang="ar" aria-hidden="true">اقْرَأْ</p><h1>Bienvenue</h1><p>'+fmt(`Trois questions pour adapter Iqra' à ton niveau. Tu pourras en changer à tout moment.`)+'</p></div></section><div class="wrap stack">'
    +qs.map((q,i)=>'<section class="card obq"><h3>'+(i+1)+'. '+fmt(q.q)+'</h3><div class="opts">'+q.o.map(o=>'<button class="opt'+(OBA[q.id]===o.v?' sel':'')+'" data-a="ob" data-q="'+q.id+'" data-v="'+esc(o.v)+'" aria-pressed="'+(OBA[q.id]===o.v)+'">'+fmt(o.l)+'</button>').join('')+'</div></section>').join('')
-   +(done?lvCard(suggest(),true)+(OBA.q1==='nouveau'&&NU().length?'<p class="mut nuob">'+fmt('Le parcours « Nouveau musulman » s\'affichera aussi sur ton accueil : seize étapes pour ta première année.')+'</p>':''):'')+'<p style="text-align:center"><a class="lnk" href="#niveau">Voir les six niveaux</a></p></div>';
+   +(done?lvCard(suggest(),true)+(OBA.q1==='nouveau'&&NU().length?'<p class="mut nuob">'+fmt('Le parcours « Nouveau musulman » s\'affichera aussi sur ton accueil : seize étapes pour ta première année.')+'</p>':''):'')+'<p style="text-align:center"><a class="lnk" href="#niveau">Voir les six niveaux</a></p><p class="syob"><a class="lnk" href="#synchro">Tu as déjà commencé sur un autre appareil ? Récupère ta progression</a></p></div>';
 }
 function vLevel(){return head(null,'Ton niveau','Chaque niveau a son accueil et ses outils. Tu peux en changer quand tu veux : ta progression est conservée.')+'<div class="wrap stack">'+D.meta.levels.map(l=>lvCard(l.n,false)).join('')+'</div>'}
 const hdate=()=>{const hd=hijriStr(new Date());return cap(fr(new Date(),{weekday:'long',day:'numeric',month:'long'}))+(hd?' · '+hd:'')};
@@ -1109,7 +1109,7 @@ const MODEM={'islam-clair':'mosque',fondements:'glass',foi:'stars',prophete:'pal
 const GRT={'Découvrir l\'islam':'tq','Pratiquer':'br','Vivre sa foi':'sd','Approfondir':'lp'};
 const THM={apprendre:'tq lamp',questions:'tq lamp',lire:'tq qalam',lettre:'tq',quiz:'tq',parcours:'tq glass',jour:'tq',
  coran:'lp book',sourate:'lp',lecture:'lp',recherche:'lp book',plan:'lp book',tafsir:'lp book',tafsir1:'lp',revisions:'lp book',vocabulaire:'lp qalam','vocabulaire-revision':'lp qalam',
- pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam','zakat-calcul':'br scale',mosquees:'br mosque',
+ pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam',synchro:'br qalam','zakat-calcul':'br scale',mosquees:'br mosque',
  progres:'nt glass',niveau:'nt glass',bienvenue:'nt glass',ramadan:'nt lantern',rmd:'nt lantern',
  sira:'sd palms',sira1:'sd palms',compagnons:'sd palms',comp1:'sd',prophetes:'lp stars',proph1:'lp',noms:'lp glass',nom1:'lp','noms-quiz':'lp glass',
  hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam',comportement:'sd glass',akh1:'sd',fiqh:'br scale',fq1:'br',nouveau:'nt glass',nu1:'nt',hajj:'br kaaba',hj1:'br'};
@@ -1557,6 +1557,161 @@ function hjTick(k){
   if(hjDone()===hjTot()){burst();toast('Toutes les étapes sont faites. Hajj mabroûr !')}
   else if(x&&hjFull(x)){burst();toast(x.id==='valise'?'Ta valise est prête.':'Étape terminée, bravo !')}
 }
+/* ---------- mes appareils : synchroniser sans compte ni serveur ----------
+   La progression voyage dans un code (JSON compressé, puis base64url), un lien (#synchro=code) ou un fichier.
+   À la réception, les données sont contrôlées clé par clé, puis fusionnées avec merge() : rien n'est perdu,
+   le plus récent l'emporte pour chaque élément, et seule une remise à zéro plus récente remplace tout. */
+MI.sync=ic('<rect x="2.5" y="5" width="12.5" height="9" rx="1.5"/><path d="M1 17.5h15.5"/><rect x="17" y="7.5" width="5.5" height="12" rx="1.3"/><path d="M19.2 17h1.1"/>');
+const SYP='IQ1.',SYQ='IQ0.';
+const SYL=[['done','jour du parcours','jours du parcours'],['memo','sourate apprise par cœur','sourates apprises par cœur'],['juz','juz\' lu','juz\' lus'],['hd','hadith médité','hadiths médités'],['gr','leçon d\'arabe','leçons d\'arabe'],['tf','tafsir lu','tafsirs lus'],['si','épisode de la sîra','épisodes de la sîra'],['cp','portrait de compagnon','portraits de compagnons'],['pp','histoire de prophète','histoires de prophètes'],['nm','nom de Dieu','noms de Dieu'],['rm','leçon du Ramadan','leçons du Ramadan'],['ak','fiche du bon comportement','fiches du bon comportement'],['nu','action du nouveau musulman','actions du nouveau musulman'],['hj','action du hajj','actions du hajj'],['voc','mot de vocabulaire','mots de vocabulaire'],['fav','favori','favoris'],['jr','note du journal','notes du journal']];
+const syN=(s,k)=>k==='done'||k==='voc'?Object.keys(s[k]||{}).length:k==='jr'?Object.values(s.jr||{}).filter(v=>v&&v.x&&!v.del).length:pcount(s[k]);
+const sySum=(s,nojr)=>{const a=SYL.filter(([k])=>!(nojr&&k==='jr')).map(([k,o,p])=>{const n=syN(s,k);return n?pl(n,o,p):''}).filter(Boolean);return a.length?a.join(', '):'pas encore de progression'};
+let SY={key:'',code:'',busy:false,jr:false,show:INCL,prev:null,imp:null,err:'',got:'',inp:''};
+let DLS;/* dans Claude : l'enregistrement de fichiers (capacité downloads) ; null s'il n'est pas permis ici */
+const syLog=()=>{try{return JSON.parse(localStorage.getItem('iqra.sy'))||{}}catch(e){return{}}};
+const syMark=k=>{try{const o=syLog();o[k]=Date.now();localStorage.setItem('iqra.sy',JSON.stringify(o))}catch(e){}};
+const syLink=c=>location.origin+location.pathname+'#synchro='+c;
+const syWhen=t=>fr(new Date(t),{day:'numeric',month:'long'})+' à '+fr(new Date(t),{hour:'2-digit',minute:'2-digit'});
+const b64u=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function syRead(st,max){const rd=st.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>max){try{rd.cancel()}catch(e){}throw new Error('trop long')}parts.push(value)}const u=new Uint8Array(n);let o=0;for(const p of parts){u.set(p,o);o+=p.length}return u}
+function syPack(){const s=JSON.parse(JSON.stringify(S));if(!SY.jr)delete s.jr;return{a:'iqra',v:1,t:Date.now(),s}}
+async function syEncode(o){
+  const u=new TextEncoder().encode(JSON.stringify(o));
+  try{if(typeof CompressionStream==='function')return SYP+b64u(await syRead(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw')),2e7))}catch(e){}
+  return SYQ+b64u(u);
+}
+async function syDecode(t){
+  t=String(t||'').trim();
+  if(t.length>6e6)throw new Error('trop long');
+  let txt;
+  if(t[0]==='{')txt=t;
+  else{
+    if(/%[0-9A-F]{2}/i.test(t))try{t=decodeURIComponent(t)}catch(e){}
+    const i=t.indexOf('synchro=');if(i>=0)t=t.slice(i+8);
+    t=t.replace(/\s+/g,'');
+    if(t.startsWith(SYP)){if(typeof DecompressionStream!=='function')throw new Error('navigateur');txt=new TextDecoder().decode(await syRead(new Blob([ub64(t.slice(SYP.length))]).stream().pipeThrough(new DecompressionStream('deflate-raw')),2e7))}
+    else if(t.startsWith(SYQ))txt=new TextDecoder().decode(ub64(t.slice(SYQ.length)));
+    else throw new Error('format');
+  }
+  let o;try{o=JSON.parse(txt)}catch(e){throw new Error('format')}
+  if(!o||o.a!=='iqra'||o.v!==1||!o.s)throw new Error('format');
+  return{t:typeof o.t==='number'&&isFinite(o.t)?o.t:0,s:syClean(o.s)};
+}
+/* ne garder que ce que l'application connaît, avec le bon type : une donnée inconnue ou mal formée est ignorée */
+function syClean(o){
+  const num=v=>typeof v==='number'&&isFinite(v),ds=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v),obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),KK=/^[\w.:-]{1,64}$/;
+  if(!obj(o))throw new Error('format');
+  const map=(x,f)=>{const r={};if(obj(x)){let c=0;for(const[k,v]of Object.entries(x)){if(c>=8000)break;if(!KK.test(k))continue;const w=f(v);if(w!==undefined){r[k]=w;c++}}}return r};
+  const out={v:1,ep:num(o.ep)?o.ep:0,st:num(o.st)?o.st:0,bmt:num(o.bmt)?o.bmt:0,intro:!!o.intro};
+  for(const k of['defi','memo','seen','quiz','juz','fav','hd','gr','tf','si','cp','pp','nm','rm','rmc','ak','akd','nu','hj','vnew'])if(k in o)out[k]=map(o[k],v=>num(v)?v:undefined);
+  if('done' in o)out.done=map(o.done,v=>ds(v)?v:undefined);
+  const card=v=>obj(v)&&num(v.b)&&ds(v.d)&&num(v.t)?{b:v.b,d:v.d,t:v.t}:undefined;
+  if('voc' in o)out.voc=map(o.voc,card);
+  if('mr' in o)out.mr=map(o.mr,card);
+  if('jr' in o)out.jr=map(o.jr,v=>!obj(v)||!num(v.t)?undefined:num(v.del)?{del:v.del,t:v.t}:typeof v.x==='string'&&v.x.trim()?{x:v.x.slice(0,4000),t:v.t}:undefined);
+  out.bm=obj(o.bm)&&Number.isInteger(o.bm.s)&&o.bm.s>=1&&o.bm.s<=114&&Number.isInteger(o.bm.v)&&o.bm.v>=1&&o.bm.v<=286?{s:o.bm.s,v:o.bm.v,t:num(o.bm.t)?o.bm.t:0}:null;
+  const s=obj(o.set)?o.set:{},z={};
+  for(const k of['ar','ph','fr','tr','free','pmok'])if(typeof s[k]==='boolean')z[k]=s[k];
+  if(num(s.arz)&&s.arz>=.8&&s.arz<=2)z.arz=s.arz;
+  if(Number.isInteger(s.lvl)&&s.lvl>=0&&s.lvl<=6)z.lvl=s.lvl;
+  if(typeof s.pm==='string'&&D.meta.methods.some(m=>m.id===s.pm))z.pm=s.pm;
+  if(s.asr==='shafi'||s.asr==='hanafi')z.asr=s.asr;
+  if(typeof s.rec==='string'&&RECS.some(x=>x[0]===s.rec))z.rec=s.rec;
+  if(['','h','m','c','b'].includes(s.mdh))z.mdh=s.mdh;
+  for(const k of['nmu','hjp'])if(s[k]===0||s[k]===1)z[k]=s[k];
+  const L=s.loc,SAFE=/^[^<>"&\u0000-\u001f]+$/;
+  if(L===null)z.loc=null;
+  else if(obj(L)&&typeof L.name==='string'&&SAFE.test(L.name)&&L.name.length<=80&&num(L.lat)&&Math.abs(L.lat)<=90&&num(L.lng)&&Math.abs(L.lng)<=180&&typeof L.tz==='string'&&/^[\w+\-/]{1,60}$/.test(L.tz))
+    z.loc={name:L.name,cc:typeof L.cc==='string'&&/^[A-Z]{2}$/.test(L.cc)?L.cc:'',lat:L.lat,lng:L.lng,tz:L.tz,label:typeof L.label==='string'&&L.label.length<=80&&(L.label===''||SAFE.test(L.label))?L.label:''};
+  out.set=z;
+  return out;
+}
+/* ce que la réception changerait sur cet appareil */
+function syPreview(imp){
+  const b=imp.s,ea=S.ep||0,eb=b.ep||0;
+  if(ea>eb)return{kind:'old'};
+  if(eb>ea){
+    const m=norm(JSON.parse(JSON.stringify(b)));
+    if(!('jr' in b)){m.jr={};for(const[k,v]of Object.entries(S.jr||{}))if(Math.max(v.t||0,v.del||0)>eb)m.jr[k]=v}
+    return{kind:'reset',m};
+  }
+  const m=merge(S,b);
+  if(JSON.stringify(m)===JSON.stringify(S))return{kind:'same'};
+  const ch=[];for(const[k,o,p]of SYL){const d=syN(m,k)-syN(S,k);if(d)ch.push(pl(Math.abs(d),o,p)+(d>0?' en plus':' en moins'))}
+  return{kind:'merge',m,ch,set:(b.st||0)>(S.st||0)};
+}
+const syErr=e=>({navigateur:'Ce navigateur ne sait pas lire ce code compressé. Mets-le à jour, ou envoie plutôt un fichier.','trop long':'Ce code est trop long pour être lu.'})[e&&e.message]||'Ce n\'est pas un code de synchronisation d\'Iqra\'. Vérifie qu\'il a été copié en entier.';
+function syCheck(t){SY.prev=null;SY.imp=null;SY.err='';return syDecode(t).then(imp=>{SY.imp=imp;SY.prev=syPreview(imp)}).catch(e=>{SY.err=syErr(e)}).then(()=>{if(cur.v==='synchro'){render();const c=document.querySelector('.syprev');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}})}
+/* prépare le code de cet appareil dès que la page s'affiche (le partage et le presse-papiers doivent suivre le geste sans attente) */
+function syMake(){
+  const k=SY.jr+JSON.stringify(S);if(SY.key===k||SY.busy)return;
+  SY.busy=true;syEncode(syPack()).then(c=>{SY.code=c;SY.key=k}).catch(()=>{SY.code='';SY.key=k}).then(()=>{SY.busy=false;if(cur.v==='synchro')render()});
+}
+function syCopy(t,ok){
+  const show=()=>{SY.show=true;render();const x=document.querySelector('.sycode');if(x){x.focus();x.select()}toast('Copie impossible ici : sélectionne le code ci-dessous.')};
+  try{if(!navigator.clipboard||!navigator.clipboard.writeText)return show();navigator.clipboard.writeText(t).then(()=>{syMark('out');toast(ok)},show)}catch(e){show()}
+}
+function syFile(){
+  const name='iqra-progression-'+today()+'.json',txt=JSON.stringify(syPack());
+  if(INCL){
+    if(!DLS)return;
+    DLS.save({filename:name,data:txt}).then(()=>{syMark('out');toast('Fichier enregistré : '+name)}).catch(e=>{
+      const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Un instant, puis réessaie.');return}
+      toast(c==='host_unavailable'?'Cette application ne peut pas enregistrer de fichier : ouvre Iqra\' dans un navigateur, ou copie le code.':'L\'enregistrement n\'est pas possible ici : copie plutôt le code.');DLS=null;render()});
+    return;
+  }
+  let f;try{f=new File([txt],name,{type:'application/json'})}catch(e){f=new Blob([txt],{type:'application/json'})}
+  try{if(navigator.canShare&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Iqra\' : ma progression'}).then(()=>{syMark('out');toast('Fichier envoyé.')}).catch(()=>{});return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);syMark('out');toast('Fichier enregistré : '+name);
+}
+function syPrevCard(){
+  const act=(ok,lbl)=>'<div class="acts">'+(ok?'<button class="btn" data-a="syok">'+lbl+'</button>':'')+'<button class="btn2" data-a="syno">'+(ok?'Annuler':'Fermer')+'</button></div>';
+  if(SY.err)return'<section class="card syprev" role="alert"><p class="cat">Code illisible</p><p>'+fmt(SY.err)+'</p>'+act(false)+'</section>';
+  const p=SY.prev,w=SY.imp&&SY.imp.t?', envoyé le '+syWhen(SY.imp.t)+',':'';
+  if(p.kind==='old')return'<section class="card syprev" role="status"><p class="cat">Code trop ancien</p><p>'+fmt('Cet appareil a été remis à zéro après ce code'+w.replace(/,$/,'')+' : il n\'est plus pris en compte. Envoie un nouveau code depuis l\'autre appareil.')+'</p>'+act(false)+'</section>';
+  if(p.kind==='same')return'<section class="card syprev" role="status"><p class="cat">Déjà à jour</p><p>'+fmt('Ce code'+w+' n\'apporte rien de nouveau : tout est déjà sur cet appareil.')+'</p>'+act(false)+'</section>';
+  if(p.kind==='reset')return'<section class="card syprev" role="status"><p class="cat">Remplacer la progression</p><p>'+fmt('Ce code'+w+' vient d\'un appareil remis à zéro plus récemment. Sa progression remplacera celle de cet appareil : '+sySum(p.m)+'.')+'</p>'+act(true,'Remplacer')+'</section>';
+  return'<section class="card syprev" role="status"><p class="cat">Ce que la fusion change</p>'+(p.ch.length?'<p>'+fmt('Ce code'+w+' apporte :')+'</p>'+dots(p.ch):'<p>'+fmt('Ce code'+w+' apporte des détails : révisions, quiz, défis ou réglages.')+'</p>')
+   +(p.set?'<p>'+fmt('Les réglages de l\'autre appareil, plus récents, seront aussi repris (ville, niveau, affichage).')+'</p>':'')
+   +'<p class="mut">'+fmt('Rien n\'est perdu : pour chaque élément, la fusion garde le plus récent des deux appareils.')+'</p>'+act(true,'Fusionner')+'</section>';
+}
+function vSync(r){
+  if(r.code&&SY.got!==r.code){SY.got=r.code;syCheck(r.code)}
+  if(INCL&&DLS===undefined){DLS=null;try{const c=window.claude;if(c&&typeof c.use==='function')c.use('downloads').then(d=>{DLS=d||null;if(DLS&&cur.v==='synchro')render()},()=>{})}catch(e){}}
+  syMake();
+  const lg=syLog(),acc=R.ready&&!R.ro,nj=syN(S,'jr'),ready=!!SY.code&&!SY.busy,dis=ready?'':' disabled';
+  const where=acc?'Dans Claude, ta progression est enregistrée sur ton compte : elle suit déjà tes appareils, sans rien faire. Le code sert à la passer vers la version installée de l\'application, ou l\'inverse.'
+   :'Ta progression est enregistrée sur cet appareil. Pour la retrouver sur ton téléphone ou ton ordinateur, envoie-la '+(INCL?'avec un code ou un fichier':'avec un lien, un code ou un fichier')+' : pas de compte, et rien ne passe par un serveur d\'Iqra\'.';
+  const seen=[lg.out?'dernier envoi le '+syWhen(lg.out):'',lg.in?'dernière réception le '+syWhen(lg.in):''].filter(Boolean).join(' ; ');
+  const steps=INCL?[['Sur l\'appareil où tu as avancé','Ouvre « Mes appareils » et appuie sur « Copier le code »'+(DLS?' ou « Enregistrer un fichier »':'')+'.'],['Envoie-le-toi','Par un message ou un e-mail à toi-même.'],['Sur l\'autre appareil','Colle le code dans « Recevoir sur cet appareil », vérifie ce qui change, puis appuie sur « Fusionner ».']]
+   :[['Sur l\'appareil où tu as avancé','Ouvre « Mes appareils » et appuie sur « '+(navigator.share?'Envoyer le lien':'Copier le lien')+' ».'],['Envoie-le-toi','Par un message, un e-mail ou AirDrop.'],['Sur l\'autre appareil','Ouvre le lien : Iqra\' te montre ce qui va changer. Appuie sur « Fusionner ».']];
+  return head('مُزَامَنَة','Mes appareils','Retrouve ta progression sur ton téléphone et ton ordinateur, sans compte : c\'est toi qui la transportes.')
+   +'<div class="wrap mod gl">'+(SY.prev||SY.err?syPrevCard():'')
+   +'<section class="card syst"><p class="cat">Où est ta progression ?</p><p>'+fmt(where)+'</p>'+(seen?'<p class="mut">'+fmt(cap(seen)+'.')+'</p>':'')+'</section>'
+   +'<h2 class="bh">Envoyer depuis cet appareil</h2><section class="card sysend"><p>'+fmt('Ce qui part : '+sySum(S,!SY.jr)+'.')+'</p>'
+   +(nj?'<label class="syjr"><input type="checkbox" id="syjr"'+(SY.jr?' checked':'')+'><span>'+fmt('Inclure mon journal privé ('+pl(nj,'note')+')')+'</span></label>':'')
+   +'<div class="acts">'+(INCL?'':'<button class="btn" data-a="sylink"'+dis+'>'+(navigator.share?'Envoyer le lien':'Copier le lien')+'</button>')+'<button class="'+(INCL?'btn':'btn2')+'" data-a="sycopy"'+dis+'>Copier le code</button>'+(!INCL||DLS?'<button class="btn2" data-a="syout">Enregistrer un fichier</button>':'')+'</div>'
+   +(SY.show&&SY.code?'<label class="vh" for="sycode">Code de synchronisation</label><textarea id="sycode" class="inp sycode" rows="3" readonly>'+esc(SY.code)+'</textarea>':'')
+   +'<p class="mut">'+fmt('Ce code contient ta progression : envoie-le seulement à toi-même.')+'</p></section>'
+   +'<h2 class="bh">Recevoir sur cet appareil</h2><section class="card syrecv"><label for="syin"><b>Colle ici le code'+(INCL?'':' ou le lien')+'</b></label><textarea id="syin" class="inp" rows="3" spellcheck="false" autocomplete="off" placeholder="IQ1.…">'+esc(SY.inp)+'</textarea>'
+   +'<div class="acts"><button class="btn" data-a="syck">Vérifier</button><label class="btn2 syfl"><input type="file" id="syfile" class="syfi" accept=".json,application/json,text/plain"><span>Choisir un fichier</span></label></div></section>'
+   +'<h2 class="bh">Comment faire</h2><ol class="steps">'+steps.map(([h,x])=>'<li><b>'+fmt(h)+'</b><span>'+fmt(x)+'</span></li>').join('')+'</ol>'
+   +'<div class="note">'+fmt('Pour que tes deux appareils soient pareils, fais-le dans les deux sens. Seule une remise à zéro l\'emporte sur ce qui a été fait avant elle.')+'</div></div>';
+}
+function syApply(){
+  const p=SY.prev;if(!p||!p.m)return;
+  S=p.m;commit();syMark('in');
+  const k=p.kind;SY.prev=null;SY.imp=null;SY.inp='';
+  if(/^#synchro=/.test(location.hash))try{history.replaceState(null,'','#synchro')}catch(e){}
+  render();burst();toast(k==='reset'?'Progression remplacée.':'Progression fusionnée.');
+}
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t)return;
+  if(t.id==='syjr'){SY.jr=t.checked;render();return}
+  if(t.id==='syfile'){const f=t.files&&t.files[0];if(!f)return;if(f.size>6e6){SY.err=syErr(new Error('trop long'));SY.prev=null;render();return}f.text().then(syCheck).catch(()=>{SY.err=syErr(null);render()})}
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='syin')SY.inp=e.target.value});
 /* ---------- profil ---------- */
 const BADGES=[
  ['Premier pas','Valider le jour 1',()=>!!S.done[1]],['Une semaine','Valider 7 jours',()=>nDone()>=7],['Mi-parcours','Valider 15 jours',()=>nDone()>=15],['Parcours complet','Valider les 30 jours',()=>nDone()>=30],
@@ -1571,13 +1726,13 @@ function vProg(){
   const sw=(k,t,sub)=>'<div class="set"><span><b>'+t+'</b>'+(sub?'<small>'+fmt(sub)+'</small>':'')+'</span><button class="sw" role="switch" data-a="sw" data-k="'+k+'" aria-checked="'+!!S.set[k]+'" aria-label="'+esc(t)+'"></button></div>';
   const ok=R.ready&&!R.ro;
   return'<section class="band pagehead"><div class="wrap"><div class="pg"><div><h1>Ton profil</h1><p>'+fmt(lv?'Niveau **'+D.meta.levels[lv-1].name+'**. '+(nd?pl(nd,'jour validé','jours validés')+' sur 30 dans le parcours.':''):'Choisis ton niveau pour personnaliser l\'application.')+'</p></div>'+ring+'</div>'+prog(curDay())+'</div></section>'
-   +'<div class="wrap stack"><div class="list" style="padding-top:0">'+row('niveau',MI.layers,'Ton niveau : '+(lv?D.meta.levels[lv-1].name:'à choisir'),'Changer de niveau, sans perdre ta progression')+row('journal',MI.pen,'Mon journal','Tes notes, privées')+'</div>'
+   +'<div class="wrap stack"><div class="list" style="padding-top:0">'+row('niveau',MI.layers,'Ton niveau : '+(lv?D.meta.levels[lv-1].name:'à choisir'),'Changer de niveau, sans perdre ta progression')+row('journal',MI.pen,'Mon journal','Tes notes, privées')+row('synchro',MI.sync,'Mes appareils',ok?'Ta progression suit ton compte ; passe-la vers la version installée':'Retrouver ta progression sur un autre appareil')+'</div>'
    +'<div class="stats">'+stat(st,st>1?'jours d\'affilée':'jour d\'affilée')+stat(bs,'meilleure série')+stat(nm,nm>1?'sourates par cœur':'sourate par cœur')+stat(nj,'juz\' lus sur 30')+stat(nl,nl>1?'lettres découvertes':'lettre découverte')+stat(nq,nq>1?'quiz terminés':'quiz terminé')+'</div>'
    +'<section class="card"><h3>Badges</h3><div class="badges">'+BADGES.map((b,i)=>{const on=b[2]();return'<div class="badge'+(on?'':' off')+'">'+(on?I.starF(BC[i%3]):I.star)+'<b>'+fmt(b[0])+'</b><small>'+fmt(b[1])+'</small></div>'}).join('')+'</div></section>'
    +'<section class="card"><h3>Réglages</h3><div class="set"><span><b>Taille du texte arabe</b></span><div class="seg" role="group" aria-label="Taille du texte arabe">'+[[1,'أ'],[1.2,'أ+'],[1.4,'أ++']].map(([v,l])=>'<button data-a="arz" data-v="'+v+'" aria-pressed="'+(S.set.arz===v)+'">'+l+'</button>').join('')+'</div></div>'
    +sw('ph','Afficher la phonétique','La prononciation en lettres latines, sous le texte arabe.')+sw('fr','Afficher le sens simplifié','La reformulation en français simple, dans les sourates à apprendre.')+sw('tr','Afficher la traduction','La traduction de Muhammad Hamidullah, dans le Coran complet.')+'<div class="set"><span><b>Récitateur</b><small>'+fmt(INCL?'Pour écouter le Coran dans la version installée de l\'application.':recOf()[3])+'</small></span>'+recSel()+'</div><div class="set"><span><b>École juridique</b><small>'+fmt('Son avis s\'affiche en premier dans « Le fiqh de ton école ».')+'</small></span>'+mdhSel()+'</div>'+sw('free','Mode libre','Ouvre les 30 jours du parcours sans attendre le lendemain.')
    +'<div class="set"><span><b>Horaires de prière</b><small>'+fmt(L?cityName(L)+' · '+meth().t:'Aucune ville choisie')+'</small></span><a class="btn2" href="#ville">'+(L?'Modifier':'Choisir')+'</a></div></section>'
-   +'<section class="card"><h3>À propos et sources</h3>'+D.meta.about.map(p=>'<p>'+fmt(p)+'</p>').join('')+'<p><a href="https://tanzil.net">tanzil.net</a> · <a href="https://quranenc.com/fr/home">quranenc.com</a> · <a href="https://sunnah.com">sunnah.com</a> · <a href="https://github.com/batoulapps/adhan-js">adhan</a> · <a href="https://www.geonames.org">geonames.org</a></p><p class="src">'+fmt(ok?'Ta progression est enregistrée sur ton compte : tu la retrouves sur tous tes appareils.':'Ta progression est enregistrée sur cet appareil.')+'</p></section>'
+   +'<section class="card"><h3>À propos et sources</h3>'+D.meta.about.map(p=>'<p>'+fmt(p)+'</p>').join('')+'<p><a href="https://tanzil.net">tanzil.net</a> · <a href="https://quranenc.com/fr/home">quranenc.com</a> · <a href="https://sunnah.com">sunnah.com</a> · <a href="https://github.com/batoulapps/adhan-js">adhan</a> · <a href="https://www.geonames.org">geonames.org</a></p><p class="src">'+fmt(ok?'Ta progression est enregistrée sur ton compte : tu la retrouves sur tous tes appareils.':'Ta progression est enregistrée sur cet appareil. Pour la retrouver ailleurs, ouvre « Mes appareils ».')+'</p></section>'
    +'<button class="btn2 danger wide" data-a="reset">Réinitialiser ma progression</button></div>';
 }
 
@@ -1585,11 +1740,12 @@ function vProg(){
 const TOP=['aujourdhui','apprendre','coran','pratique','progres','questions'];
 const VIEWS={aujourdhui:vToday,parcours:()=>vPath(false),jour:vDay,apprendre:vLearn,module:vModule,coran:vCoran,sourate:vSurah,lecture:vLecture,recherche:vSearch,plan:vPlan,
  lire:vRead,lettre:vLetter,progres:vProg,quiz:vQuiz,pratique:vPratique,ville:vCity,methode:vMethod,qibla:vQibla,invocations:vAdhkarList,adhkar:vAdhkar,tasbih:vTasbih,
- journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,comportement:vAkh,akh1:vAkhOne,fiqh:vFiqh,fq1:vFiqhOne,nouveau:vNu,nu1:vNuOne,hajj:vHj,hj1:vHjOne,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
-const SIMPLE=['hajj','nouveau','fiqh','comportement','mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
+ journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,comportement:vAkh,akh1:vAkhOne,fiqh:vFiqh,fq1:vFiqhOne,nouveau:vNu,nu1:vNuOne,hajj:vHj,hj1:vHjOne,synchro:vSync,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
+const SIMPLE=['synchro','hajj','nouveau','fiqh','comportement','mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
 let cur={v:'aujourdhui'};
 function parse(){
   const h=location.hash.slice(1);let m;
+  {const hh=h.replace(/^synchro%3D/i,'synchro=');if(hh.startsWith('synchro=')&&hh.length>8)return{v:'synchro',code:hh.slice(8)}}
   if(TOP.includes(h)||SIMPLE.includes(h))return{v:h};
   if((m=/^jour-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=30)return{v:'jour',d:+m[1]};
   if((m=/^module-([a-z-]+)$/.exec(h))&&D.mod[m[1]])return{v:'module',id:m[1]};
@@ -1623,12 +1779,12 @@ function tabOf(r){
   if(['sourate','lecture','recherche','plan'].includes(v))return'coran';
   if(['ramadan','rmd','hajj','hj1'].includes(v))return'pratique';
   if(['ville','methode','qibla','invocations','adhkar','tasbih','mosquees'].includes(v))return l===1?'aujourdhui':'pratique';
-  if(['journal','niveau'].includes(v))return'progres';
+  if(['journal','niveau','synchro'].includes(v))return'progres';
   if(v==='bienvenue')return'aujourdhui';
   return v;
 }
 function title(r){
-  const T={parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât',comportement:'Le bon comportement',fiqh:'Le fiqh de ton école',nouveau:'Nouveau musulman',hajj:'Préparer son hajj'};
+  const T={synchro:'Mes appareils',parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât',comportement:'Le bon comportement',fiqh:'Le fiqh de ton école',nouveau:'Nouveau musulman',hajj:'Préparer son hajj'};
   if(T[r.v])return T[r.v];
   if(r.v==='jour')return'Jour '+r.d;if(r.v==='module')return D.mod[r.id].t.replace(/ ﷺ/,'');if(r.v==='sourate')return D.sur[r.id].name;
   if(r.v==='lecture')return D.sm[r.n-1].name;if(r.v==='hadith')return'Hadith '+r.n;if(r.v==='gram')return'Leçon '+r.n;if(r.v==='tafsir1')return'Tafsir';if(r.v==='sira1')return'Épisode '+r.n;if(r.v==='comp1')return D.cpi[r.id].sn;if(r.v==='rmd')return r.n===0?'Se préparer':r.n===31?'Après le Ramadan':'Jour '+r.n;if(r.v==='nom1')return D.names[r.n-1].tr;if(r.v==='proph1')return r.id==='muhammad'?'Muhammad ﷺ':D.ppi[r.id].name;if(r.v==='adhkar')return r.id==='favoris'?'Mes favoris':D.dk[r.id].t;
@@ -1718,6 +1874,12 @@ document.addEventListener('click',e=>{
   if(a==='nq'){if(NQZ&&NQZ.pk==null){const k=+b.dataset.k;NQZ.pk=k;if(k===NQZ.qs[NQZ.i].n)NQZ.ok++;render()}return}
   if(a==='nqn'){if(NQZ){NQZ.i++;NQZ.pk=null;render();window.scrollTo(0,0)}return}
   if(a==='nqr'){nqNew();if(location.hash!=='#noms-quiz'){location.hash='noms-quiz'}else{render();window.scrollTo(0,0)}return}
+  if(a==='syck'){const t=$('#syin');SY.inp=t?t.value:'';if(!SY.inp.trim()){toast('Colle d\'abord un code ou un lien.');return}syCheck(SY.inp);return}
+  if(a==='syok'){syApply();return}
+  if(a==='syno'){SY.prev=null;SY.imp=null;SY.err='';if(/^#synchro=/.test(location.hash))try{history.replaceState(null,'','#synchro')}catch(e){}render();return}
+  if(a==='sycopy'){if(SY.code)syCopy(SY.code,'Code copié : colle-le sur ton autre appareil.');return}
+  if(a==='sylink'){if(!SY.code)return;const l=syLink(SY.code);if(navigator.share){navigator.share({title:'Iqra\' : ma progression',text:'Ouvre ce lien sur ton autre appareil pour y retrouver ta progression.',url:l}).then(()=>{syMark('out');toast('Lien envoyé.')}).catch(()=>{});return}syCopy(l,'Lien copié : ouvre-le sur ton autre appareil.');return}
+  if(a==='syout'){syFile();return}
   if(a==='nu'){nuTick(b.dataset.k);return}
   if(a==='hj'){hjTick(b.dataset.k);return}
   if(a==='hjp'){S.set.hjp=S.set.hjp?0:1;S.st=Date.now();commit();render();toast(S.set.hjp?'Ton hajj s\'affiche sur ton accueil.':'Ton hajj est retiré de ton accueil.');return}

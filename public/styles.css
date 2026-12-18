@@ -1302,3 +1302,22 @@ main.enter :is(.stack,.list)>:nth-child(n+6){animation-delay:200ms}
 .hjhint{margin:var(--sp-2) 0 var(--sp-4);font-size:var(--fs-sm)}
 .list.hjst{padding-top:0}
 @media (forced-colors:active){.hjl.on{stroke:Highlight}.hja.on,.hjb,.hjo{fill:Highlight}}
+
+/* =====================================================================
+   20. MES APPAREILS — envoyer et recevoir sa progression
+   ===================================================================== */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* la carte de décision (fusionner, remplacer, code illisible) : l'affiche sombre, en tête de page */
+.syprev{margin:0 0 var(--sp-5);background:var(--fg);color:var(--bg);box-shadow:none}
+.syprev .cat,.syprev .mut{color:inherit;opacity:.8}
+.syprev .btn{background:var(--bg);color:var(--fg)}
+.syprev .btn2{color:var(--bg);box-shadow:inset 0 0 0 2px var(--bg)}
+/* envoyer : la case du journal, le code quand le presse-papiers n'est pas permis */
+.syjr{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-3) 0;font-weight:600;cursor:pointer}
+.syjr input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--sun)}
+textarea.sycode{min-height:96px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+/* recevoir : le bouton « Choisir un fichier » est un vrai champ fichier, invisible, posé sur la pastille */
+.syfl{position:relative;overflow:hidden;cursor:pointer}
+.syfi{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.syfl:focus-within{outline:3px solid var(--fg);outline-offset:3px}
+.syob{margin:0;text-align:center}
