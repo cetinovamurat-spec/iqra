@@ -1321,3 +1321,48 @@ textarea.sycode{min-height:96px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Men
 .syfi{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .syfl:focus-within{outline:3px solid var(--fg);outline-offset:3px}
 .syob{margin:0;text-align:center}
+
+/* =====================================================================
+   21. L'ESPACE ÉRUDIT : l'étagère des volumes, la chaîne de transmission
+   ===================================================================== */
+/* l'étagère : les dos des volumes posés sur une planche d'encre ; les volumes ouverts sont reliés,
+   ceux en préparation ne sont qu'une silhouette en pointillés. Les titres se lisent de bas en haut. */
+.ers{padding-bottom:var(--sp-5)}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:208px;margin:var(--sp-2) 0 var(--sp-3);padding:0 4px;
+  border-bottom:8px solid var(--fg);border-radius:0 0 3px 3px}
+.spine{position:relative;flex:1 1 0;min-width:0;max-width:56px;height:var(--h,100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
+  padding:22px 0 9px;border-radius:5px 5px 1px 1px;color:var(--fg3);text-decoration:none;overflow:hidden}
+.spine b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.spine small{font-size:11px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+a.spine{flex-grow:1.35;max-width:70px;background:var(--fg);color:var(--bg);transition:transform var(--d-fast) var(--ease)}
+/* deux filets dorés en tête du dos ; le long du bord, la part du volume déjà lue */
+a.spine::before{content:"";position:absolute;left:7px;right:7px;top:8px;height:6px;border-top:1.5px solid var(--sun);border-bottom:1.5px solid var(--sun)}
+a.spine::after{content:"";position:absolute;right:4px;bottom:4px;width:3px;height:calc(var(--p,0) * (100% - 8px));border-radius:2px;background:var(--sun)}
+.spine.soon{border:1.5px dashed var(--line);border-bottom:0;background:color-mix(in srgb,var(--bg3) 55%,transparent)}
+@media (hover:hover){a.spine:hover{transform:translateY(-6px)}}
+a.spine:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ers>.src{margin:0;text-align:center}
+.ers .acts{justify-content:center}
+
+/* la chaîne de transmission : un fil vertical ; un disque pour chaque transmetteur, un maillon doré pour
+   chaque mot qui les relie, une étoile pour le Prophète ﷺ ; le texte du hadith vient ensuite */
+.isn{margin:var(--sp-6) 0;padding:var(--pad);border-radius:var(--r);background:var(--bg2);box-shadow:var(--sh-card)}
+.isn figcaption{margin:0 0 var(--sp-4);color:var(--fg2);font-size:var(--fs-sm);line-height:1.45}
+.isn ol{position:relative;margin:0;padding:0 0 0 34px;list-style:none}
+.isn ol::before{content:"";position:absolute;left:12px;top:16px;bottom:18px;width:2px;background:var(--line)}
+.isn .ip{position:relative;padding:5px 0}
+.isn .ip::before{content:"";position:absolute;left:-28px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 2.5px var(--fg)}
+.isn .ip b{display:block;font-size:17px;line-height:1.3}
+.isn .ip small{display:block;margin-top:2px;color:var(--fg3);font-size:var(--fs-xs);line-height:1.4}
+.isn .ip.au::before{background:var(--fg)}
+.isn .ip.pr::before{left:-31px;top:6px;width:20px;height:20px;border-radius:0;background:var(--sun);box-shadow:none;
+  clip-path:polygon(50% 0%,62% 21%,85% 15%,79% 38%,100% 50%,79% 62%,85% 85%,62% 79%,50% 100%,38% 79%,15% 85%,21% 62%,0% 50%,21% 38%,15% 15%,38% 21%)}
+.isn .ip.pr b{color:var(--sunt)}
+.isn .if{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;padding:0 0 2px;color:var(--fg2);font-size:var(--fs-sm);line-height:1.35}
+.isn .ilk{position:absolute;left:-31px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--bg2);fill:none;stroke:var(--sun);stroke-width:2.3}
+.isn .if .ar{font-family:var(--ar);font-size:calc(19px * var(--arz));line-height:1.6;color:var(--fg)}
+.isn .im{margin-top:var(--sp-4);padding:var(--sp-4);border-radius:var(--r-s);background:var(--bg3)}
+.isn .im p{margin:0 0 var(--sp-1)}
+.isn .im .lnk{min-height:40px}
+.isn>.src{margin:var(--sp-3) 0 0}
+@media (prefers-reduced-motion:reduce){a.spine{transition:none}}
