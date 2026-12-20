@@ -1366,3 +1366,43 @@ a.spine:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .isn .im .lnk{min-height:40px}
 .isn>.src{margin:var(--sp-3) 0 0}
 @media (prefers-reduced-motion:reduce){a.spine{transition:none}}
+
+/* =====================================================================
+   22. LE FIQH COMPARÉ : une case par école, la même couleur pour la même réponse
+   ===================================================================== */
+.cmleg p{margin:0}
+.cmleg p+p{margin-top:var(--sp-2)}
+/* les noms des écoles au-dessus des colonnes, écrits de bas en haut comme les dos de l'étagère */
+.cmh,.cmr summary{display:flex;align-items:center;gap:12px;padding:0 16px}
+.cmh{align-items:flex-end;margin:var(--sp-2) 0 6px}
+.cmh>span:first-child,.cmt{flex:1 1 auto;min-width:0}
+.cmg{display:grid;grid-template-columns:repeat(4,20px);gap:6px;flex:none}
+.cmc{flex:none;width:18px;display:flex;justify-content:center;color:var(--fg3)}
+.cmh .cmg i{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;font-style:normal;font-size:11px;font-weight:700;line-height:20px;letter-spacing:.01em;color:var(--fg3);white-space:nowrap}
+.cmh .cmg i.me{color:var(--sunt)}
+.cmlist{border-radius:var(--r-s);background:var(--bg2);box-shadow:var(--sh-card);overflow:hidden}
+.cmr+.cmr{border-top:1px solid var(--line)}
+.cmr summary{min-height:64px;padding-top:12px;padding-bottom:12px;cursor:pointer;list-style:none}
+.cmr summary::-webkit-details-marker{display:none}
+.cmt b{display:block;font-size:16px;line-height:1.3}
+.cmt small{display:block;margin-top:3px;color:var(--fg3);font-size:var(--fs-xs);line-height:1.35}
+/* les cases : encre pleine, soleil plein, contour d'encre, contour de soleil */
+.cmg i,.cml i{position:relative;display:block;width:20px;height:20px;border-radius:5px}
+.cg0{background:var(--fg)}
+.cg1{background:var(--sun)}
+.cg2{box-shadow:inset 0 0 0 2.5px var(--fg)}
+.cg3{box-shadow:inset 0 0 0 2.5px var(--sun)}
+/* l'école choisie : un trait sous sa case */
+.cmg i.me::after{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:2.5px;border-radius:2px;background:var(--fg3)}
+.cmc svg{transition:transform var(--d-fast) var(--ease)}
+.cmr[open] .cmc svg{transform:rotate(90deg)}
+.cml{margin:0;padding:0 16px 4px;list-style:none}
+.cml li{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
+.cml li+li{border-top:1px dashed var(--line)}
+.cml i{flex:none;width:16px;height:16px;margin-top:4px;border-radius:4px}
+.cml span{font-size:16px;line-height:1.4}
+.cml b{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--fg2)}
+.cmr .lnk{margin:0 16px 6px}
+@media (hover:hover){.cmr summary:hover{background:var(--bg3)}}
+.cmr summary:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.cmc svg{transition:none}}
