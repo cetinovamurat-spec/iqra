@@ -722,7 +722,7 @@ function vZakat(){
 /* niveau 4 et plus : l'accueil d'étude */
 function deepRows(){return row('tafsir',MI.tafsir,'Le tafsir des sourates',tfSub())+row('arabe',MI.gram,'Comprendre l\'arabe du Coran',pcount(S.gr)+' leçons terminées sur '+NG())+row('hadiths',MI.quote,'Les 40 hadiths de Nawawî',pcount(S.hd)+' lus sur 42')+row('vocabulaire',MI.cards,'Le vocabulaire du Coran',vknown()+' mots maîtrisés sur '+D.meta.vocab.n)+row('revisions',MI.repeat,'Révisions des sourates',pl(mrDue().length,'sourate à réviser','sourates à réviser')+' aujourd\'hui')}
 function vHome4(){
-  const lv=LV(),soon={4:[],5:['Textes classiques commentés'],6:['Corpus et chaînes de transmission','Histoire de l\'islam','Bibliothèque de textes classiques']}[lv]||[];
+  const lv=LV(),soon={4:[],5:['Textes classiques commentés'],6:['Corpus et chaînes de transmission','Bibliothèque de textes classiques']}[lv]||[];
   const due=vdue().length+vRoom();
   return skyHero({k:esc(D.meta.levels[lv-1].name),t:'Étudier le Coran',s:fmt('Le texte arabe d\'abord, la traduction à côté, et chaque jour un peu de vocabulaire.'),link:'<a class="hlink" href="#recherche">Rechercher dans le Coran</a>'})
    +'<div class="wrap stack">'+rmTop()+dhTop()+nuCard()+(lv>=5?erCard():'')+reviewCard()
@@ -796,14 +796,14 @@ function vSira(){
   return head('السِّيرَة','La sîra du Prophète ﷺ','La vie du Prophète Muhammad ﷺ en '+NS()+' épisodes, de La Mecque à Médine. Chacun se lit en cinq minutes.','<p class="pill">'+siSub()+'</p>')
    +'<div class="wrap"><div class="acts" style="margin:18px 0 6px">'+(nx?'<a class="btn" href="#sira-'+nx.n+'">'+(n?'Continuer : épisode '+nx.n:'Commencer le récit')+'</a>':'<a class="btn2" href="#sira-1">Relire depuis le début</a>')+'</div>'
    +eras.map(([e,y])=>'<h2 class="sec">'+esc(e)+'<small class="sirey">'+esc(y)+'</small></h2><div class="list" style="padding-top:6px">'+D.sira.filter(x=>x.era===e).map(x=>{const on=isOn(S.si,x.n);return'<a class="row" href="#sira-'+x.n+'"><span class="num'+(on?' on':'')+'">'+I.star+'<b>'+x.n+'</b></span><span><b>'+fmt(x.t)+'</b><small>'+fmt(x.when+' · '+x.sub)+(on?' · <em class="okc">lu</em>':'')+'</small></span><span class="chev">'+I.chev+'</span></a>'}).join('')+'</div>').join('')
-   +'<p class="src">'+fmt('Récit rédigé par l\'application d\'après les sources classiques de la sîra et les recueils de hadiths, à relire avec un imam. Les dates de l\'ère commune sont approximatives.')+'</p></div>';
+   +(SCL('histoire').length?'<div class="list" style="padding-top:18px">'+row('sciences-histoire',MI.sira,'Et après ? L\'histoire de l\'islam','Des premiers califes aux grandes civilisations')+'</div>':'')+'<p class="src">'+fmt('Récit rédigé par l\'application d\'après les sources classiques de la sîra et les recueils de hadiths, à relire avec un imam. Les dates de l\'ère commune sont approximatives.')+'</p></div>';
 }
 function vSiraEp(r){
   const e=D.sira[r.n-1],on=isOn(S.si,e.n),pv=D.sira[r.n-2],nx=D.sira[r.n];
   return head(null,e.t,'Épisode '+e.n+' sur '+NS()+' · '+e.when)+'<div class="wrap mod gl"><p class="chips sirc"><span>'+esc(e.era)+'</span></p>'+e.b.map(blk).join('')
    +'<section class="card keepc"><h3>Ce qu\'il faut retenir</h3>'+dots(e.keep)+'</section>'+cpOfEp(e.n)
    +'<button class="btn wide'+(on?' ok':'')+'" data-a="si" data-n="'+e.n+'" aria-pressed="'+on+'">'+(on?I.check+'Épisode lu':'J\'ai lu cet épisode')+'</button>'
-   +'<div class="pn">'+(pv?'<a class="btn2" href="#sira-'+pv.n+'">Épisode '+pv.n+'</a>':'<a class="btn2" href="#sira">Sommaire</a>')+(nx?'<a class="btn2" href="#sira-'+nx.n+'">Épisode '+nx.n+'</a>':'<a class="btn2" href="#sira">Sommaire</a>')+'</div>'
+   +'<div class="pn">'+(pv?'<a class="btn2" href="#sira-'+pv.n+'">Épisode '+pv.n+'</a>':'<a class="btn2" href="#sira">Sommaire</a>')+(nx?'<a class="btn2" href="#sira-'+nx.n+'">Épisode '+nx.n+'</a>':'<a class="btn2" href="#sira">Sommaire</a>')+'</div>'+(!nx&&SCL('histoire').length?'<div class="list" style="padding-top:14px">'+row('sciences-histoire-abou-bakr',MI.sira,'La suite : Abû Bakr et l\'unité retrouvée','L\'histoire de l\'islam, leçon 1')+'</div>':'')
    +'<p class="src" style="margin-top:18px">'+fmt('Récit rédigé par l\'application d\'après les sources classiques de la sîra et les recueils de hadiths, à relire avec un imam.')+'</p></div>';
 }
 /* ---------- les compagnons du Prophète ﷺ ---------- */
@@ -820,7 +820,7 @@ function vComp(){
    +'<div class="wrap mod gl">'+(D.meta.compIntro||[]).map(blk).join('')
    +'<div class="acts" style="margin:18px 0 6px">'+(nx?'<a class="btn" href="#compagnon-'+nx.id+'">'+fmt((n?'Continuer : ':'Commencer : ')+nx.sn)+'</a>':'<a class="btn2" href="#compagnon-'+D.comp[0].id+'">Relire depuis le début</a>')+'</div></div>'
    +'<div class="wrap">'+gs.map(([g,y])=>'<h2 class="sec">'+esc(g)+'<small class="sirey">'+esc(y)+'</small></h2><div class="list" style="padding-top:6px">'+D.comp.filter(c=>c.grp===g).map(cpItem).join('')+'</div>').join('')
-   +'<p class="src">'+fmt(CPSRC)+'</p></div>';
+   +(SCL('histoire').length?'<div class="list" style="padding-top:18px">'+row('sciences-histoire',MI.sira,'Les califes, dans l\'histoire de l\'islam','Abû Bakr, \'Oumar, \'Outhmân et \'Alî, puis les grandes dynasties')+'</div>':'')+'<p class="src">'+fmt(CPSRC)+'</p></div>';
 }
 function vCompOne(r){
   const c=D.cpi[r.id],on=isOn(S.cp,c.id),pv=D.comp[c.n-2],nx=D.comp[c.n],eps=c.si.map(k=>D.sira[k-1]).filter(Boolean);
@@ -828,6 +828,7 @@ function vCompOne(r){
    +'<div class="wrap mod gl"><p class="chips sirc"><span>'+esc(c.grp)+'</span></p>'+c.b.map(blk).join('')
    +'<section class="card keepc"><h3>Ce qu\'il faut retenir</h3>'+dots(c.keep)+'</section>'
    +(eps.length?'<h2 class="bh">Dans la sîra</h2><div class="list cpsi">'+eps.map(e=>'<a class="row" href="#sira-'+e.n+'"><span class="num">'+I.star+'<b>'+e.n+'</b></span><span><b>'+fmt(e.t)+'</b><small>'+fmt(e.when)+'</small></span><span class="chev">'+I.chev+'</span></a>').join('')+'</div>':'')
+   +(D.sci&&D.sci['histoire-'+c.id]?'<p class="cpch"><a href="#sciences-histoire-'+c.id+'">'+fmt('Son califat, dans l\'histoire de l\'islam')+'</a></p>':'')
    +'<button class="btn wide'+(on?' ok':'')+'" data-a="cp" data-id="'+c.id+'" aria-pressed="'+on+'">'+(on?I.check+'Portrait lu':'J\'ai lu ce portrait')+'</button>'
    +'<div class="pn">'+(pv?'<a class="btn2" href="#compagnon-'+pv.id+'">'+fmt(pv.sn)+'</a>':'<a class="btn2" href="#compagnons">Sommaire</a>')+(nx?'<a class="btn2" href="#compagnon-'+nx.id+'">'+fmt(nx.sn)+'</a>':'<a class="btn2" href="#compagnons">Sommaire</a>')+'</div>'
    +'<p class="src" style="margin-top:18px">'+fmt(CPSRC)+'</p></div>';
@@ -1109,12 +1110,12 @@ const MODEM={'islam-clair':'mosque',fondements:'glass',foi:'stars',prophete:'pal
 const GRT={'Découvrir l\'islam':'tq','Pratiquer':'br','Vivre sa foi':'sd','Approfondir':'lp'};
 const THM={apprendre:'tq lamp',questions:'tq lamp',lire:'tq qalam',lettre:'tq',quiz:'tq',parcours:'tq glass',jour:'tq',
  coran:'lp book',sourate:'lp',lecture:'lp',recherche:'lp book',plan:'lp book',tafsir:'lp book',tafsir1:'lp',revisions:'lp book',vocabulaire:'lp qalam','vocabulaire-revision':'lp qalam',
- pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam',synchro:'br qalam',erudit:'lp','sciences-coran':'lp','sciences-hadith':'tq','sciences-fiqh':'br','fiqh-compare':'br','zakat-calcul':'br scale',mosquees:'br mosque',
+ pratique:'br mosque',ville:'br mosque',methode:'br mosque',qibla:'br kaaba',invocations:'br lamp',adhkar:'br lamp',tasbih:'br beads',journal:'br qalam',synchro:'br qalam',erudit:'lp','sciences-coran':'lp','sciences-hadith':'tq','sciences-fiqh':'br','fiqh-compare':'br','sciences-histoire':'sd','zakat-calcul':'br scale',mosquees:'br mosque',
  progres:'nt glass',niveau:'nt glass',bienvenue:'nt glass',ramadan:'nt lantern',rmd:'nt lantern',
  sira:'sd palms',sira1:'sd palms',compagnons:'sd palms',comp1:'sd',prophetes:'lp stars',proph1:'lp',noms:'lp glass',nom1:'lp','noms-quiz':'lp glass',
  hadiths:'tq qalam',hadith:'tq',arabe:'tq qalam',gram:'tq qalam',comportement:'sd glass',akh1:'sd',fiqh:'br scale',fq1:'br',nouveau:'nt glass',nu1:'nt',hajj:'br kaaba',hj1:'br'};
 function THEME(r){
-  if(r.v==='sc1')return{t:{hadith:'tq',fiqh:'br'}[r.c]||'lp',e:null};
+  if(r.v==='sc1')return{t:{hadith:'tq',fiqh:'br',histoire:'sd'}[r.c]||'lp',e:null};
   if(r.v==='adhkar'&&r.id==='coran')return{t:'lp',e:'book'};
   if(r.v==='module'||r.v==='questions'){const m=D.mod[r.v==='questions'?'idees-recues':r.id];return{t:m?GRT[m.grp]||'lp':'lp',e:m?MODEM[m.id]||'glass':'glass'}}
   const x=(THM[r.v]||'lp glass').split(' ');return{t:x[0],e:x[1]||null};
@@ -1713,12 +1714,13 @@ document.addEventListener('change',e=>{
   if(t.id==='syfile'){const f=t.files&&t.files[0];if(!f)return;if(f.size>6e6){SY.err=syErr(new Error('trop long'));SY.prev=null;render();return}f.text().then(syCheck).catch(()=>{SY.err=syErr(null);render()})}
 });
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='syin')SY.inp=e.target.value});
-/* ---------- l'espace érudit : les volumes ouverts (sciences du Coran, du hadith, fondements du fiqh) ---------- */
+/* ---------- l'espace érudit : les volumes ouverts (sciences du Coran, du hadith, fondements du fiqh, histoire de l'islam) ---------- */
 MI.shelf=ic('<path d="M3 20.5h18"/><rect x="4.5" y="6.5" width="3.4" height="14" rx=".7"/><rect x="9.1" y="3.5" width="3.4" height="17" rx=".7"/><path d="M14.4 7.4l3.2-.9 3.5 13.1-3.2.9z"/>');
 const SCSRC={coran:'Leçons rédigées par l\'application d\'après les ouvrages classiques des sciences du Coran (az-Zarkachî, as-Souyoûtî) et les recueils de hadiths, à relire avec un imam ou un enseignant. Versets : traduction de Muhammad Hamidullah.',
  hadith:'Leçons rédigées par l\'application d\'après les ouvrages classiques des sciences du hadith (Ibn as-Salâh, Ibn Hajar) et les recueils eux-mêmes, à relire avec un imam ou un enseignant. Numérotation des hadiths : celle de sunnah.com.',
- fiqh:'Leçons rédigées par l\'application d\'après les ouvrages classiques des fondements du fiqh (ach-Châfi\'î, al-Ghazâlî, Ibn Qudâma, ach-Châtibî) et ceux des quatre écoles, à relire avec un imam ou un enseignant, idéalement de ton école. Versets : traduction de Muhammad Hamidullah ; hadiths : numérotation de sunnah.com.'};
-const SCI={coran:'book',hadith:'quote',fiqh:'fiqh'};
+ fiqh:'Leçons rédigées par l\'application d\'après les ouvrages classiques des fondements du fiqh (ach-Châfi\'î, al-Ghazâlî, Ibn Qudâma, ach-Châtibî) et ceux des quatre écoles, à relire avec un imam ou un enseignant, idéalement de ton école. Versets : traduction de Muhammad Hamidullah ; hadiths : numérotation de sunnah.com.',
+ histoire:'Leçons rédigées par l\'application d\'après les historiens classiques (at-Tabarî, Ibn Kathîr, Ibn Khaldoûn) et des synthèses récentes, à relire avec un imam ou un enseignant. Les dates de l\'ère commune sont parfois approchées. Versets : traduction de Muhammad Hamidullah ; hadiths : numérotation de sunnah.com.'};
+const SCI={coran:'book',hadith:'quote',fiqh:'fiqh',histoire:'sira'};
 const SCK=()=>Object.keys((D.meta&&D.meta.sc)||{}).filter(c=>SCL(c).length);
 const SCL=c=>(D.scc&&D.scc[c])||[];
 const SCT=c=>D.meta.sc[c].t;
@@ -1727,7 +1729,8 @@ const scNext=c=>SCL(c).find(l=>!isOn(S.sc,c+'-'+l.id));
 const scTot=()=>SCK().reduce((a,c)=>a+SCL(c).length,0);
 const scAll=()=>SCK().reduce((a,c)=>a+scDone(c),0);
 const scSub=c=>{const n=scDone(c),N=SCL(c).length;return n?n+' sur '+N+' leçons terminées':N+' leçons · '+esc(D.meta.sc[c].tag)};
-const scList=()=>{const a=SCK().map(c=>SCT(c).replace(/^Les /,'les '));return a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a.join('')};
+const scDe=c=>{const t=SCT(c);return/^Les /.test(t)?t.replace(/^Les /,'des '):/^L'/.test(t)?'de l\''+t.slice(2):'de '+t};
+const scList=()=>{const a=SCK().map(c=>SCT(c).replace(/^Les /,'les ').replace(/^L'/,'l\''));return a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a.join('')};
 const erSub=()=>{const n=scAll();return n?n+' sur '+scTot()+' leçons terminées':fmt(scList().replace(/^l/,'L'))};
 const erRow=()=>scTot()?row('erudit',MI.shelf,'L\'espace érudit',erSub()):'';
 const NUMW=['Aucun','Un','Deux','Trois','Quatre','Cinq','Six','Sept','Huit'];
@@ -1760,7 +1763,8 @@ function vScList(c){
   return head(M.ar,M.t,M.sub,'<p class="pill">'+n+' sur '+L.length+' leçons terminées</p>')
    +'<div class="wrap"><div class="acts" style="margin:18px 0 6px">'+(nx?'<a class="btn" href="#sciences-'+c+'-'+nx.id+'">'+(n?'Continuer : leçon '+nx.n:'Commencer la leçon 1')+'</a>':'<a class="btn2" href="#sciences-'+c+'-'+L[0].id+'">Relire depuis le début</a>')+'<a class="btn2" href="#erudit">L\'espace érudit</a></div>'
    +'<p class="mut">'+fmt(M.intro)+'</p>'
-   +(M.also&&M.also.length?'<h2 class="sec">Avec ce cours</h2><div class="list" style="padding-top:6px">'+M.also.map(([h,t,s])=>row(h,h==='fiqh-compare'?MI.scale:MI.fiqh||MI.book,t,fmt(s))).join('')+'</div>':'')
+   +(M.frise?frise(M,c):'')
+   +(M.also&&M.also.length?'<h2 class="sec">Avec ce cours</h2><div class="list" style="padding-top:6px">'+M.also.map(([h,t,s])=>row(h,({'fiqh-compare':MI.scale,fiqh:MI.fiqh,sira:MI.sira,compagnons:MI.comp})[h]||MI.book,t,fmt(s))).join('')+'</div>':'')
    +M.units.map((u,i)=>'<h2 class="sec">'+esc(u)+'</h2><div class="list" style="padding-top:6px">'+L.filter(l=>l.u===i).map(l=>{const on=isOn(S.sc,c+'-'+l.id);return'<a class="row" href="#sciences-'+c+'-'+l.id+'"><span class="num'+(on?' on':'')+'">'+I.star+'<b>'+l.n+'</b></span><span><b>'+fmt(l.t)+'</b><small>'+fmt(l.sub)+(on?' · <em class="okc">terminée</em>':'')+'</small></span><span class="chev">'+I.chev+'</span></a>'}).join('')+'</div>').join('')
    +'<p class="src">'+fmt(SCSRC[c]||'')+'</p></div>';
 }
@@ -1792,7 +1796,7 @@ function erCard(){
 function scTick(id){
   const x=D.sci&&D.sci[id];if(!x)return;
   const on=isOn(S.sc,id),now=Date.now();S.sc=S.sc||{};S.sc[id]=on?-now:now;commit();render();
-  if(!on){const N=SCL(x.c).length;toast(scDone(x.c)===N?'Les '+N+' leçons '+SCT(x.c).replace(/^Les /,'des ')+' sont terminées, mâ châ\' Allâh !':'Leçon terminée.')}
+  if(!on){const N=SCL(x.c).length;toast(scDone(x.c)===N?'Les '+N+' leçons '+scDe(x.c)+' sont terminées, mâ châ\' Allâh !':'Leçon terminée.')}
 }
 /* le fiqh comparé : les questions du fiqh de ton école, les quatre écoles côte à côte.
    Sur chaque ligne, une case par école dans l'ordre des imams ; même couleur, même réponse. */
@@ -1815,12 +1819,22 @@ function vFqCmp(){
    +(SCL('fiqh').length?'<div class="list" style="padding-top:22px">'+row('sciences-fiqh-divergences',MI.shelf,'Pourquoi les savants divergent','Une leçon des fondements du fiqh')+row('fiqh',MI.fiqh,'Le fiqh de ton école','Chaque question en détail, avec ses preuves')+'</div>':'')
    +'<p class="src">'+fmt(FQSRC)+'</p></div>';
 }
+/* la frise des dynasties : une ligne par dynastie, sa barre sur l'axe des siècles (600 à 1950) ; la couleur dit la région,
+   le trait du soleil marque l'hégire. Chaque ligne mène à la leçon qui en parle. */
+function frise(M,c){
+  const A=600,W=1950-A,pc=y=>((y-A)/W*100).toFixed(3)+'%';
+  return'<section class="frz"><h2 class="sec">La frise des dynasties</h2>'
+   +'<p class="frl" aria-hidden="true">'+M.regions.map((r,i)=>'<span><i class="cg'+i+'"></i>'+esc(r)+'</span>').join('')+'</p>'
+   +'<div class="frh" aria-hidden="true"><span></span><span class="frt">'+[800,1100,1400,1700].map(y=>'<b style="left:'+pc(y)+'">'+y+'</b>').join('')+'</span></div>'
+   +'<ol class="frs">'+M.frise.map(([n,a,b,r,id,va,vb])=>'<li><a href="#sciences-'+c+'-'+esc(id)+'"><span class="frn"><b>'+fmt(n)+'</b><small>'+(va?'vers ':'')+a+'\u2009–\u2009'+(vb?'vers ':'')+b+'</small></span><span class="frt" aria-hidden="true"><i class="cg'+r+'" style="left:'+pc(a)+';width:'+((b-a)/W*100).toFixed(3)+'%"></i></span></a></li>').join('')+'</ol>'
+   +'<p class="src">'+fmt(M.friseNote)+'</p></section>';
+}
 /* ---------- profil ---------- */
 const BADGES=[
  ['Premier pas','Valider le jour 1',()=>!!S.done[1]],['Une semaine','Valider 7 jours',()=>nDone()>=7],['Mi-parcours','Valider 15 jours',()=>nDone()>=15],['Parcours complet','Valider les 30 jours',()=>nDone()>=30],
  ['Régularité','7 jours d\'affilée',()=>bestStreak()>=7],['Al-Fâtiha','La connaître par cœur',()=>isOn(S.memo,'1')],['Les protectrices','Al-Ikhlâs, Al-Falaq, An-Nâs',()=>['112','113','114'].every(k=>isOn(S.memo,k))],
  ['Cinq sourates','Cinq sourates par cœur',()=>memoCount()>=5],['Lecteur','8/10 au quiz des lettres',()=>(S.quiz.lettres||0)>=8],['Les bases','12/14 au quiz des bases',()=>(S.quiz.bases||0)>=12],
- ['Premier juz\'','Lire un juz\' du Coran',()=>pcount(S.juz)>=1],['Khatm','Lire les 30 juz\'',()=>pcount(S.juz)>=30],['Quarante hadiths','Lire les 42 hadiths de Nawawî',()=>pcount(S.hd)>=42],['Vocabulaire','Maîtriser 50 mots du Coran',()=>vknown()>=50],['Ramadan','Lire les 30 jours du parcours du Ramadan',()=>rmRead()>=30],['Beaux noms','Connaître les 99 noms de Dieu',()=>pcount(S.nm)>=NNM()],['Prophètes','Lire les 24 histoires des prophètes',()=>pcount(S.pp)>=NPP()],['Bon comportement','Lire les 25 fiches du bon comportement',()=>D.akh.length>0&&pcount(S.ak)>=NAK()],['Bienvenue','Faire les actions du parcours du nouveau musulman',()=>NU().length>0&&nuDone()>=nuTot()],['Compagnons','Lire les 24 portraits des compagnons',()=>pcount(S.cp)>=NCP()],['Sîra','Lire les 24 épisodes de la sîra',()=>pcount(S.si)>=NS()],['Exégèse','Lire le tafsir des 16 sourates',()=>tfRead()>=tfList().length],['Grammaire','Terminer le cours d\'arabe',()=>pcount(S.gr)>=NG()],['Sciences du Coran','Terminer le cours des sciences du Coran',()=>SCL('coran').length>0&&scDone('coran')>=SCL('coran').length],['Sciences du hadith','Terminer le cours des sciences du hadith',()=>SCL('hadith').length>0&&scDone('hadith')>=SCL('hadith').length],['Fondements du fiqh','Terminer le cours des fondements du fiqh',()=>SCL('fiqh').length>0&&scDone('fiqh')>=SCL('fiqh').length],['Fidélité','Réviser une sourate apprise',()=>Object.values(S.mr||{}).some(e=>e&&e.b>=1)]];
+ ['Premier juz\'','Lire un juz\' du Coran',()=>pcount(S.juz)>=1],['Khatm','Lire les 30 juz\'',()=>pcount(S.juz)>=30],['Quarante hadiths','Lire les 42 hadiths de Nawawî',()=>pcount(S.hd)>=42],['Vocabulaire','Maîtriser 50 mots du Coran',()=>vknown()>=50],['Ramadan','Lire les 30 jours du parcours du Ramadan',()=>rmRead()>=30],['Beaux noms','Connaître les 99 noms de Dieu',()=>pcount(S.nm)>=NNM()],['Prophètes','Lire les 24 histoires des prophètes',()=>pcount(S.pp)>=NPP()],['Bon comportement','Lire les 25 fiches du bon comportement',()=>D.akh.length>0&&pcount(S.ak)>=NAK()],['Bienvenue','Faire les actions du parcours du nouveau musulman',()=>NU().length>0&&nuDone()>=nuTot()],['Compagnons','Lire les 24 portraits des compagnons',()=>pcount(S.cp)>=NCP()],['Sîra','Lire les 24 épisodes de la sîra',()=>pcount(S.si)>=NS()],['Exégèse','Lire le tafsir des 16 sourates',()=>tfRead()>=tfList().length],['Grammaire','Terminer le cours d\'arabe',()=>pcount(S.gr)>=NG()],['Sciences du Coran','Terminer le cours des sciences du Coran',()=>SCL('coran').length>0&&scDone('coran')>=SCL('coran').length],['Sciences du hadith','Terminer le cours des sciences du hadith',()=>SCL('hadith').length>0&&scDone('hadith')>=SCL('hadith').length],['Fondements du fiqh','Terminer le cours des fondements du fiqh',()=>SCL('fiqh').length>0&&scDone('fiqh')>=SCL('fiqh').length],['Histoire de l\'islam','Terminer le cours d\'histoire de l\'islam',()=>SCL('histoire').length>0&&scDone('histoire')>=SCL('histoire').length],['Fidélité','Réviser une sourate apprise',()=>Object.values(S.mr||{}).some(e=>e&&e.b>=1)]];
 const BC=['var(--cob)','var(--tq)','var(--red)'];
 function vProg(){
   const nd=nDone(),st=streak(),bs=bestStreak(),nm=memoCount(),nl=Object.keys(S.seen).length,nj=pcount(S.juz),nq=Object.keys(S.quiz).length,lv=LV(),L=S.set.loc;
@@ -1843,8 +1857,8 @@ function vProg(){
 const TOP=['aujourdhui','apprendre','coran','pratique','progres','questions'];
 const VIEWS={aujourdhui:vToday,parcours:()=>vPath(false),jour:vDay,apprendre:vLearn,module:vModule,coran:vCoran,sourate:vSurah,lecture:vLecture,recherche:vSearch,plan:vPlan,
  lire:vRead,lettre:vLetter,progres:vProg,quiz:vQuiz,pratique:vPratique,ville:vCity,methode:vMethod,qibla:vQibla,invocations:vAdhkarList,adhkar:vAdhkar,tasbih:vTasbih,
- journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,comportement:vAkh,akh1:vAkhOne,fiqh:vFiqh,fq1:vFiqhOne,nouveau:vNu,nu1:vNuOne,hajj:vHj,hj1:vHjOne,synchro:vSync,erudit:vErudit,'sciences-coran':()=>vScList('coran'),'sciences-hadith':()=>vScList('hadith'),'sciences-fiqh':()=>vScList('fiqh'),'fiqh-compare':vFqCmp,sc1:vScOne,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
-const SIMPLE=['erudit','sciences-coran','sciences-hadith','sciences-fiqh','fiqh-compare','synchro','hajj','nouveau','fiqh','comportement','mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
+ journal:vJournal,niveau:vLevel,hadiths:vHadiths,hadith:vHadith,arabe:vGram,gram:vGramLesson,tafsir:vTafsirList,tafsir1:vTafsir,sira:vSira,sira1:vSiraEp,compagnons:vComp,comp1:vCompOne,prophetes:vProph,proph1:vProphOne,noms:vNames,'noms-quiz':vNamesQuiz,nom1:vName,ramadan:vRamadan,mosquees:vMosques,comportement:vAkh,akh1:vAkhOne,fiqh:vFiqh,fq1:vFiqhOne,nouveau:vNu,nu1:vNuOne,hajj:vHj,hj1:vHjOne,synchro:vSync,erudit:vErudit,'sciences-coran':()=>vScList('coran'),'sciences-hadith':()=>vScList('hadith'),'sciences-fiqh':()=>vScList('fiqh'),'fiqh-compare':vFqCmp,'sciences-histoire':()=>vScList('histoire'),sc1:vScOne,rmd:vRamadanDay,vocabulaire:vVocab,'vocabulaire-revision':vVocabRev,revisions:vRevisions,'zakat-calcul':vZakat,bienvenue:vWelcome,questions:()=>vModule({id:'idees-recues'})};
+const SIMPLE=['erudit','sciences-coran','sciences-hadith','sciences-fiqh','fiqh-compare','sciences-histoire','synchro','hajj','nouveau','fiqh','comportement','mosquees','ramadan','noms','noms-quiz','prophetes','compagnons','sira','tafsir','arabe','hadiths','vocabulaire','vocabulaire-revision','revisions','zakat-calcul','parcours','recherche','plan','lire','pratique','ville','methode','qibla','invocations','tasbih','journal','niveau','bienvenue','questions'];
 let cur={v:'aujourdhui'};
 function parse(){
   const h=location.hash.slice(1);let m;
@@ -1869,14 +1883,14 @@ function parse(){
   if((m=/^arabe-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=D.gram.length)return{v:'gram',n:+m[1]};
   if((m=/^hadith-(\d{1,2})$/.exec(h))&&+m[1]>=1&&+m[1]<=42)return{v:'hadith',n:+m[1]};
   if((m=/^adhkar-([a-z-]+)$/.exec(h))&&(D.dk[m[1]]||m[1]==='favoris'))return{v:'adhkar',id:m[1]};
-  if((m=/^sciences-(coran|hadith|fiqh)-([a-z]+(?:-[a-z]+)*)$/.exec(h))&&D.sci&&D.sci[m[1]+'-'+m[2]])return{v:'sc1',c:m[1],id:m[2]};
+  if((m=/^sciences-(coran|hadith|fiqh|histoire)-([a-z]+(?:-[a-z]+)*)$/.exec(h))&&D.sci&&D.sci[m[1]+'-'+m[2]])return{v:'sc1',c:m[1],id:m[2]};
   return{v:'aujourdhui'};
 }
 function tabOf(r){
   const v=r.v,l=LV();
   if(v==='jour'||v==='parcours')return l===2?'aujourdhui':'apprendre';
   if(v==='module')return r.id==='idees-recues'&&l===1?'questions':'apprendre';
-  if(v==='lire'||v==='lettre'||['nouveau','nu1','fiqh','fq1','comportement','akh1','noms','noms-quiz','nom1','prophetes','proph1','compagnons','comp1','sira','sira1','arabe','gram','hadiths','hadith','vocabulaire','vocabulaire-revision','erudit','sciences-coran','sciences-hadith','sciences-fiqh','fiqh-compare','sc1'].includes(v))return'apprendre';
+  if(v==='lire'||v==='lettre'||['nouveau','nu1','fiqh','fq1','comportement','akh1','noms','noms-quiz','nom1','prophetes','proph1','compagnons','comp1','sira','sira1','arabe','gram','hadiths','hadith','vocabulaire','vocabulaire-revision','erudit','sciences-coran','sciences-hadith','sciences-fiqh','fiqh-compare','sciences-histoire','sc1'].includes(v))return'apprendre';
   if(v==='revisions'||v==='tafsir'||v==='tafsir1')return'coran';
   if(v==='zakat-calcul')return l===1?'aujourdhui':'pratique';
   if(v==='quiz')return QUIZ[r.id].tab==='lire'?'apprendre':QUIZ[r.id].tab;
@@ -1888,7 +1902,7 @@ function tabOf(r){
   return v;
 }
 function title(r){
-  const T={erudit:'L\'espace érudit','sciences-coran':'Les sciences du Coran','sciences-hadith':'Les sciences du hadith','sciences-fiqh':'Les fondements du fiqh','fiqh-compare':'Le fiqh comparé',synchro:'Mes appareils',parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât',comportement:'Le bon comportement',fiqh:'Le fiqh de ton école',nouveau:'Nouveau musulman',hajj:'Préparer son hajj'};
+  const T={erudit:'L\'espace érudit','sciences-coran':'Les sciences du Coran','sciences-hadith':'Les sciences du hadith','sciences-fiqh':'Les fondements du fiqh','fiqh-compare':'Le fiqh comparé','sciences-histoire':'L\'histoire de l\'islam',synchro:'Mes appareils',parcours:'Le parcours de 30 jours',recherche:'Rechercher',plan:'Le Coran en 30 jours',lire:'Lire l\'arabe',ville:'Ta ville',methode:'Méthode de calcul',qibla:'Qibla',invocations:'Invocations',tasbih:'Tasbîh',journal:'Mon journal',niveau:'Ton niveau',bienvenue:'Bienvenue',ramadan:'Le Ramadan',mosquees:'Mosquées proches',noms:'Les beaux noms','noms-quiz':'Quiz des noms',prophetes:'Les prophètes',compagnons:'Les compagnons',sira:'La sîra',tafsir:'Tafsir',arabe:'L\'arabe du Coran',hadiths:'Les 40 hadiths',vocabulaire:'Vocabulaire du Coran','vocabulaire-revision':'Révision',revisions:'Révisions','zakat-calcul':'Calculer ma zakât',comportement:'Le bon comportement',fiqh:'Le fiqh de ton école',nouveau:'Nouveau musulman',hajj:'Préparer son hajj'};
   if(T[r.v])return T[r.v];
   if(r.v==='jour')return'Jour '+r.d;if(r.v==='module')return D.mod[r.id].t.replace(/ ﷺ/,'');if(r.v==='sourate')return D.sur[r.id].name;
   if(r.v==='lecture')return D.sm[r.n-1].name;if(r.v==='hadith')return'Hadith '+r.n;if(r.v==='gram')return'Leçon '+r.n;if(r.v==='tafsir1')return'Tafsir';if(r.v==='sira1')return'Épisode '+r.n;if(r.v==='comp1')return D.cpi[r.id].sn;if(r.v==='rmd')return r.n===0?'Se préparer':r.n===31?'Après le Ramadan':'Jour '+r.n;if(r.v==='nom1')return D.names[r.n-1].tr;if(r.v==='proph1')return r.id==='muhammad'?'Muhammad ﷺ':D.ppi[r.id].name;if(r.v==='adhkar')return r.id==='favoris'?'Mes favoris':D.dk[r.id].t;

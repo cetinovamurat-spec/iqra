@@ -1,5 +1,5 @@
 /* Iqra' : fonctionnement hors-ligne de la version installable (hors claude.ai) */
-const V = 'iqra-v5-8';
+const V = 'iqra-v5-9';
 const CORE = ['./', 'index.html', 'styles.css', 'content.json', 'cities.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'fonts/bricolage-grotesque-latin.woff2', 'fonts/bricolage-cond-latin.woff2', 'fonts/noto-naskh-arabic.woff2', 'fonts/rakkas-arabic.woff2'];
 self.addEventListener('install', e => {

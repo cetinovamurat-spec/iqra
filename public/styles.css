@@ -1406,3 +1406,29 @@ a.spine:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (hover:hover){.cmr summary:hover{background:var(--bg3)}}
 .cmr summary:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.cmc svg{transition:none}}
+
+/* =====================================================================
+   23. L'HISTOIRE DE L'ISLAM : la frise des dynasties
+   ===================================================================== */
+/* une ligne par dynastie : le nom et les années à gauche, la barre sur l'axe des siècles à droite.
+   Les couleurs reprennent les cases du fiqh comparé ; le trait du soleil marque l'hégire (622). */
+.frz{margin-top:var(--sp-6)}
+.frl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 var(--sp-3);font-size:var(--fs-xs);color:var(--fg2)}
+.frl span{display:inline-flex;align-items:center;gap:7px}
+.frl i{display:block;width:14px;height:14px;border-radius:4px}
+.frh,.frs a{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:12px;align-items:center}
+.frh{margin-bottom:4px}
+.frh .frt{position:relative;height:18px}
+.frh b{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--fg3);font-variant-numeric:tabular-nums}
+.frs{margin:0;padding:0;list-style:none;border-radius:var(--r-s);background:var(--bg2);box-shadow:var(--sh-card);overflow:hidden}
+.frs li+li{border-top:1px solid var(--line)}
+.frs a{min-height:52px;padding:8px 14px;color:var(--fg);text-decoration:none}
+.frn{min-width:0}
+.frn b{display:block;font-size:15px;line-height:1.25}
+.frn small{display:block;margin-top:2px;color:var(--fg3);font-size:12.5px;font-variant-numeric:tabular-nums}
+.frs .frt{position:relative;height:18px;--hj:1.63%;
+  background:linear-gradient(90deg,transparent calc(var(--hj) - .75px),var(--sun) calc(var(--hj) - .75px),var(--sun) calc(var(--hj) + .75px),transparent calc(var(--hj) + .75px)),
+    repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / 13.5))}
+.frs .frt i{position:absolute;top:3px;bottom:3px;min-width:4px;border-radius:4px}
+@media (hover:hover){.frs a:hover{background:var(--bg3)}}
+.frs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
