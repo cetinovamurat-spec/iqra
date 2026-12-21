@@ -1432,3 +1432,34 @@ a.spine:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .frs .frt i{position:absolute;top:3px;bottom:3px;min-width:4px;border-radius:4px}
 @media (hover:hover){.frs a:hover{background:var(--bg3)}}
 .frs a:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+
+/* =====================================================================
+   24. LA CROYANCE ET LA PENSÉE : le juste milieu
+   ===================================================================== */
+/* trois positions sur une ligne : les deux excès aux bouts, en anneau ; le juste milieu au centre, en soleil.
+   Sur téléphone la ligne est verticale (excès, milieu, excès) ; sur grand écran elle s'étend à l'horizontale. */
+.wst{margin:var(--sp-6) 0;padding:var(--pad);border-radius:var(--r);background:var(--bg2);box-shadow:var(--sh-card)}
+.wst figcaption{margin:0 0 var(--sp-4);color:var(--fg2);font-size:var(--fs-sm);line-height:1.45}
+.wsr+.wsr{margin-top:var(--sp-5);padding-top:var(--sp-5);border-top:1px solid var(--line)}
+.wsq{margin:0 0 var(--sp-3);font-weight:700;font-size:var(--fs-md);line-height:1.3}
+.wsl{position:relative;display:flex;flex-direction:column;gap:var(--sp-2);margin:0;padding:0;list-style:none}
+.wsl::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.wsl li{position:relative;min-width:0;padding:3px 0 3px 34px}
+.wsl li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 2px var(--fg3)}
+.wsl b{font-size:15px;line-height:1.3}
+.wsl .ar{margin-left:8px;font-family:var(--ar);font-size:calc(15px * var(--arz));line-height:1.5;color:var(--fg3)}
+.wsl small{display:block;margin-top:1px;font-size:var(--fs-sm);line-height:1.4;color:var(--fg2)}
+.wsl li.wse b{color:var(--fg2)}
+.wsl li.wsm{margin:2px 0;padding:10px 12px 11px 34px;border-radius:var(--r-s);background:var(--bg3)}
+.wsl li.wsm::before{left:1px;top:13px;width:18px;height:18px;background:var(--sun);box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 22%,transparent)}
+.wsl li.wsm b{color:var(--sunt)}
+.wsl li.wsm small{color:var(--fg)}
+@media (min-width:700px){
+  .wsl{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:start;gap:var(--sp-3);padding-top:30px}
+  .wsl::before{left:16%;right:16%;top:12px;bottom:auto;width:auto;height:2px}
+  .wsl li{display:flex;flex-direction:column;align-items:center;padding:0 4px;text-align:center}
+  .wsl li::before{left:50%;top:-24px;margin-left:-6px}
+  .wsl li.wsm{margin:-8px 0 0;padding:8px 10px 10px}
+  .wsl li.wsm::before{left:50%;top:-29px;margin-left:-9px}
+  .wsl .ar{margin:0}
+}
