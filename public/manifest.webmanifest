@@ -1,25 +1,91 @@
 {
+  "id": "./",
   "name": "Iqra', l'islam pas à pas",
   "short_name": "Iqra'",
-  "description": "Découvrir, pratiquer et étudier l'islam en français, à son niveau.",
+  "description": "Découvrir, pratiquer et étudier l'islam en français, à son niveau : le Coran, la prière, la vie du Prophète, les invocations.",
   "lang": "fr",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#B5D3EC",
-  "theme_color": "#B5D3EC",
+  "orientation": "any",
+  "background_color": "#8FBEE8",
+  "theme_color": "#8FBEE8",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Horaires de prière",
+      "short_name": "Horaires",
+      "url": "./#pratique",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Lire le Coran",
+      "short_name": "Coran",
+      "url": "./#coran",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Les invocations",
+      "short_name": "Invocations",
+      "url": "./#invocations",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Chercher dans Iqra'",
+      "short_name": "Chercher",
+      "url": "./#chercher",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

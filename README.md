@@ -1,6 +1,6 @@
 # Iqra', l'islam pas à pas
 
-Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le bon comportement en 25 fiches, le fiqh des quatre écoles, un parcours en 16 étapes pour les nouveaux musulmans, un guide pour préparer son hajj, l'espace érudit (sciences du Coran et du hadith, fondements du fiqh, histoire de l'islam, croyance et pensée : 58 leçons, avec le fiqh comparé des quatre écoles, la frise des dynasties et le schéma du juste milieu), la synchronisation entre appareils sans compte, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir. L'interface suit le ciel de l'heure, calculé d'après les horaires de prière : de l'aube à la nuit, chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon (design « Horizon »).
+Application web en français pour découvrir, pratiquer et étudier l'islam : Coran (arabe, traduction et récitation audio), horaires de prière, mosquées proches, invocations, la sîra du Prophète en 24 épisodes, 24 portraits de compagnons, les histoires des prophètes, les 99 beaux noms de Dieu, le bon comportement en 25 fiches, le fiqh des quatre écoles, un parcours en 16 étapes pour les nouveaux musulmans, un guide pour préparer son hajj, l'espace érudit (sciences du Coran et du hadith, fondements du fiqh, histoire de l'islam, croyance et pensée : 58 leçons, avec le fiqh comparé des quatre écoles, la frise des dynasties et le schéma du juste milieu), la synchronisation entre appareils sans compte, le parcours du Ramadan, les invocations du Coran, 40 hadiths de Nawawî, cours d'arabe, tafsir, et une recherche dans toutes les pages. L'interface suit le ciel de l'heure, calculé d'après les horaires de prière : de l'aube à la nuit, chaque page s'ouvre sur un ciel où un grand mot arabe se pose sur l'horizon (design « Horizon »).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/cetinovamurat-spec/iqra)
 
@@ -14,7 +14,10 @@ Ce dossier contient l'application complète. Mise en ligne sur un hébergement g
 
 ## Ce que cette version ajoute par rapport au lien claude.ai
 
-- Fonctionne hors connexion après la première visite.
+- Fonctionne hors connexion après la première visite. Les 114 sourates peuvent aussi être gardées sur l'appareil (Profil, Réglages, « Lire hors connexion »).
+- Un bouton « Partager » envoie un verset, un hadith, un nom de Dieu, une invocation ou une question fréquente, avec le lien vers la page.
+- S'installe d'un geste sur Android (Profil), avec des raccourcis vers les horaires, le Coran, les invocations et la recherche.
+- Prévient quand une nouvelle version est prête.
 - Bouton « Me localiser » pour les horaires de prière.
 - Boussole du téléphone pour la qibla.
 - La progression est enregistrée sur l'appareil. Pour la retrouver sur un autre appareil, ouvrir Profil › Mes appareils : elle part dans un lien, un code ou un fichier (sans compte, rien n'est envoyé à un serveur), et l'autre appareil la fusionne avec la sienne après un aperçu de ce qui change. Le journal privé n'est inclus que si on le demande.
@@ -24,7 +27,13 @@ Ce dossier contient l'application complète. Mise en ligne sur un hébergement g
 
 ## Mettre à jour une version déjà en ligne
 
-Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont installé l'application récupèrent la nouvelle version à l'ouverture suivante (parfois à la deuxième).
+Remplace tous les fichiers par ceux de ce dossier. À chaque mise en ligne, change le numéro de version au début de `sw.js` (la ligne `const V`) : c'est lui qui prévient les téléphones. L'application récupère alors la nouvelle version en entier, puis propose « Actualiser ».
+
+## Les fichiers
+
+- `index.html` : la page, et l'écran de départ. `app.js` : l'application. `styles.css` : l'apparence. `content.json` : tous les textes. `quran/` : les 114 sourates.
+- `adhan.min.js` : le calcul des horaires de prière. `cities.json` : les villes. `fonts/` : les polices.
+- `sw.js` : le fonctionnement hors connexion. `manifest.webmanifest`, `icon-*.png` : l'installation. `apercu.png` : l'image des liens partagés ; son adresse est écrite dans `index.html` (`og:image`), à changer si le site déménage.
 
 ## Mettre en ligne (au choix)
 
@@ -45,7 +54,7 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 ## Sources et licences
 
 - Texte arabe du Coran : Tanzil Project (tanzil.net), CC BY 3.0, reproduit sans modification.
-- Traduction : Muhammad Hamidullah, publiée par QuranEnc (quranenc.com), version 1.0.0, reproduite sans modification.
+- Traduction : Muhammad Hamidullah, publiée par QuranEnc (quranenc.com), version 1.0.0, reproduite mot pour mot ; à l'affichage, seuls les espaces et les guillemets suivent l'usage français.
 - Invocations : recueil Hisn al-Mouslim de Sa'îd al-Qahtânî.
 - Les 40 hadiths : texte arabe de l'édition numérique hadith-api (fawazahmed0, Unlicense) ; le sens en français est une reformulation de l'application.
 - Vocabulaire du Coran : fréquences calculées sur le texte de Tanzil.
@@ -62,11 +71,11 @@ Remplace tous les fichiers par ceux de ce dossier. Les téléphones qui ont inst
 - Nouveau musulman (16 étapes en quatre temps, du premier jour aux mois suivants, et 36 actions à cocher) : étapes rédigées pour l'application ; versets en traduction Hamidullah (Tanzil) ; hadiths tirés d'al-Boukhârî et de Mouslim, et d'Abû Dâwoud, at-Tirmidhî, an-Nasâ'î et Ibn Mâjah quand al-Albânî les juge authentiques ou bons ; numéros vérifiés sur le texte des recueils ; à relire par un imam qui accompagne des nouveaux musulmans.
 - Préparer son hajj (17 étapes en quatre temps, des démarches au retour, 55 actions à cocher, trajet des jours du hajj, compte à rebours vers 'Arafa) : étapes rédigées pour l'application ; versets en traduction Hamidullah (Tanzil) ; hadiths tirés d'al-Boukhârî et de Mouslim, et d'Abû Dâwoud, at-Tirmidhî et Ibn Mâjah quand al-Albânî les juge authentiques ou bons ; numéros vérifiés sur le texte des recueils, texte arabe des invocations comparé à l'édition arabe de hadith-api ; démarches vérifiées le 17 déc. 2026 (plateforme Nusuk Hajj, Conseil des grands savants d'Arabie saoudite, ministère français des Affaires étrangères) ; dates estimées d'après le calendrier Umm al-Qura ; à relire par un imam qui accompagne des pèlerins.
 - L'espace érudit, sciences du Coran (11 leçons), sciences du hadith (10 leçons), fondements du fiqh (13 leçons), histoire de l'islam (12 leçons) et croyance et pensée (12 leçons), avec la chaîne de transmission du premier hadith d'al-Boukhârî, le fiqh comparé (les questions du fiqh, les quatre écoles côte à côte), la frise des dynasties et le schéma du juste milieu (pour chaque grande question de croyance, la position des savants sunnites entre les deux excès) : leçons rédigées pour l'application d'après les ouvrages classiques (az-Zarkachî, as-Souyoûtî, Ibn as-Salâh, Ibn Hajar, ach-Châfi'î, al-Ghazâlî, Ibn Qudâma, ach-Châtibî), les grands textes de la croyance sunnite (at-Tahâwî et ses commentateurs, Ibn Taymiyya), avec les divergences entre écoles présentées sans être tranchées, et les historiens classiques (at-Tabarî, Ibn Kathîr, Ibn Khaldoûn), dates de l'ère commune parfois approchées ; versets en traduction Hamidullah (Tanzil), fragments cités vérifiés mot pour mot au moment de la construction ; hadiths tirés d'al-Boukhârî et de Mouslim, et d'Abû Dâwoud, at-Tirmidhî et Ibn Mâjah quand al-Albânî les juge authentiques ou bons (un hadith à l'authenticité discutée est présenté comme tel) ; numéros et chaîne vérifiés sur le texte des recueils (hadith-api) ; à relire par un imam ou un enseignant des sciences islamiques.
-- Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), intégrée dans `index.html`.
+- Horaires de prière : bibliothèque adhan-js (MIT, Batoul Apps), dans `adhan.min.js`.
 - Villes : GeoNames (CC BY 4.0).
 - Récitations : fichiers audio d'Islamic Network (cdn.islamic.network, API alquran.cloud), lus en direct et jamais copiés dans l'application : Mishary Alafasy, Mahmoud Al-Husary, Abdul Basit Abd as-Samad, Mohamed Al-Minshawi, Maher Al-Muaiqly.
 - Mosquées : données © contributeurs OpenStreetMap (ODbL), interrogées en direct par le service Overpass (position arrondie à une centaine de mètres), gardées 7 jours sur l'appareil.
-- Polices : Bricolage Grotesque (Mathieu Triay), Noto Naskh Arabic (projet Noto, Google) et Rakkas (Zeynep Akay), sous licence SIL Open Font License 1.1 (textes dans `fonts/`).
+- Polices : Bricolage Grotesque (Mathieu Triay), Noto Naskh Arabic (projet Noto, Google) et Rakkas (Zeynep Akay), sous licence SIL Open Font License 1.1 (textes et retouches dans `fonts/`).
 - Design « Horizon » (le ciel de l'heure, le soleil, la lune, les étoiles, les grands mots arabes sur l'horizon) et icône : dessinés pour l'application, sans représentation d'êtres vivants.
 
 Les contenus doivent être relus par des imams et des enseignants avant une diffusion large.

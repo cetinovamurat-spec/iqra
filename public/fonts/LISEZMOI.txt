@@ -11,6 +11,8 @@ Direction 3 « Horizon »
   taille optique 96, pour les grands titres.
   Dans les fichiers « latin », le trait d'union insécable (U+2011) et l'espace fine insécable (U+202F),
   très utilisés par l'application, ont été ajoutés à la table des caractères.
+  L'apostrophe droite du clavier (U+0027) y prend le dessin de l'apostrophe typographique (U+2019),
+  et l'espace fine (U+202F) y est élargie à un cinquième de cadratin.
 - noto-naskh-arabic.woff2 : Noto Naskh Arabic (Google), tout le texte arabe, graisses 400 à 700.
 - rakkas-arabic.woff2 : Rakkas (Zeynep Akay), les grands mots arabes posés sur l'horizon.
 
