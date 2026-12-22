@@ -3,7 +3,7 @@
        un ancien fichier ne se mélange donc jamais à un nouveau. Changer V à chaque mise en ligne.
    Q : les sourates téléchargées, gardées d'une version à l'autre. Leur adresse porte l'édition du texte (?e=2) : une nouvelle édition est prise
        sur le réseau et remplace l'ancienne ; sans réseau, l'ancienne continue de servir. */
-const V = 'iqra-v6-1', Q = 'iqra-coran-1';
+const V = 'iqra-v6-2', Q = 'iqra-coran-1';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'adhan.min.js', 'content.json', 'cities.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'fonts/bricolage-grotesque-latin.woff2', 'fonts/bricolage-grotesque-latin-ext.woff2', 'fonts/bricolage-cond-latin.woff2', 'fonts/bricolage-cond-latin-ext.woff2',
   'fonts/noto-naskh-arabic.woff2', 'fonts/rakkas-arabic.woff2'];
