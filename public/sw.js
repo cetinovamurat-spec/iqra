@@ -1,8 +1,9 @@
 /* Iqra' : le site hors connexion (hors claude.ai, où il ne tourne pas).
    V : une version, c'est un jeu complet de fichiers, pris d'un bloc à l'installation et servi tel quel jusqu'à la version suivante ;
        un ancien fichier ne se mélange donc jamais à un nouveau. Changer V à chaque mise en ligne.
-   Q : les sourates téléchargées, gardées d'une version à l'autre. */
-const V = 'iqra-v6-0', Q = 'iqra-coran-1';
+   Q : les sourates téléchargées, gardées d'une version à l'autre. Leur adresse porte l'édition du texte (?e=2) : une nouvelle édition est prise
+       sur le réseau et remplace l'ancienne ; sans réseau, l'ancienne continue de servir. */
+const V = 'iqra-v6-1', Q = 'iqra-coran-1';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'adhan.min.js', 'content.json', 'cities.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'fonts/bricolage-grotesque-latin.woff2', 'fonts/bricolage-grotesque-latin-ext.woff2', 'fonts/bricolage-cond-latin.woff2', 'fonts/bricolage-cond-latin-ext.woff2',
   'fonts/noto-naskh-arabic.woff2', 'fonts/rakkas-arabic.woff2'];
@@ -29,10 +30,15 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== self.location.origin) return; // récitations et carte : jamais gardées
   const accueil = r.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname);
   e.respondWith((async () => {
-    const hit = await caches.match(accueil ? new URL('./', self.registration.scope).href : r, { ignoreSearch: true });
+    const q = coran(r.url), ancienne = () => q ? caches.match(r, { ignoreSearch: true }) : undefined;
+    const hit = await caches.match(accueil ? new URL('./', self.registration.scope).href : r, { ignoreSearch: !q });
     if (hit) return hit;
-    const res = await fetch(r);
-    if (res.ok && res.status === 200) { const c = await caches.open(coran(r.url) ? Q : V); await c.put(r, res.clone()); }
+    let res;
+    try { res = await fetch(r); } catch (err) { const a = await ancienne(); if (a) return a; throw err; }
+    if (res.status !== 200) return (await ancienne()) || res;
+    const c = await caches.open(q ? Q : V);
+    if (q) await c.delete(r, { ignoreSearch: true });
+    await c.put(r, res.clone());
     return res;
   })());
 });

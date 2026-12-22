@@ -193,7 +193,8 @@ svg text{font-family:var(--font)}          /* les textes dessinés dans les pict
 /* l'eulogie dans un grand titre : plus petite, sans pousser les lignes */
 :is(h1,h2,h3) .saw{font-size:.68em;line-height:0;font-weight:400;vertical-align:.1em}
 /* le contenu d'une page suit le réglage « taille du texte » (pas les bandeaux de ciel) */
-main>.wrap{zoom:var(--tz)}
+/* --ht : la hauteur de la barre du haut, vue depuis le contenu agrandi (les barres qui collent s'arrêtent dessous) */
+main>.wrap{zoom:var(--tz);--ht:calc((var(--top-h) + var(--safe-t))/var(--tz,1))}
 
 /* la colonne de lecture */
 .wrap{max-width:calc(var(--col) + 2*var(--gut));margin-inline:auto;
@@ -668,7 +669,6 @@ button.row{width:100%;font:inherit;text-align:left;cursor:pointer}
 /* un titre de section dans une page */
 .sec,.list>.sec{margin:34px 0 var(--sp-2);font-size:clamp(34px,8.6vw,54px);line-height:.92}
 .list>.sec:first-child,.stack>.sec:first-child{margin-top:6px}
-.stack>.sec{scroll-margin-top:calc(var(--top-h) + var(--safe-t) + 12px)}
 .sirey{display:block;margin-top:var(--sp-2);font:600 15px/1.3 var(--font);letter-spacing:0;color:var(--fg3)}
 .intro{margin:22px 0 6px;font-size:var(--fs-lg);line-height:1.5;color:var(--fg2)}
 .intro b,.intro strong{color:var(--fg)}
@@ -839,7 +839,7 @@ td:first-child{font-weight:700}
    10. CORAN — versets, traduction, mémorisation, lecteur audio
    ===================================================================== */
 /* les réglages d'affichage : des pastilles à voyant, collées sous la barre du haut */
-.tools{position:sticky;top:calc(var(--top-h) + var(--safe-t));z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+.tools{position:sticky;top:var(--ht);z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
   margin:8px calc(-1*var(--gut)) 0;padding:10px var(--gut);background:color-mix(in srgb,var(--bg) 94%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .tools::-webkit-scrollbar{display:none}
@@ -858,7 +858,7 @@ td:first-child{font-weight:700}
 .vs{--ar-fs:calc(var(--fs-ayah)*var(--arz));margin-top:var(--sp-3)}
 .bsm{padding:22px 0 var(--sp-4);border-bottom:1px solid var(--line);text-align:center}
 .bsm .qa{text-align:center}
-.v{position:relative;padding:var(--sp-4) 0 22px;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--top-h) + var(--safe-t) + 76px);
+.v{position:relative;padding:var(--sp-4) 0 22px;border-bottom:1px solid var(--line);scroll-margin-top:62px;
   transition:background var(--d-slow),border-color var(--d-slow)}
 .vt{display:flex;align-items:flex-start;gap:14px}
 .vt .qa{flex:1 1 auto;min-width:0}
@@ -1225,7 +1225,6 @@ html:has(main.enter){transition:--s1 var(--d-sky),--s2 var(--d-sky),--s3 var(--d
 .apm:focus-visible{outline-color:var(--bg)}
 main:focus-visible{outline:none}
 /* la cible du lien d'ancre reste dégagée de la barre du haut */
-:target{scroll-margin-top:calc(var(--top-h) + var(--safe-t) + 16px)}
 
 /* la coche qui se pose, le soleil qui respire */
 .chk[aria-pressed=true]::before,.okline svg,.rmci.on .rmbx,.jz.on .chk2,.opt.good::before,.bmk.on{animation:coche var(--d-slow) var(--ease) both}
@@ -1588,10 +1587,10 @@ html:is([data-sky=soir],[data-sky=nuit],[data-sky=aube]) .ts:is([data-ciel=aube]
 /* la page Apprendre : large, avec ses rubriques à portée de pouce */
 .lrn,.band:has(+.lrn) .wrap{max-width:calc(var(--max) + 2*var(--gut))}
 .band:has(+.lrn) .big{margin-right:0}
-.rub{scroll-margin-top:calc(var(--top-h) + var(--safe-t) + 66px)}
+.rub{scroll-margin-top:52px}
 .rub .sec{margin:34px 0 14px}
 .rub:first-of-type .sec{margin-top:20px}
-.jmp{position:sticky;top:calc(var(--top-h) + var(--safe-t));z-index:10;display:flex;gap:4px;margin:8px calc(-1*var(--gut)) 0;padding:9px calc(var(--gut) - 14px);overflow-x:auto;scrollbar-width:none;
+.jmp{position:sticky;top:var(--ht);z-index:10;display:flex;gap:4px;margin:8px calc(-1*var(--gut)) 0;padding:9px calc(var(--gut) - 14px);overflow-x:auto;scrollbar-width:none;
   background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .jmp::-webkit-scrollbar{display:none}
 .jmp button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:var(--r-pill);background:none;color:var(--fg2);font-weight:600;font-size:15px;white-space:nowrap;transition:background var(--d-fast),color var(--d-fast)}
@@ -1607,7 +1606,7 @@ html:is([data-sky=soir],[data-sky=nuit],[data-sky=aube]) .ts:is([data-ciel=aube]
 @media (hover:hover){.schb:hover{box-shadow:var(--sh-ring)}}
 /* la page de recherche */
 .chw{padding-top:18px}
-.chf{position:sticky;top:calc(var(--top-h) + var(--safe-t));z-index:10;margin:0 -4px;padding:10px 4px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.chf{position:sticky;top:var(--ht);z-index:10;margin:0 -4px;padding:10px 4px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .chf svg{position:absolute;left:24px;top:50%;margin-top:-11px;width:22px;height:22px;color:var(--fg2);pointer-events:none}
 .chf .inp{min-height:58px;padding-left:56px;font-size:18px}
 .chf .inp::-webkit-search-cancel-button{-webkit-appearance:none;width:22px;height:22px;background:var(--fg3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;cursor:pointer}
@@ -1624,6 +1623,7 @@ html:is([data-sky=soir],[data-sky=nuit],[data-sky=aube]) .ts:is([data-ciel=aube]
 .shl{margin:14px 0 6px}
 @media (hover:hover){.shb:hover{color:var(--fg)}}
 /* à droite d'une ligne : un mot arabe et son détail */
+.row .rn{flex:none;margin-left:auto;font-size:15px;font-weight:600;color:var(--fg3);font-variant-numeric:tabular-nums}.row .rn+.chev{margin-left:-6px}
 .row .fait{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-left:auto;margin-right:-4px;border-radius:50%;background:var(--sun);color:var(--onsun)}
 .row .fait svg{width:17px;height:17px;stroke-width:2.6}
 .row .arc{flex:none;display:grid;justify-items:end;margin-left:auto}
@@ -1637,11 +1637,31 @@ html:is([data-sky=soir],[data-sky=nuit],[data-sky=aube]) .ts:is([data-ciel=aube]
 @media (min-width:900px){.pagehead .big{--gh:26px;--gb:18px;font-size:min(var(--cw),calc((min(100vw,var(--max)) - 2*var(--gut))*1.5/var(--wl,5)))}}
 /* boutons : une étiquette longue se coupe en deux lignes égales ; du texte qui suit des boutons garde sa distance */
 .btn,.btn2{text-wrap:balance}
+/* un titre ou un sous-titre sur deux lignes se partage en deux lignes égales : jamais un petit mot seul en bas */
+.row,.opt,.rmci,.pn a,.nmc,.dkt,.term,.cmt,.set small,.stat small,.chk,td,.tl,.months,.sigs,.faq small,.pp b,.pnx b{text-wrap:balance}
+/* le point entre deux éléments : dessiné dans un espace, il disparaît quand la ligne se coupe là */
+.pm{word-spacing:.46em;background:radial-gradient(circle at 50% 50%,currentColor .08em,transparent .105em) no-repeat}.ps{display:inline-block;max-width:100%}
+.hk>.pm{white-space:pre}   /* dans une boîte flexible, l'espace seul garde sa largeur */
+/* un lien au milieu d'une phrase ne grandit pas sa ligne */
+.fqhint .lnk,.cmleg p .lnk{display:inline;min-height:0;padding-block:6px}
+figcaption{text-wrap:balance}
+/* un mot arabe trop long pour tenir à côté de son sens passe au-dessus */
+.term{flex-wrap:wrap}.term>span:last-child{flex:1 1 7.5em;min-width:0}
+/* des liens à la suite, sans point entre eux */
+.liens{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.liens a{position:relative;padding-block:3px}.liens a::after{content:"";position:absolute;inset:-9px -8px}
+.votd{padding:var(--pad)}
+/* la question du jour : quatre écoles, quatre réponses */
+.fqd{margin:16px 0 0;border-top:1px solid var(--line)}
+.fqd>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fqd dt{color:var(--fg2);font-size:15px;line-height:1.4}.fqd dd{margin:0;font-weight:650;line-height:1.35;text-wrap:balance}
+.hdj p,.fqj p{margin:8px 0 0}.hdj .cat,.fqj .cat{margin:0 0 10px}
+.hdj .acts,.fqj .acts{gap:6px 24px;align-items:center;justify-content:space-between;margin-top:6px}
 .acts+p,.acts+.src,.acts+.mut{margin-top:var(--sp-4)}
 /* un petit groupe de lettres arabes dans une phrase ne se coupe pas */
 .ari.uni{white-space:nowrap}
 /* une question fréquente appelée par son adresse */
-.faq details{scroll-margin-top:96px}
+.faq details{scroll-margin-top:14px}
+.obs{scroll-margin-top:8px}
 .faq summary:focus-visible{outline-offset:-6px;border-radius:var(--r-s)}
 /* l'écran de départ */
 .boot .wrap{width:100%}
@@ -1655,19 +1675,25 @@ html:is([data-sky=soir],[data-sky=nuit],[data-sky=aube]) .ts:is([data-ciel=aube]
 .sec+.cmh{margin-top:-30px;pointer-events:none}
 /* les horaires, quand la place manque (petit écran et grand texte) : deux rangées de trois */
 .pt{container-type:inline-size}
-@container (max-width:225px){.ptl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;margin-inline:0}.ptl::before{content:none}}
+@container (max-width:262px){.ptl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;margin-inline:0}.ptl::before{content:none}}
+/* les réglages, quand la place manque : le choix passe sous son titre, sur toute la largeur */
+.card:has(>.set){container-type:inline-size}
+@container (max-width:290px){
+  .set:has(select){flex-direction:column;align-items:stretch;gap:10px}
+  .set select{width:100%;max-width:none}
+  .set.col .seg{align-self:stretch}
+  .set.col .seg button{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}
+}
 /* un mot plus long que sa case se coupe, avec un trait d'union, au lieu de déborder */
-.nmc b,.tx b,.tx small,.row b,.stat small{overflow-wrap:anywhere;hyphens:auto}
+.nmc b,.tx b,.tx small,.row b,.stat small{overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:14 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}
 .vtop{flex-wrap:wrap}
 .cmpl{max-width:100%}
 /* petits écrans (moins de 360 px de large) */
 @media (max-width:359px){
   .sec+.cmh{margin-top:0}
   .frh .frt b:nth-child(even){display:none}
-  .abc{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .abc,.g30{grid-template-columns:repeat(5,minmax(0,1fr))}
   .lc{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:18px}
   .nmc{padding-inline:12px}
   .stat{padding-inline:12px 4px}
-  .set.col .seg{align-self:stretch}
-  .set.col .seg button{flex:1 1 auto;padding:0 8px;font-size:14px;white-space:nowrap}
 }
